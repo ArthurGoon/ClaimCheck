@@ -10,6 +10,13 @@ Extensão do Chrome que checa as afirmações da página que você está lendo. 
 
 <sub>Página e busca reais (Wikipedia, novembro de 2026). As respostas do modelo nesta e nas outras imagens são simuladas: escrevi os vereditos depois de ler as evidências que a busca devolveu, para testar a interface sem chave de API. Detalhes em [Testes](#testes).</sub>
 
+<details>
+<summary>English summary</summary>
+
+Chrome extension that fact-checks the page you are reading. It extracts the factual claims with an LLM, searches the web for evidence and returns a verdict for each one (confirmed, refuted or inconclusive), with confidence, a one-line explanation and sources. Supports OpenRouter, Anthropic, OpenAI and Gemini using your own API key. JavaScript, Manifest V3, structured output, evaluation set, 84 tests and CI.
+
+</details>
+
 ## Instalação
 
 Versão **1.2.0** · extensão para uso pessoal e portfólio. [Notas da versão](CHANGELOG.md) · [Validação](docs/VALIDACAO.md).

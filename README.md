@@ -8,7 +8,7 @@ Extensão do Chrome que checa as afirmações da página que você está lendo. 
 
 ![ClaimCheck no painel lateral do Chrome, ao lado de um artigo da Wikipedia](docs/claimcheck.png)
 
-<sub>Página e busca reais (Wikipedia, novembro de 2026). As respostas do modelo nesta e nas outras imagens são simuladas: escrevi os vereditos depois de ler as evidências que a busca devolveu, para testar a interface sem chave de API. Detalhes em [Testes](#testes).</sub>
+<sub>Página, busca e respostas reais (Wikipedia e Claude Haiku 5.5, 21/12/2026). Só as imagens de configuração e de erro usam respostas simuladas.</sub>
 
 <details>
 <summary>English summary</summary>
@@ -121,7 +121,7 @@ node scripts/screenshots.mjs --docs   # também atualiza as imagens deste README
 
 Ele confere 25 coisas, entre elas: a configuração inicial aparece sem chave; uma chave da Anthropic colada com a OpenRouter selecionada é reconhecida; a OpenRouter real recusa uma chave falsa e o painel mostra a mensagem certa; a verificação completa mostra todas as afirmações com fontes encontradas pela busca; "Mostrar na página" destaca o trecho; o modo seleção lê só o texto selecionado; uma chave inválida da Tavily (chamada real) vira um aviso e o resultado sai com a Wikipedia; cancelar funciona; páginas internas do navegador dão um erro claro.
 
-Como não há chave de LLM no ambiente de teste, o script liga um **modelo simulado** (`lib/mock-llm.js`) com respostas roteirizadas em `scripts/scenarios.mjs`. Ele não aparece na interface: só é ativado por uma chave no storage que o próprio script grava.
+Para rodar sem chave de API, o script liga um **modelo simulado** (`lib/mock-llm.js`) com respostas roteirizadas em `scripts/scenarios.mjs`. Ele não aparece na interface: só é ativado por uma chave no storage que o próprio script grava.
 
 ## Decisões de projeto
 
@@ -136,7 +136,7 @@ Como não há chave de LLM no ambiente de teste, o script liga um **modelo simul
 
 ## Limitações
 
-- O eval testou busca e veredito com um modelo de verdade, mas a extração e a extensão no navegador só foram testadas com modelo simulado. Os formatos de requisição foram conferidos na documentação de cada provedor e com chaves inválidas (OpenRouter, Anthropic, OpenAI e Gemini respondem com erro de autenticação, não de formato), mas não com uma chave válida.
+- A extensão completa (extração, busca e veredito) rodou no Chrome com o Claude Haiku 5.5 em uma página real, com as chamadas passando por um cliente local. Os testes automáticos da interface usam modelo simulado. Os formatos de requisição foram conferidos na documentação de cada provedor e com chaves inválidas (OpenRouter, Anthropic, OpenAI e Gemini respondem com erro de autenticação, não de formato), mas não com uma chave válida.
 - Só com a Wikipedia, fatos recentes ou pouco cobertos tendem a sair como inconclusivos.
 - A extração do texto é heurística e limita a leitura a 12.000 caracteres, tanto na página quanto na seleção. O painel avisa quando a leitura foi parcial e informa o total extraído; para verificar outra parte, selecione o trecho desejado. Mesmo em textos curtos, a verificação cobre apenas as afirmações extraídas, não cada frase da página.
 - Muitos sites bloqueiam leitura automática ou dependem de JavaScript; nesses casos o agente usa só o resumo da busca.

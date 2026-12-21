@@ -12,7 +12,7 @@ Ambiente: Node 24.21.0 e Google Chrome 157.0.8103.38, Linux.
 - Teste de autenticação com chave falsa contra OpenRouter real e falha da Tavily real. Nenhuma chave válida usada.
 - Interface com aviso de leitura parcial inspecionada visualmente.
 
-As seis imagens do README foram atualizadas pelo próprio teste. Os resultados das verificações foram preservados em `docs/e2e-checks.json`.
+Em 21/12/2026, a extensão rodou de ponta a ponta com o Claude Haiku 5.5 na mesma página (por um cliente local): 5 afirmações extraídas, 4 confirmadas e 1 inconclusiva. As imagens de resultado, fontes, progresso e modo escuro do README vêm dessa execução; as de configuração e erro, do teste automático. Os resultados das verificações foram preservados em `docs/e2e-checks.json`.
 
 ## Correções verificadas
 

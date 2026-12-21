@@ -91,7 +91,15 @@ ANTHROPIC_API_KEY=... TAVILY_API_KEY=... node eval/run.mjs --provider anthropic 
 node eval/run.mjs --help
 ```
 
-Ainda não tenho números para publicar: esta versão não foi rodada com uma chave de API válida. Quando rodar, os resultados vão aqui junto com o modelo, a busca e a data.
+**Resultado com o Claude Haiku 5.5 e busca só na Wikipedia (21/12/2026): 22 de 24 certas (macro-F1 de 0,915).**
+
+| Classe | Precisão | Recall | Itens |
+|---|---:|---:|---:|
+| Confirmada | 1,00 | 0,75 | 8 |
+| Refutada | 1,00 | 1,00 | 8 |
+| Inconclusiva | 0,80 | 1,00 | 8 |
+
+Os dois erros foram afirmações verdadeiras em português marcadas como inconclusivas por falta de evidência na busca. Nenhuma afirmação falsa foi confirmada. O tempo médio foi de 11,8 s por afirmação. As chamadas ao modelo passaram por um cliente local, não pela API direta.
 
 ## Testes
 
@@ -128,7 +136,7 @@ Como não há chave de LLM no ambiente de teste, o script liga um **modelo simul
 
 ## Limitações
 
-- O caminho com um modelo de verdade ainda não foi testado de ponta a ponta. Os formatos de requisição foram conferidos na documentação de cada provedor e com chaves inválidas (OpenRouter, Anthropic, OpenAI e Gemini respondem com erro de autenticação, não de formato), mas não com uma chave válida.
+- O eval testou busca e veredito com um modelo de verdade, mas a extração e a extensão no navegador só foram testadas com modelo simulado. Os formatos de requisição foram conferidos na documentação de cada provedor e com chaves inválidas (OpenRouter, Anthropic, OpenAI e Gemini respondem com erro de autenticação, não de formato), mas não com uma chave válida.
 - Só com a Wikipedia, fatos recentes ou pouco cobertos tendem a sair como inconclusivos.
 - A extração do texto é heurística e limita a leitura a 12.000 caracteres, tanto na página quanto na seleção. O painel avisa quando a leitura foi parcial e informa o total extraído; para verificar outra parte, selecione o trecho desejado. Mesmo em textos curtos, a verificação cobre apenas as afirmações extraídas, não cada frase da página.
 - Muitos sites bloqueiam leitura automática ou dependem de JavaScript; nesses casos o agente usa só o resumo da busca.

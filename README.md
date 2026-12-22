@@ -1,10 +1,14 @@
-# ClaimCheck
+# ClaimCheck: verificação de fatos com IA
 
 [![CI](https://github.com/ArthurGoon/ClaimCheck/actions/workflows/ci.yml/badge.svg)](https://github.com/ArthurGoon/ClaimCheck/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/ArthurGoon/ClaimCheck)](https://github.com/ArthurGoon/ClaimCheck/releases/latest)
 [![Licença MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Extensão do Chrome que checa as afirmações da página que você está lendo. Você abre o painel lateral, clica em **Verificar** (a página inteira ou só o trecho selecionado) e recebe a lista de afirmações factuais com um veredito (**confirmada**, **refutada** ou **inconclusiva**), a confiança, uma explicação de uma linha e as fontes. Clicando em "Mostrar na página", o trecho da afirmação fica destacado no texto. Os filtros permitem explorar cada tipo de resultado, e o painel informa quando a leitura cobre só o começo de um texto longo.
+Extensão de Chrome que confere as afirmações da página que você está lendo. Um LLM lê o texto, busca evidências na web e mostra as fontes.
+
+**Resultado principal.** Nos testes, acertou 22 de 24 afirmações, e nenhuma afirmação falsa foi confirmada ([avaliação](#avaliação)).
+
+**Como usar.** Você abre o painel lateral, clica em **Verificar** (a página inteira ou só o trecho selecionado) e recebe a lista de afirmações factuais com um veredito (**confirmada**, **refutada** ou **inconclusiva**), a confiança, uma explicação de uma linha e as fontes. Clicando em "Mostrar na página", o trecho da afirmação fica destacado no texto. Os filtros permitem explorar cada tipo de resultado, e o painel informa quando a leitura cobre só o começo de um texto longo.
 
 ![ClaimCheck no painel lateral do Chrome, ao lado de um artigo da Wikipedia](docs/claimcheck.png)
 
@@ -13,7 +17,7 @@ Extensão do Chrome que checa as afirmações da página que você está lendo. 
 <details>
 <summary>English summary</summary>
 
-Chrome extension that fact-checks the page you are reading. It extracts the factual claims with an LLM, searches the web for evidence and returns a verdict for each one (confirmed, refuted or inconclusive), with confidence, a one-line explanation and sources. Supports OpenRouter, Anthropic, OpenAI and Gemini using your own API key. JavaScript, Manifest V3, structured output, evaluation set, 84 tests and CI.
+Chrome extension that fact-checks the page you are reading. In testing, it got 22 of 24 claims right and confirmed no false claim. It extracts the factual claims with an LLM, searches the web for evidence and returns a verdict for each one (confirmed, refuted or inconclusive), with confidence, a one-line explanation and sources. Supports OpenRouter, Anthropic, OpenAI and Gemini using your own API key. JavaScript, Manifest V3, structured output, evaluation set, 84 tests and CI.
 
 </details>
 

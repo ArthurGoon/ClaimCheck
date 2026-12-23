@@ -54,12 +54,12 @@ test("veredito precisa de um trecho que exista na fonte citada", () => {
 
   const ok = answer("“the wall fell on 9 November 1989 after weeks…”");
   assert.equal(ok.verdict, "supported");
-  assert.deepEqual(ok.quote, { text: "the wall fell on 9 November 1989 after weeks", id: "E2" });
+  assert.deepEqual(ok.passage, { text: "the wall fell on 9 November 1989 after weeks", id: "E2" });
 
   for (const quote of ["The wall fell in December 1989", "The Berlin Wall was built in 1961", "1989", "", undefined]) {
     const out = answer(quote);
     assert.equal(out.verdict, "not_enough_evidence", String(quote));
-    assert.equal(out.quote, null);
+    assert.equal(out.passage, null);
     assert.equal(out.confidence, NO_CITATION_CONFIDENCE_CAP);
   }
 });

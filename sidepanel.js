@@ -178,7 +178,7 @@ function renderPageCard() {
   card.innerHTML = `
     ${avatar(domain || "?")}
     <div class="page-text">
-      <p class="page-title" title="${attr(tab?.title || "")}">${escapeHtml(tab?.title || "Nenhuma página aberta")}</p>
+      <p class="page-title" title="${attr(tab?.title || "")}">${escapeHtml(tab?.title || (tab ? "Página sem acesso" : "Nenhuma página aberta"))}</p>
       <p class="page-domain">${escapeHtml(supported ? domain : "Página interna do navegador")}</p>
     </div>`;
 }
@@ -414,6 +414,7 @@ function claimCard(c, index, { tabId, fresh = false }) {
     )
     .join("");
 
+  const quoteSource = cleanTitle((c.citations || []).find((x) => x.id === c.passage?.id)?.title);
   const evidenceList = evidence
     .map(
       (e) => `<li class="evidence-item ${cited.has(e.id) ? "cited" : ""}">
@@ -434,12 +435,13 @@ function claimCard(c, index, { tabId, fresh = false }) {
         <span class="claim-label"><span class="claim-index">${String(index + 1).padStart(2, "0")}</span><span class="chip ${verdict}"><span class="dot"></span>${VERDICTS[verdict].label}</span></span>
         ${
           showConfidence
-            ? `<span class="confidence" title="Confiança declarada pelo modelo, sem calibração">Modelo: ${confidence}%</span>`
+            ? `<span class="confidence" title="Confiança declarada pelo modelo, sem calibração">Confiança do modelo: ${confidence}%</span>`
             : ""
         }
       </div>
       <p class="claim-text">${escapeHtml(c.claim)}</p>
       ${c.explanation ? `<p class="claim-why">${escapeHtml(c.explanation)}</p>` : ""}
+      ${c.passage?.text ? `<blockquote class="claim-quote" title="${attr(`Trecho de: ${quoteSource}`)}">${escapeHtml(truncate(c.passage.text, 280))}</blockquote>` : ""}
       ${sources ? `<div class="sources">${sources}</div>` : ""}
       <div class="claim-actions">
         ${tabId ? `<button type="button" class="link" data-locate="${index}">Mostrar na página</button>` : ""}

@@ -23,7 +23,7 @@ test("checkClaim: busca, pede veredito e devolve citações reais", async () => 
   const out = await checkClaim({ claim: "The Berlin Wall fell in 1991.", settings, deps: { fetchImpl, sleep: noSleep } });
   assert.equal(out.verdict, "refuted");
   assert.equal(out.citations[0].url, "https://en.wikipedia.org/wiki/Berlin_Wall");
-  assert.deepEqual(out.quote, { text: "fell on 9 November 1989", id: "E1" });
+  assert.deepEqual(out.passage, { text: "fell on 9 November 1989", id: "E1" });
   assert.equal(out.evidence.length, 1);
 
   const llmCall = fetchImpl.calls.find((c) => c.url.includes("openai"));
@@ -43,7 +43,7 @@ test("checkPage: extrai claims e verifica cada um; erro em um claim não derruba
     page_summary: "Página sobre o Muro de Berlim.",
     language: "en",
     claims: [
-      { text: "The Berlin Wall fell in 1989.", context: "Berlin Wall", search_query: "Berlin Wall fall 1989" },
+      { text: "The Berlin Wall fell in 1989.", quote: "The wall fell in 1989", context: "Berlin Wall", search_query: "Berlin Wall fall 1989" },
       { text: "The Berlin Wall was built in 1961.", context: "Berlin Wall", search_query: "Berlin Wall built 1961" },
     ],
   };
@@ -72,6 +72,8 @@ test("checkPage: extrai claims e verifica cada um; erro em um claim não derruba
   assert.equal(report.results.length, 2);
   assert.equal(report.results[0].verdict, "supported");
   assert.equal(report.results[1].verdict, "error");
+  assert.equal(report.results[0].quote, "The wall fell in 1989", "trecho da página");
+  assert.equal(report.results[0].passage.text, "The Berlin Wall fell", "trecho da fonte");
   assert.equal(verifyCalls, 2);
   assert.deepEqual(progress.slice(0, 2), ["extract", "claims"]);
   assert.equal(progress.filter((p) => p === "result").length, 2);

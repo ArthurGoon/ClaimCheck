@@ -39,19 +39,25 @@ const results = await mapWithConcurrency(pages, 2, async ({ site, url }) => {
     const tab = await browser.openPage(url, { waitMs: 1500 });
     await tab.evaluate(scripts);
     const page = await tab.evaluate('window.ClaimCheckPage.extract("page")');
-    Object.assign(row, { caracteres: page.totalChars, parcial: page.truncated });
+    Object.assign(row, { titulo: page.title, caracteres: page.totalChars, parcial: page.truncated });
     if (!args["so-leitura"]) {
-      const { language, results: claims, warnings } = await checkPage({ page, settings });
+      const { language, results: claims, warnings, pageSummary } = await checkPage({ page, settings });
       row.idioma = language;
+      row.resumo = pageSummary;
       if (warnings.length) row.avisos = warnings;
       row.afirmacoes = [];
       for (const c of claims) {
         const found = await tab.evaluate(`window.ClaimCheckPage.highlight(${JSON.stringify(c.quote || "")}, ${JSON.stringify(c.claim)})`);
         row.afirmacoes.push({
           texto: c.claim,
+          trecho_da_pagina: c.quote,
           veredito: c.verdict,
+          confianca: c.confidence,
           explicacao: c.explanation,
-          fontes: (c.citations || []).map((s) => s.url),
+          trecho_da_fonte: c.passage,
+          citadas: c.citations.map((s) => s.id),
+          // Só o começo do texto de cada fonte, o mesmo que o painel mostra.
+          consultadas: c.evidence.map((e) => ({ id: e.id, titulo: e.title, url: e.url, texto: e.text.slice(0, 321) })),
           destacada: found,
         });
       }

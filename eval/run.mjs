@@ -139,7 +139,7 @@ const rows = await mapWithConcurrency(dataset, Number(args.concurrency) || 2, as
     predicted: result.verdict,
     confidence: result.confidence,
     explanation: result.explanation,
-    quote: result.quote || null,
+    passage: result.passage || null,
     citations: (result.citations || []).map(({ id, title, url }) => ({ id, title, url })),
     evidenceCount: (result.evidence || []).length,
     warnings: result.warnings || [],
@@ -181,8 +181,8 @@ if (latencies.length) {
 console.log(`\nMatriz de confusão:\n${formatMatrix(metrics.matrix)}`);
 
 if (args.saida) {
-  const answers = rows.map(({ id, claim, expected, predicted, confidence, explanation, quote, citations }) =>
-    ({ id, claim, expected, predicted, confidence, explanation, ...(args["sem-busca"] ? {} : { quote, citations }) }));
+  const answers = rows.map(({ id, claim, expected, predicted, confidence, explanation, passage, citations }) =>
+    ({ id, claim, expected, predicted, confidence, explanation, ...(args["sem-busca"] ? {} : { passage, citations }) }));
   const header = { data: startedAt.toISOString().slice(0, 10), modelo: model, busca: args["sem-busca"] ? "nenhuma" : searchProvider, prompt: PROMPT_VERSION };
   writeFileSync(args.saida, `${JSON.stringify(header).slice(0, -1)},"respostas":[\n${answers.map((r) => JSON.stringify(r)).join(",\n")}\n]}\n`);
 }

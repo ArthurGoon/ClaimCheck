@@ -1,6 +1,6 @@
 {
   "name": "claimcheck",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "description": "Extensão Chrome de verificação de afirmações. O package.json existe só para os scripts de desenvolvimento; a extensão não tem build.",
   "type": "module",
@@ -12,6 +12,8 @@
     "test": "node --test \"test/*.test.mjs\"",
     "test:e2e": "node scripts/screenshots.mjs",
     "check": "node scripts/check-syntax.mjs",
-    "eval": "node eval/run.mjs"
+    "eval": "node eval/run.mjs",
+    "build:demo": "node scripts/build-demo.mjs",
+    "test:demo": "node scripts/e2e-demo.mjs"
   }
 }

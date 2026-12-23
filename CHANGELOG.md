@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.4.0 (2026-12-23)
+
+- Toda confirmação ou recusa mostra o trecho da fonte que a sustenta. O código confere se o trecho existe na fonte citada; se não existir, a resposta vira inconclusiva.
+- Silêncio das fontes não conta como contradição, e divergência entre elas no ponto que decide vira inconclusiva.
+- Proteção contra páginas que tentam dar ordens ao modelo: texto escondido não é lido, e uma fonte não consegue se passar por outra. `eval/ataques.mjs` testa 6 casos.
+- Leitura das fontes em tempo previsível, mesmo com páginas enormes ou HTML malfeito.
+- As fontes são abertas sem cookies, e endereços de rede interna ficam de fora.
+- Busca sobrecarregada na Wikipedia é repetida; se continuar assim, o painel diz que a busca falhou, em vez de "nenhuma fonte".
+- Menos permissões: a de abas (`tabs`) saiu do manifesto.
+- Letras maiores e textos mais diretos no painel.
+- Demonstração em `docs/`, com resultados gravados.
+
 ## 1.3.0 (2026-12-23)
 
 - A busca na Wikipedia lê o artigo inteiro e guarda os trechos ligados à afirmação. Antes, lia só a introdução.

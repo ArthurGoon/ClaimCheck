@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { searchBrave, searchTavily } from "../lib/search/web.js";
 import { searchWikipedia } from "../lib/search/wikipedia.js";
 import { gatherEvidence, guessLanguage, readPage } from "../lib/search/index.js";
+import { checkClaim } from "../lib/pipeline.js";
 import { mockFetch, noSleep, jsonResponse, textResponse } from "./helpers.mjs";
 
 const article = (title, extract) => () => jsonResponse({ query: { pages: [{ title, extract }] } });
@@ -241,4 +242,25 @@ test("readPage para de baixar uma página enorme", async () => {
   const fetchImpl = async () => new Response(endless, { headers: { "content-type": "text/html" } });
   assert.ok((await readPage("https://exemplo.com/", { fetchImpl, sleep: noSleep })).length > 1000);
   assert.ok(sent < 3_000_000, `${sent} bytes`);
+});
+
+const BUSY = { error: { code: "cirrussearch-too-busy-error", info: "Search is currently too busy." } };
+
+test("wikipedia: busca sobrecarregada, que responde 200 com erro, é tentada de novo", async () => {
+  const fetchImpl = mockFetch([
+    [/list=search/, (_u, _i, index) => jsonResponse(index < 2 ? BUSY : { query: { search: [{ title: "Dodo", snippet: "extinct bird" }] } })],
+    [/prop=extracts/, article("Dodo", "The dodo is an extinct flightless bird from Mauritius.")],
+  ]);
+  const { evidence, warnings } = await gatherEvidence({ claim: "The Dodo is extinct.", lang: "en", deps: { fetchImpl, sleep: noSleep } });
+  assert.equal(evidence.length, 1);
+  assert.deepEqual(warnings, []);
+});
+
+test("wikipedia: falha da busca vira aviso e não se passa por falta de fontes", async () => {
+  const fetchImpl = mockFetch([[/list=search/, () => jsonResponse(BUSY)]]);
+  const settings = { llmProvider: "openai", llmApiKey: "k", searchProvider: "wikipedia" };
+  const out = await checkClaim({ claim: "The Dodo is extinct.", lang: "en", settings, deps: { fetchImpl, sleep: noSleep } });
+  assert.equal(out.verdict, "not_enough_evidence");
+  assert.match(out.explanation, /busca falhou/);
+  assert.equal(out.warnings.length, 1);
 });

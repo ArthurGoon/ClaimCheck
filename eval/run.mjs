@@ -140,7 +140,13 @@ const rows = await mapWithConcurrency(dataset, Number(args.concurrency) || 2, as
   if (done.has(item.id)) return done.get(item.id);
   let result;
   try {
-    result = args["sem-busca"] ? await answerFromMemory(item) : await checkClaim({ claim: item.claim, lang: item.lang, settings });
+    const check = () => (args["sem-busca"] ? answerFromMemory(item) : checkClaim({ claim: item.claim, lang: item.lang, settings }));
+    result = await check();
+    // O volume da avaliação pode esbarrar no limite da Wikipedia. Isso não diz nada sobre a resposta: espera e repete.
+    for (let i = 0; i < 2 && result.warnings?.length; i += 1) {
+      await new Promise((r) => setTimeout(r, 30_000));
+      result = await check();
+    }
   } catch (err) {
     result = { verdict: "error", confidence: 0, explanation: err?.message || String(err), citations: [], evidence: [], warnings: [] };
   }
@@ -187,6 +193,8 @@ for (const label of LABELS) {
 }
 console.log(`Acurácia por idioma: ${Object.entries(byLang).map(([l, a]) => `${l} ${pct(a)}`).join(" · ")}`);
 console.log(`Claims com ao menos 1 evidência: ${withEvidence}/${rows.length}`);
+console.log(`Claims com falha na busca: ${rows.filter((r) => r.warnings.length).length}`);
+console.log(`Trecho citado não estava na fonte: ${rows.filter((r) => r.notes.some((n) => n.includes("sem um trecho"))).length}`);
 console.log(`Vereditos supported/refuted com citação: ${decided.filter((r) => r.citations.length).length}/${decided.length}`);
 if (latencies.length) {
   const mean = latencies.reduce((a, b) => a + b, 0) / latencies.length;

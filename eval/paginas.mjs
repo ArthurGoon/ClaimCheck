@@ -6,7 +6,7 @@
 //
 // A lista de páginas está em eval/paginas.json. Precisa de Chrome (CHROME_PATH para outro caminho).
 
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -33,7 +33,13 @@ const pages = JSON.parse(read("paginas.json"));
 const scripts = [read("../lib/extract.js"), read("../content.js")].join("\n");
 const browser = await launchChrome({ chromePath: CHROME_CANDIDATES.find((p) => existsSync(p)) });
 
+// Cada página vai para o disco assim que termina; repetir o comando continua de onde parou.
+const partial = join(here, "paginas_resultado.json.parcial");
+const done = existsSync(partial) ? readFileSync(partial, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)) : [];
+
 const results = await mapWithConcurrency(pages, 2, async ({ site, url }) => {
+  const saved = !args["so-leitura"] && done.find((row) => row.url === url);
+  if (saved) return saved;
   const row = { site, url };
   try {
     const tab = await browser.openPage(url, { waitMs: 1500 });
@@ -63,6 +69,7 @@ const results = await mapWithConcurrency(pages, 2, async ({ site, url }) => {
       }
     }
     await browser.send("Target.closeTarget", { targetId: tab.targetId });
+    if (!args["so-leitura"]) appendFileSync(partial, `${JSON.stringify(row)}\n`);
   } catch (err) {
     row.erro = err?.message || String(err);
   }
@@ -74,6 +81,7 @@ await browser.close();
 if (!args["so-leitura"]) {
   const model = resolveModel(settings);
   writeFileSync(join(here, "paginas_resultado.json"), JSON.stringify({ data: new Date().toISOString().slice(0, 10), modelo: model, paginas: results }, null, 2) + "\n");
+  if (results.every((r) => !r.erro)) rmSync(partial, { force: true });
 }
 const claims = results.flatMap((r) => r.afirmacoes || []);
 const count = (v) => claims.filter((c) => c.veredito === v).length;

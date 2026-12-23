@@ -10,6 +10,7 @@
 - Busca sobrecarregada na Wikipedia é repetida; se continuar assim, o painel diz que a busca falhou, em vez de "nenhuma fonte".
 - Menos permissões: a de abas (`tabs`) saiu do manifesto.
 - Letras maiores e textos mais diretos no painel.
+- Avaliação em 240 afirmações novas do FEVER, fora do desenvolvimento: 128 de 160 nas verdadeiras ou falsas (80%). Nas mesmas 160, a 1.3.0 fez 123, diferença dentro da margem de erro.
 - Demonstração em `docs/`, com resultados gravados.
 
 ## 1.3.0 (2026-12-23)

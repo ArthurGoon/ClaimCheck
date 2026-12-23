@@ -311,8 +311,6 @@ const README_IMAGES = {
   "claimcheck-fontes.png": "claimcheck-fontes.png",
   "03-onboarding-ok.png": "configuracao.png",
   "05-progresso.png": "progresso.png",
-  "11-erro.png": "erro.png",
-  "10-resultado-escuro.png": "modo-escuro.png",
 };
 if (args.docs && !failed.length) {
   const docs = join(root, "docs");

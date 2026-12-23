@@ -42,7 +42,12 @@
   {
     "name": "vereditos citam fontes reais encontradas pela busca",
     "ok": true,
-    "detail": "8 fontes citadas"
+    "detail": "9 fontes citadas"
+  },
+  {
+    "name": "confirmadas e refutadas mostram o trecho da fonte",
+    "ok": true,
+    "detail": "4 trechos"
   },
   {
     "name": "reabrir o painel mantém o resultado",
@@ -71,6 +76,11 @@
   },
   {
     "name": "seleção longa usa o mesmo limite e informa o corte",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "texto escondido na página não é lido",
     "ok": true,
     "detail": ""
   },

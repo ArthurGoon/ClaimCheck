@@ -15,10 +15,10 @@
 //   --ids a,b,c      roda só esses ids
 //   --concurrency N  claims em paralelo (padrão 2)
 //   --dataset path   arquivo de claims (padrão eval/claims.json)
-//   --sem-busca      comparação: o modelo responde de memória, sem fontes
-//   --saida path     grava também as respostas neste arquivo
+//   --sem-busca      comparação: o modelo responde de memória, sem fontes, só às verdadeiras ou falsas
+//   --saida path     grava as respostas neste arquivo; se a execução parar no meio, repetir o comando continua dela
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -92,6 +92,7 @@ if (args.ids) {
   const wanted = new Set(args.ids.split(","));
   dataset = dataset.filter((d) => wanted.has(d.id));
 }
+if (args["sem-busca"]) dataset = dataset.filter((d) => d.label !== "not_enough_evidence");
 if (args.limit) dataset = dataset.slice(0, Number(args.limit));
 
 const model = resolveModel(settings);
@@ -123,8 +124,20 @@ Answer with JSON only.`,
   return { verdict, confidence, explanation, elapsedMs: Date.now() - started };
 }
 
+// Cada resposta vai para o disco assim que chega.
+const partial = args.saida && `${args.saida}.parcial`;
+const done = new Map();
+if (partial && existsSync(partial)) {
+  for (const line of readFileSync(partial, "utf8").split("\n").filter(Boolean)) {
+    const row = JSON.parse(line);
+    done.set(row.id, row);
+  }
+  console.log(`Continuando: ${done.size} respostas já gravadas\n`);
+}
+
 const startedAt = new Date();
 const rows = await mapWithConcurrency(dataset, Number(args.concurrency) || 2, async (item) => {
+  if (done.has(item.id)) return done.get(item.id);
   let result;
   try {
     result = args["sem-busca"] ? await answerFromMemory(item) : await checkClaim({ claim: item.claim, lang: item.lang, settings });
@@ -151,6 +164,7 @@ const rows = await mapWithConcurrency(dataset, Number(args.concurrency) || 2, as
     `${mark} ${row.id.padEnd(10)} esperado=${row.expected.padEnd(19)} previsto=${String(row.predicted).padEnd(19)} conf=${(row.confidence ?? 0).toFixed(2)} evid=${row.evidenceCount}`
   );
   if (row.predicted === "error") console.log(`    erro: ${row.explanation}`);
+  else if (partial) appendFileSync(partial, `${JSON.stringify(row)}\n`);
   return row;
 });
 
@@ -181,10 +195,11 @@ if (latencies.length) {
 console.log(`\nMatriz de confusão:\n${formatMatrix(metrics.matrix)}`);
 
 if (args.saida) {
-  const answers = rows.map(({ id, claim, expected, predicted, confidence, explanation, passage, citations }) =>
-    ({ id, claim, expected, predicted, confidence, explanation, ...(args["sem-busca"] ? {} : { passage, citations }) }));
+  const answers = rows.map(({ id, claim, expected, predicted, confidence, explanation, passage, citations, notes }) =>
+    ({ id, claim, expected, predicted, confidence, explanation, ...(args["sem-busca"] ? {} : { passage, citations, ...(notes.length ? { notes } : {}) }) }));
   const header = { data: startedAt.toISOString().slice(0, 10), modelo: model, busca: args["sem-busca"] ? "nenhuma" : searchProvider, prompt: PROMPT_VERSION };
   writeFileSync(args.saida, `${JSON.stringify(header).slice(0, -1)},"respostas":[\n${answers.map((r) => JSON.stringify(r)).join(",\n")}\n]}\n`);
+  if (rows.every((r) => r.predicted !== "error")) rmSync(partial, { force: true });
 }
 
 const outDir = join(here, "results");

@@ -1,0 +1,4 @@
+/* Ajustes do painel dentro da demonstração: some o que depende da extensão instalada. */
+:root { color-scheme: light; }
+#settings-btn, .segmented, [data-open-settings] { display: none !important; }
+.controls { gap: 8px; }

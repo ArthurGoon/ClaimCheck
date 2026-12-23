@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClaimCheck: demonstração</title>
+    <meta name="description" content="Extensão de Chrome que confere as afirmações de uma página e mostra as fontes. Teste aqui, sem instalar, com resultados gravados." />
+    <link rel="icon" href="icone.png" type="image/png" />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>O que esta página afirma é verdade?</h1>
+        <p class="intro">O ClaimCheck é uma extensão de Chrome que separa os fatos do texto, procura cada um na Wikipedia e diz se as fontes confirmam, negam ou não bastam para decidir.</p>
+        <p class="aviso"><b>Demonstração com resultados gravados.</b> <span id="gravado"></span> Aqui nada é verificado ao vivo.</p>
+        <noscript><p class="aviso">Esta página precisa de JavaScript. Os resultados também estão no <a href="https://github.com/ArthurGoon/ClaimCheck">repositório do projeto</a>.</p></noscript>
+      </header>
+
+      <section aria-labelledby="t-uso">
+        <h2 id="t-uso">A extensão em uso</h2>
+        <label class="campo">Escolha uma página<select id="pagina"></select></label>
+        <div class="uso">
+          <article class="site" aria-live="polite">
+            <p class="site-nome" id="site-nome"></p>
+            <h3 id="site-titulo"></h3>
+            <p class="nota">Trechos que a extensão separou desta página. O texto completo está no <a id="site-link" target="_blank" rel="noopener noreferrer">site original</a>, que pode ter mudado depois.</p>
+            <ol id="trechos"></ol>
+          </article>
+          <iframe id="painel" title="Painel do ClaimCheck"></iframe>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-teste">
+        <h2 id="t-teste">Quanto ela acerta</h2>
+        <p class="texto" id="teste-texto"></p>
+        <div class="numeros" id="numeros"></div>
+
+        <div class="grade">
+          <figure>
+            <figcaption><h3>Resposta por tipo de afirmação</h3><p class="nota">Clique em uma parte da barra para ver as afirmações.</p></figcaption>
+            <div class="legenda"><span><i class="certa"></i>Certa</span><span><i class="inconclusiva"></i>Não decidiu</span><span><i class="errada"></i>Errada</span></div>
+            <div id="classes"></div>
+            <p class="nota explica"><i class="decidiu"></i>Decidiu: a base deixou a frase em aberto porque a Wikipedia de 2017 não a resolvia, e a extensão confirmou ou refutou com a Wikipedia de hoje. Não conta como acerto.</p>
+          </figure>
+          <figure>
+            <figcaption><h3>Com e sem busca</h3><p class="nota" id="memoria-nota"></p></figcaption>
+            <div class="legenda"><span><i class="certa"></i>Certa</span><span><i class="inconclusiva"></i>Não decidiu</span><span><i class="errada"></i>Errada</span></div>
+            <div id="memoria"></div>
+            <p class="nota explica">Nesta base a busca não aumentou o acerto. O que ela acrescenta é a prova, com o trecho e o link para conferir.</p>
+          </figure>
+        </div>
+
+        <h3 id="t-lista">As afirmações do teste, uma a uma</h3>
+        <div class="filtros" role="group" aria-label="Filtros da lista">
+          <label>Resposta conhecida<select id="f-classe"><option value="">Todas</option><option value="known">Verdadeira ou falsa</option><option value="supported">Verdadeira</option><option value="refuted">Falsa</option><option value="not_enough_evidence">Sem evidência</option></select></label>
+          <label>Resultado<select id="f-resultado"><option value="">Todos</option><option value="certa">Certa</option><option value="inconclusiva">Não decidiu</option><option value="errada">Errada</option><option value="decidiu">Decidiu</option></select></label>
+          <label class="busca">Buscar no texto<input id="f-texto" type="search" placeholder="ex.: film" autocomplete="off" /></label>
+          <button id="limpar" type="button">Limpar filtros</button>
+        </div>
+        <p class="nota" id="contagem" role="status"></p>
+        <div id="lista"></div>
+        <button id="mais" type="button" hidden>Mostrar mais</button>
+      </section>
+
+      <section class="fim" aria-labelledby="t-limites">
+        <h2 id="t-limites">O que levar em conta</h2>
+        <ul id="limites"></ul>
+        <p><a href="https://github.com/ArthurGoon/ClaimCheck">Código, instalação e método no GitHub</a></p>
+        <p class="nota">Afirmações do teste: <a href="https://fever.ai/dataset/fever.html">FEVER</a>, licença CC BY-SA 3.0. Trechos das fontes: Wikipedia, licença CC BY-SA 4.0. Fonte Inter: <a href="painel/fonts/OFL.txt">SIL Open Font License</a>.</p>
+      </section>
+    </main>
+    <script type="module" src="demo.js"></script>
+  </body>
+</html>

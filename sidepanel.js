@@ -135,7 +135,7 @@ function render() {
 function renderHome() {
   const running = Boolean(state.run);
   view.innerHTML = `
-    ${!running && !state.report && !state.error ? `<div class="home-intro"><p class="eyebrow">UM OLHAR A MAIS</p><h1>Leia com mais contexto.</h1><p>De uma afirmação às fontes que ajudam a entendê-la.</p></div>` : ""}
+    ${!running && !state.report && !state.error ? `<div class="home-intro"><h1>Confira os fatos desta página</h1><p>O ClaimCheck separa as afirmações, procura fontes e mostra o que elas dizem.</p></div>` : ""}
     <section class="page-card" id="page-card"></section>
     <div class="controls">
       <div class="segmented" role="radiogroup" aria-label="O que verificar">
@@ -203,8 +203,8 @@ function renderOutputContent(out) {
       <div class="empty-icon" aria-hidden="true">
         <svg viewBox="0 0 48 48"><rect x="9" y="7" width="30" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 17h16M16 24h16M16 31h9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="34" r="8" fill="var(--brand)"/><path d="M31.5 34.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <p class="empty-title">Uma leitura, mais perspectiva.</p>
-      <p class="empty-copy">Veja o que tem respaldo, o que diverge das fontes e o que ainda precisa de evidência.</p>
+      <p class="empty-title">Três respostas possíveis</p>
+      <p class="empty-copy">As fontes confirmam a afirmação, dizem o contrário ou não bastam para decidir.</p>
       <div class="outcome-guide"><span><i class="guide-dot supported"></i>Confirmada</span><span><i class="guide-dot refuted"></i>Refutada</span><span><i class="guide-dot uncertain"></i>Inconclusiva</span></div>
     </div>
     ${footer()}`;
@@ -305,7 +305,7 @@ function renderRun(out) {
   let stepperEl = out.querySelector(".stepper");
   let list = out.querySelector(".claims");
   if (!stepperEl) {
-    out.innerHTML = `<div class="run-intro"><p class="eyebrow">CONSULTANDO AS FONTES</p><h2>Cada afirmação, um olhar atento.</h2><p>Os resultados aparecem assim que ficam prontos.</p></div><div class="run-progress" aria-label="Afirmações verificadas"><i></i></div><ol class="stepper"></ol><div class="claims"></div>`;
+    out.innerHTML = `<div class="run-intro"><p class="eyebrow">CONSULTANDO AS FONTES</p><h2>Verificando as afirmações</h2><p>Os resultados aparecem assim que ficam prontos.</p></div><div class="run-progress" aria-label="Afirmações verificadas"><i></i></div><ol class="stepper"></ol><div class="claims"></div>`;
     stepperEl = out.querySelector(".stepper");
     list = out.querySelector(".claims");
   }
@@ -435,7 +435,7 @@ function claimCard(c, index, { tabId, fresh = false }) {
         <span class="claim-label"><span class="claim-index">${String(index + 1).padStart(2, "0")}</span><span class="chip ${verdict}"><span class="dot"></span>${VERDICTS[verdict].label}</span></span>
         ${
           showConfidence
-            ? `<span class="confidence" title="Confiança declarada pelo modelo, sem calibração">Confiança do modelo: ${confidence}%</span>`
+            ? `<span class="confidence" title="Confiança declarada pelo modelo, sem calibração">Confiança: ${confidence}%</span>`
             : ""
         }
       </div>
@@ -529,7 +529,7 @@ function renderSetup({ onboarding }) {
     <div class="setup">
       ${
         onboarding
-          ? `<div class="setup-welcome"><p class="eyebrow">SEU PRIMEIRO PASSO</p><h1>Configure uma vez.<br>Confira quando quiser.</h1><p>Conecte seu modelo para transformar a leitura em uma conversa com as fontes.</p></div>
+          ? `<div class="setup-welcome"><p class="eyebrow">SEU PRIMEIRO PASSO</p><h1>Configure uma vez.<br>Confira quando quiser.</h1><p>O ClaimCheck usa um modelo de linguagem com a sua chave de API.</p></div>
              <p class="lede privacy-note">Sua chave fica neste navegador e é enviada diretamente ao provedor escolhido.</p>`
           : `<div class="setup-head"><button type="button" class="link back" data-back>← Voltar</button><h1>Configurações</h1></div>`
       }

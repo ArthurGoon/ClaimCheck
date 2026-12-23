@@ -17,12 +17,13 @@ test("checkClaim: busca, pede veredito e devolve citações reais", async () => 
     ...wikiRoutes(),
     [
       /api\.openai\.com/,
-      () => chatCompletion(JSON.stringify({ verdict: "refuted", confidence: 0.92, explanation: "Caiu em 1989.", citations: ["E1"] })),
+      () => chatCompletion(JSON.stringify({ verdict: "refuted", confidence: 0.92, explanation: "Caiu em 1989.", quote: "fell on 9 November 1989", citations: ["E1"] })),
     ],
   ]);
   const out = await checkClaim({ claim: "The Berlin Wall fell in 1991.", settings, deps: { fetchImpl, sleep: noSleep } });
   assert.equal(out.verdict, "refuted");
   assert.equal(out.citations[0].url, "https://en.wikipedia.org/wiki/Berlin_Wall");
+  assert.deepEqual(out.quote, { text: "fell on 9 November 1989", id: "E1" });
   assert.equal(out.evidence.length, 1);
 
   const llmCall = fetchImpl.calls.find((c) => c.url.includes("openai"));
@@ -56,7 +57,7 @@ test("checkPage: extrai claims e verifica cada um; erro em um claim não derruba
         if (body.response_format.json_schema.name === "claims") return chatCompletion(JSON.stringify(extraction));
         verifyCalls += 1;
         if (body.messages[1].content.includes("1961")) return jsonResponse({ error: { message: "boom" } }, 400);
-        return chatCompletion(JSON.stringify({ verdict: "supported", confidence: 0.9, explanation: "ok", citations: ["E1"] }));
+        return chatCompletion(JSON.stringify({ verdict: "supported", confidence: 0.9, explanation: "ok", quote: "The Berlin Wall fell", citations: ["E1"] }));
       },
     ],
   ]);

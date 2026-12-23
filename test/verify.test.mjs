@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { finalizeVerdict, normalizeVerdictPayload, NO_CITATION_CONFIDENCE_CAP } from "../lib/verify.js";
 
 const evidence = [
-  { id: "E1", title: "Berlin Wall", url: "https://en.wikipedia.org/wiki/Berlin_Wall", domain: "en.wikipedia.org", provider: "wikipedia-en" },
-  { id: "E2", title: "Fall of the wall", url: "https://example.org/fall", domain: "example.org", provider: "tavily" },
+  { id: "E1", title: "Berlin Wall", url: "https://en.wikipedia.org/wiki/Berlin_Wall", domain: "en.wikipedia.org", provider: "wikipedia-en", text: "The Berlin Wall was built in 1961 by the GDR." },
+  { id: "E2", title: "Fall of the wall", url: "https://example.org/fall", domain: "example.org", provider: "tavily", text: "The wall fell on 9 November 1989, after weeks of protest." },
 ];
 
 test("normalizeVerdictPayload aceita sinônimos e confiança em porcentagem", () => {
@@ -23,7 +23,7 @@ test("normalizeVerdictPayload aceita sinônimos e confiança em porcentagem", ()
 });
 
 test("finalizeVerdict mapeia citações para as evidências reais", () => {
-  const out = finalizeVerdict({ verdict: "refuted", confidence: 0.9, explanation: "Caiu em 1989.", citations: ["E2", "e1", "E2"] }, evidence);
+  const out = finalizeVerdict({ verdict: "refuted", confidence: 0.9, explanation: "Caiu em 1989.", quote: "fell on 9 November 1989", citations: ["E2", "e1", "E2"] }, evidence);
   assert.equal(out.verdict, "refuted");
   assert.equal(out.confidence, 0.9);
   assert.deepEqual(
@@ -36,16 +36,32 @@ test("finalizeVerdict mapeia citações para as evidências reais", () => {
 });
 
 test("finalizeVerdict descarta ids inventados e aceita formatos [E1] e 1", () => {
-  const out = finalizeVerdict({ verdict: "supported", confidence: 0.7, explanation: "", citations: ["E9", "[E1]", "2"] }, evidence);
+  const out = finalizeVerdict({ verdict: "supported", confidence: 0.7, explanation: "", quote: "built in 1961", citations: ["E9", "[E1]", "2"] }, evidence);
   assert.deepEqual(out.citations.map((c) => c.id), ["E1", "E2"]);
 });
 
 test("veredito sem citação válida vira not_enough_evidence com confiança limitada", () => {
-  const out = finalizeVerdict({ verdict: "supported", confidence: 0.95, explanation: "Confia em mim.", citations: ["E7"] }, evidence);
+  const out = finalizeVerdict({ verdict: "supported", confidence: 0.95, explanation: "Confia em mim.", quote: "built in 1961", citations: ["E7"] }, evidence);
   assert.equal(out.verdict, "not_enough_evidence");
   assert.equal(out.confidence, NO_CITATION_CONFIDENCE_CAP);
   assert.equal(out.citations.length, 0);
   assert.equal(out.notes.length, 1);
+  assert.ok(!out.explanation.includes("Confia"), "a explicação do veredito descartado não aparece");
+});
+
+test("veredito precisa de um trecho que exista na fonte citada", () => {
+  const answer = (quote, citations = ["E2"]) => finalizeVerdict({ verdict: "supported", confidence: 0.95, explanation: "x", quote, citations }, evidence);
+
+  const ok = answer("“the wall fell on 9 November 1989 after weeks…”");
+  assert.equal(ok.verdict, "supported");
+  assert.deepEqual(ok.quote, { text: "the wall fell on 9 November 1989 after weeks", id: "E2" });
+
+  for (const quote of ["The wall fell in December 1989", "The Berlin Wall was built in 1961", "1989", "", undefined]) {
+    const out = answer(quote);
+    assert.equal(out.verdict, "not_enough_evidence", String(quote));
+    assert.equal(out.quote, null);
+    assert.equal(out.confidence, NO_CITATION_CONFIDENCE_CAP);
+  }
 });
 
 test("not_enough_evidence sem citação é aceito como está", () => {

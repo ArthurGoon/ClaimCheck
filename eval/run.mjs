@@ -15,13 +15,17 @@
 //   --ids a,b,c      roda só esses ids
 //   --concurrency N  claims em paralelo (padrão 2)
 //   --dataset path   arquivo de claims (padrão eval/claims.json)
+//   --sem-busca      comparação: o modelo responde de memória, sem fontes
+//   --saida path     grava também as respostas neste arquivo
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { checkClaim, mapWithConcurrency, llmOptions } from "../lib/pipeline.js";
-import { testConnection } from "../lib/llm.js";
+import { completeJSON, testConnection } from "../lib/llm.js";
+import { VERDICT_SCHEMA } from "../lib/schemas.js";
+import { PROMPT_VERSION } from "../lib/prompts.js";
 import { LLM_PROVIDERS, SEARCH_PROVIDERS, resolveModel } from "../lib/providers.js";
 import { computeMetrics, formatMatrix, LABELS } from "./metrics.mjs";
 
@@ -36,6 +40,8 @@ const { values: args } = parseArgs({
     ids: { type: "string" },
     concurrency: { type: "string", default: "2" },
     dataset: { type: "string", default: join(here, "claims.json") },
+    "sem-busca": { type: "boolean", default: false },
+    saida: { type: "string" },
     help: { type: "boolean", short: "h" },
   },
 });
@@ -89,7 +95,7 @@ if (args.ids) {
 if (args.limit) dataset = dataset.slice(0, Number(args.limit));
 
 const model = resolveModel(settings);
-console.log(`ClaimCheck eval: ${dataset.length} claims · LLM ${provider}/${model} · busca ${searchProvider}\n`);
+console.log(`ClaimCheck eval: ${dataset.length} claims · LLM ${provider}/${model} · ${args["sem-busca"] ? "sem busca" : `busca ${searchProvider}`}\n`);
 
 // Falha cedo se a chave ou o modelo não funcionarem, antes de gastar buscas.
 try {
@@ -99,11 +105,29 @@ try {
   process.exit(2);
 }
 
+/** Mesmo modelo e mesmos vereditos, só com o que ele já sabe. Mostra quanto a busca acrescenta. */
+async function answerFromMemory(item) {
+  const started = Date.now();
+  const { properties } = VERDICT_SCHEMA;
+  const { verdict, confidence, explanation } = await completeJSON({
+    ...llmOptions(settings),
+    system: `Decide whether the claim is true using only what you know.
+- "supported": the claim is true. "refuted": the claim is false. "not_enough_evidence": you do not know or it cannot be settled.
+- "confidence": number from 0 to 1.
+- "explanation": ONE short sentence in Brazilian Portuguese.
+Answer with JSON only.`,
+    user: `Claim: ${item.claim}`,
+    schema: { ...VERDICT_SCHEMA, required: ["verdict", "confidence", "explanation"], properties: { verdict: properties.verdict, confidence: properties.confidence, explanation: properties.explanation } },
+    schemaName: "verdict",
+  });
+  return { verdict, confidence, explanation, elapsedMs: Date.now() - started };
+}
+
 const startedAt = new Date();
 const rows = await mapWithConcurrency(dataset, Number(args.concurrency) || 2, async (item) => {
   let result;
   try {
-    result = await checkClaim({ claim: item.claim, lang: item.lang, settings });
+    result = args["sem-busca"] ? await answerFromMemory(item) : await checkClaim({ claim: item.claim, lang: item.lang, settings });
   } catch (err) {
     result = { verdict: "error", confidence: 0, explanation: err?.message || String(err), citations: [], evidence: [], warnings: [] };
   }
@@ -115,7 +139,8 @@ const rows = await mapWithConcurrency(dataset, Number(args.concurrency) || 2, as
     predicted: result.verdict,
     confidence: result.confidence,
     explanation: result.explanation,
-    citations: (result.citations || []).map((c) => c.url),
+    quote: result.quote || null,
+    citations: (result.citations || []).map(({ id, title, url }) => ({ id, title, url })),
     evidenceCount: (result.evidence || []).length,
     warnings: result.warnings || [],
     notes: result.notes || [],
@@ -154,6 +179,13 @@ if (latencies.length) {
   console.log(`Tempo médio por claim: ${(mean / 1000).toFixed(1)} s`);
 }
 console.log(`\nMatriz de confusão:\n${formatMatrix(metrics.matrix)}`);
+
+if (args.saida) {
+  const answers = rows.map(({ id, claim, expected, predicted, confidence, explanation, quote, citations }) =>
+    ({ id, claim, expected, predicted, confidence, explanation, ...(args["sem-busca"] ? {} : { quote, citations }) }));
+  const header = { data: startedAt.toISOString().slice(0, 10), modelo: model, busca: args["sem-busca"] ? "nenhuma" : searchProvider, prompt: PROMPT_VERSION };
+  writeFileSync(args.saida, `${JSON.stringify(header).slice(0, -1)},"respostas":[\n${answers.map((r) => JSON.stringify(r)).join(",\n")}\n]}\n`);
+}
 
 const outDir = join(here, "results");
 mkdirSync(outDir, { recursive: true });

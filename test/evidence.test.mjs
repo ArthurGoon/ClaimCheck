@@ -95,3 +95,15 @@ test("selectPassages dá mais peso ao termo raro do que ao nome que aparece em t
     "In 1911 she received the Nobel Prize in Chemistry. Marie Curie is buried in the Panthéon.";
   assert.match(selectPassages(text, "Marie Curie won a Nobel Prize in Chemistry", 60), /1911/);
 });
+
+test("HTML hostil ou quebrado é lido em tempo linear e sem erro", () => {
+  const started = performance.now();
+  for (const piece of ["<nav ", "<", "<!--", "</nav", "<nav>", "<p", "&#99999999;"]) htmlToText(piece.repeat(200_000));
+  assert.ok(performance.now() - started < 5000);
+  assert.equal(stripTags("a &#99999999; b &#x110000; c"), "a b c");
+});
+
+test("htmlToText separa blocos, mantém sinais de menor e descarta o que não é texto", () => {
+  assert.equal(htmlToText("<h1>Título</h1><p>Um <b>texto</b> com 3 < 5.</p><!-- nota --><p>Outro<br>fim"), "Título. Um texto com 3 < 5. Outro. fim");
+  assert.equal(htmlToText("<SCRIPT>var a='<p>x</p>'</SCRIPT>ok<nav>sem fechar"), "ok sem fechar");
+});

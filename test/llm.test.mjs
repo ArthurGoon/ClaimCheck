@@ -5,7 +5,7 @@ import { VERDICT_SCHEMA } from "../lib/schemas.js";
 import { normalizeVerdictPayload } from "../lib/verify.js";
 import { mockFetch, noSleep, jsonResponse, chatCompletion, anthropicMessage, geminiResponse } from "./helpers.mjs";
 
-const VALID = JSON.stringify({ verdict: "supported", confidence: 0.8, explanation: "ok", citations: ["E1"] });
+const VALID = JSON.stringify({ verdict: "supported", confidence: 0.8, explanation: "ok", quote: "fell in 1989", citations: ["E1"] });
 const base = { model: "m", apiKey: "k", system: "sys", user: "usr", schema: VERDICT_SCHEMA, schemaName: "verdict", sleep: noSleep };
 
 test("OpenAI: usa json_schema strict e Bearer", async () => {

@@ -7,6 +7,9 @@ import { SEARCH_PROVIDERS, STORAGE_KEYS, getLlmProvider, resolveModel, runtimeSe
 const DEV_MOCK_KEY = "claimcheckDevMock";
 const MIN_PAGE_CHARS = 40;
 
+// As chaves ficam fora do alcance de qualquer script que rode dentro das páginas.
+chrome.storage.local.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" }).catch(() => {});
+
 chrome.runtime.onInstalled.addListener(() => {
   chrome.sidePanel?.setPanelBehavior?.({ openPanelOnActionClick: true }).catch(() => {});
 });

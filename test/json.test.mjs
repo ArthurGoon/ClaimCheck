@@ -24,7 +24,7 @@ test("parseJsonLoose lança JsonOutputError para lixo ou vazio", () => {
 });
 
 test("validateSchema aprova um veredito válido", () => {
-  const ok = { verdict: "refuted", confidence: 0.9, explanation: "x", citations: ["E1"] };
+  const ok = { verdict: "refuted", confidence: 0.9, explanation: "x", quote: "", citations: ["E1"] };
   assert.deepEqual(validateSchema(ok, VERDICT_SCHEMA), []);
 });
 

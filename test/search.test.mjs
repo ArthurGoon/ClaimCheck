@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { searchBrave, searchTavily } from "../lib/search/web.js";
 import { searchWikipedia } from "../lib/search/wikipedia.js";
-import { gatherEvidence, guessLanguage } from "../lib/search/index.js";
+import { gatherEvidence, guessLanguage, readPage } from "../lib/search/index.js";
 import { mockFetch, noSleep, jsonResponse, textResponse } from "./helpers.mjs";
 
 const article = (title, extract) => () => jsonResponse({ query: { pages: [{ title, extract }] } });
@@ -219,4 +219,26 @@ test("wikipedia: pedido que falhou não fica guardado", async () => {
   await assert.rejects(searchWikipedia("berlin wall", { fetchImpl, sleep: noSleep }));
   failing = false;
   assert.deepEqual(await searchWikipedia("berlin wall", { fetchImpl, sleep: noSleep }), []);
+});
+
+test("readPage não manda cookies e não lê endereço de rede interna, nem por redirecionamento", async () => {
+  const page = "<p>Configuração do roteador da casa, com a senha do wifi.</p>";
+  const redirected = () => Object.defineProperty(textResponse(page), "url", { value: "http://192.168.0.1/admin" });
+  const fetchImpl = mockFetch([[/redireciona/, redirected], [/./, () => textResponse(page)]]);
+  for (const url of ["http://192.168.0.1/", "http://localhost:3000/", "http://[::1]/", "http://roteador/", "http://nas.local/"]) {
+    assert.equal(await readPage(url, { fetchImpl, sleep: noSleep }), "", url);
+  }
+  assert.equal(fetchImpl.calls.length, 0);
+  assert.equal(await readPage("https://redireciona.com/", { fetchImpl, sleep: noSleep }), "");
+  assert.match(await readPage("https://exemplo.com/", { fetchImpl, sleep: noSleep }), /roteador/);
+  assert.equal(fetchImpl.calls.at(-1).init.credentials, "omit");
+});
+
+test("readPage para de baixar uma página enorme", async () => {
+  let sent = 0;
+  const chunk = new TextEncoder().encode("<p>texto da página com algum conteúdo.</p>".repeat(2500));
+  const endless = new ReadableStream({ pull: (c) => { sent += chunk.length; c.enqueue(chunk); } });
+  const fetchImpl = async () => new Response(endless, { headers: { "content-type": "text/html" } });
+  assert.ok((await readPage("https://exemplo.com/", { fetchImpl, sleep: noSleep })).length > 1000);
+  assert.ok(sent < 3_000_000, `${sent} bytes`);
 });

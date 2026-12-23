@@ -1,0 +1,894 @@
+{
+  "data": "2026-12-23",
+  "modelo": "claude-haiku-5-5",
+  "paginas": [
+    {
+      "site": "Wikipédia (pt)",
+      "url": "https://pt.wikipedia.org/wiki/Alberto_Santos-Dumont",
+      "caracteres": 74080,
+      "parcial": true,
+      "idioma": "pt",
+      "afirmacoes": [
+        {
+          "texto": "Alberto Santos Dumont nasceu em Palmira em 20 de julho de 1873 e morreu em Guarujá em 23 de julho de 1932.",
+          "veredito": "supported",
+          "explicacao": "As fontes confirmam nascimento em 20/07/1873 na Fazenda Cabangu, antiga Palmira (atual Santos Dumont), e morte em 23/07/1932 no Guarujá.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Alberto_Santos-Dumont",
+            "https://pt.wikipedia.org/wiki/Museu_de_Cabangu",
+            "https://pt.wikipedia.org/wiki/Santos_Dumont_(Minas_Gerais)"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Santos Dumont conquistou o Prêmio Deutsch em 1901 ao contornar a Torre Eiffel em voo com o dirigível Nº 6.",
+          "veredito": "supported",
+          "explicacao": "As fontes confirmam que Santos Dumont contornou a Torre Eiffel com o dirigível Nº 6 em 19 de outubro de 1901 e recebeu o Prêmio Deutsch, após um acordo.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Santos-Dumont_number_6",
+            "https://en.wikipedia.org/wiki/Henri_Deutsch_de_la_Meurthe",
+            "https://pt.wikipedia.org/wiki/Pr%C3%AAmio_Deutsch"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Em 23 de outubro de 1906, Santos Dumont voou cerca de sessenta metros com o Oiseau de Proie no Campo de Bagatelle, em Paris.",
+          "veredito": "supported",
+          "explicacao": "E2 afirma que, em 23 de outubro de 1906, Santos-Dumont voou cerca de 60 metros com o 14-bis (Oiseau de Proie) no Bagatelle, em Paris; E1 cita \"mais de 50 metros\".",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Alberto_Santos-Dumont",
+            "https://en.wikipedia.org/wiki/Santos-Dumont_14-bis"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Em 12 de novembro de 1906, Santos Dumont percorreu 220 metros a seis metros de altura com o Oiseau de Proie III.",
+          "veredito": "supported",
+          "explicacao": "As evidências confirmam o voo de 220 metros em 12 de novembro de 1906 em Bagatelle, com o 14-bis/Oiseau de Proie, e a Wikipédia em inglês cita a altura de seis metros e a criação do Oiseau de Proie III.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/14-bis",
+            "https://en.wikipedia.org/wiki/Alberto_Santos-Dumont",
+            "https://pt.wikipedia.org/wiki/Era_pioneira_da_avia%C3%A7%C3%A3o"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "A Federação Aeronáutica Internacional considera que os irmãos Wright realizaram o primeiro voo controlado e motorizado num aparelho mais pesado que o ar em 17 de dezembro de 1903.",
+          "veredito": "supported",
+          "explicacao": "A Wikipédia em inglês cita a FAI e o Smithsonian ao afirmar que os Wright fizeram o primeiro voo controlado e motorizado mais pesado que o ar em 17 de dezembro de 1903.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Early_flying_machines"
+          ],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "Wikipedia (en)",
+      "url": "https://en.wikipedia.org/wiki/Marie_Curie",
+      "caracteres": 67727,
+      "parcial": true,
+      "idioma": "en",
+      "afirmacoes": [
+        {
+          "texto": "Marie Curie is the only person to have won a Nobel Prize in two different scientific fields.",
+          "veredito": "supported",
+          "explicacao": "Marie Curie é apontada como a única pessoa premiada com Nobel em duas ciências diferentes (Física em 1903 e Química em 1911); Linus Pauling, citado depois, ganhou em química e paz, não em duas ciências.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Nobel_Prize",
+            "https://en.wikipedia.org/wiki/Curie_family"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Marie Curie was the first woman to win a Nobel Prize.",
+          "veredito": "supported",
+          "explicacao": "Uma lista da Wikipédia afirma que a primeira mulher a ganhar um Nobel foi Marie Skłodowska-Curie, em Física, em 1903.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/List_of_women_Nobel_laureates"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "In 1906, Marie Curie became the first woman to be a professor at the University of Paris.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "E1 diz que Marie Curie foi a primeira mulher professora da Sorbonne, mas não menciona 1906 nem a Universidade de Paris como tal; E2 e E3 não confirmam a data.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Sorbonne_University"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Marie Curie founded the Curie Institute in Paris in 1920.",
+          "veredito": "supported",
+          "explicacao": "E1 diz que Marie Skłodowska-Curie e Claudius Regaud estabeleceram a Fondation Curie em 1920, que financiava o Instituto do Rádio; o nome Institut Curie só surgiu em 1970.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Curie_Institute_(Paris)"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Marie Curie died in 1934, aged 66, at the Sancellemoz sanatorium in Passy, Haute-Savoie, France.",
+          "veredito": "supported",
+          "explicacao": "Segundo E1, Marie Curie morreu em 4 de julho de 1934, aos 66 anos, no sanatório Sancellemoz em Passy, Haute-Savoie, de anemia aplástica.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Passy%2C_Haute-Savoie"
+          ],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/bancos-terao-horarios-especiais-de-funcionamento-no-fim-do-ano",
+      "caracteres": 3253,
+      "parcial": false,
+      "idioma": "pt",
+      "afirmacoes": [
+        {
+          "texto": "A Febraban informou que não haverá atendimento presencial nas agências bancárias nos dias 25 e 31 de dezembro e 1º de janeiro.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Os trechos tratam da Revolução de 1974 em Portugal e da história geral da Febraban, sem mencionar atendimento bancário nas datas citadas.",
+          "fontes": [],
+          "destacada": true
+        },
+        {
+          "texto": "O Pix funciona normalmente no fim de ano, inclusive nos feriados.",
+          "veredito": "supported",
+          "explicacao": "A Wikipedia informa que o Pix funciona 24 horas ininterruptamente, o que cobre fins de semana e feriados, inclusive no fim de ano; o trecho não cita o período específico.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Pix"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Na véspera de Natal, 24 de dezembro de 2026, as agências bancárias funcionarão das 9h às 11h no horário de Brasília.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Nenhum trecho trata do horário das agências bancárias em 24 de dezembro de 2026; os trechos falam sobre a cidade de Natal, Brasília, tradições natalinas e futebol sul-africano.",
+          "fontes": [],
+          "destacada": true
+        },
+        {
+          "texto": "O último dia de atendimento presencial nas agências bancárias em 2026 será 30 de dezembro, quarta-feira.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "As evidências tratam de agências postais, do Ueno Bank e dos Correios, sem mencionar o calendário de fim de ano da Febraban ou a data de 30 de dezembro.",
+          "fontes": [],
+          "destacada": true
+        },
+        {
+          "texto": "O atendimento presencial nas agências bancárias será retomado na segunda-feira, 4 de janeiro de 2027.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Nenhum trecho trata do retorno do atendimento presencial em agências bancárias em janeiro de 2027; as evidências falam dos Correios dos EUA, da COVID-19 e de economia.",
+          "fontes": [],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "BBC News Brasil",
+      "url": "https://www.bbc.com/portuguese/articles/c67881912d9eo",
+      "caracteres": 6471,
+      "parcial": false,
+      "idioma": "pt",
+      "afirmacoes": [
+        {
+          "texto": "Um naufrágio encontrado perto da ilha de Kekova, na Turquia, tem entre 4.400 e 4.700 anos e é o mais antigo do mundo.",
+          "veredito": "supported",
+          "explicacao": "As fontes датам o naufrágio perto de Kekova em 4.400–4.700 anos e o descrevem como o mais antigo conhecido do mundo, embora com ressalva de \"acredita-se\".",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/2026_in_archaeology",
+            "https://en.wikipedia.org/wiki/Kekova",
+            "https://en.wikipedia.org/wiki/2026_in_Turkey"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Quatro astronautas da missão Artemis 2 da Nasa alcançaram a maior distância da Terra já percorrida por seres humanos.",
+          "veredito": "supported",
+          "explicacao": "A Artemis II levou quatro astronautas e superou o recorde da Apollo 13, chegando a cerca de 406.771 km da Terra, a maior distância já alcançada por humanos.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Artemis_II",
+            "https://en.wikipedia.org/wiki/New_Space_Race"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "A pintura rupestre encontrada na Indonésia tem 67,8 mil anos e é a mais antiga já conhecida.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "As evidências citam datações de 51.200 anos para a pintura mais antiga conhecida (estudo de 2024), mas nada sobre a pintura de 67,8 mil anos.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Indonesia",
+            "https://en.wikipedia.org/wiki/History_of_Indonesia"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Cientistas detectaram sinais na menor escala da natureza já explorada, conhecida como zeptoverso, usando o Grande Colisor de Hádrons (LHC).",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Os trechos descrevem o LHC e seu histórico, mas nenhum menciona o zeptoverso nem uma detecção de sinais nessa escala.",
+          "fontes": [],
+          "destacada": true
+        },
+        {
+          "texto": "Uma espécie de alga marinha avistada pela primeira vez pela pesquisadora Christine Maggs há cerca de 40 anos foi oficialmente identificada.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Há um perfil de Christine Maggs como ficóloga britânica, mas nenhum trecho menciona a alga Cornish Candy Cane, seu avistamento há 40 anos ou sua identificação oficial.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Christine_Maggs"
+          ],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "g1 Ciência",
+      "url": "https://g1.globo.com/ciencia/noticia/2026/12/10/por-que-jesus-pode-ter-nascido-antes-do-ano-1-do-nosso-calendario.ghtml",
+      "caracteres": 9990,
+      "parcial": false,
+      "idioma": "pt",
+      "afirmacoes": [
+        {
+          "texto": "Dionísio, o Exíguo (475-544) estabeleceu o Anno Domini, a contagem de anos a partir do nascimento de Jesus.",
+          "veredito": "supported",
+          "explicacao": "As fontes confirmam que Dionísio Exíguo criou o Anno Domini, contando os anos a partir do nascimento de Cristo; elas dão nascimento por volta de 470, não 475.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Dion%C3%ADsio%2C_o_Ex%C3%ADguo",
+            "https://en.wikipedia.org/wiki/Dionysius_Exiguus",
+            "https://en.wikipedia.org/wiki/Anno_Domini"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Jesus nasceu, muito provavelmente, entre 6 a.C. e 4 a.C.",
+          "veredito": "supported",
+          "explicacao": "Fontes em inglês afirmam que a maioria dos estudiosos situa o nascimento de Jesus entre 6 e 4 a.C., com base em relatos bíblicos e dados históricos.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Date_of_the_birth_of_Jesus",
+            "https://en.wikipedia.org/wiki/Jesus"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "A maioria dos historiadores identifica o eclipse lunar mencionado por Flávio Josefo com o de março de 4 a.C.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "As evidências citam o eclipse de 13 de março e objeções à data de 4 a.C., mas não dizem que a maioria dos historiadores adota essa identificação.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Herod_the_Great",
+            "https://en.wikipedia.org/wiki/0s_BC"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Os registros de Flávio Josefo localizam o recenseamento de Quirino no ano 6 d.C.",
+          "veredito": "supported",
+          "explicacao": "As evidências indicam que Josefo situa o recenseamento conduzido por Quirino na Judeia em torno de 6 d.C., cerca de 37 anos após a Batalha de Áccio.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Census_of_Quirinius",
+            "https://en.wikipedia.org/wiki/Quirinius"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "O ano 1 d.C. corresponde ao ano 754 desde a fundação de Roma.",
+          "veredito": "supported",
+          "explicacao": "Segundo o artigo sobre Ab urbe condita, o ano 1 d.C. corresponde ao ano 754 AUC, com base na cronologia de Varrão.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Ab_urbe_condita"
+          ],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "Pesquisa Fapesp",
+      "url": "https://revistapesquisa.fapesp.br/ciencia-mundial-cresce-cinco-vezes-em-30-anos-com-asia-no-topo/",
+      "caracteres": 5770,
+      "parcial": false,
+      "idioma": "pt",
+      "afirmacoes": [
+        {
+          "texto": "A produção mundial de artigos científicos passou de cerca de 1,2 milhão em 1996 para 6 milhões em 2025.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Nenhuma evidência traz os números de 1996 (1,2 milhão) ou 2025 (6 milhões) do SCImago; a E1 cita apenas dados da WOS de 2010 e 2020.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Artigo_cient%C3%ADfico"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Desde 2020, cientistas ligados a instituições chinesas publicam mais documentos científicos do que os cientistas dos Estados Unidos.",
+          "veredito": "supported",
+          "explicacao": "A China se tornou a maior publicadora de artigos científicos do mundo em 2016, e em 2022 os EUA ficaram em segundo lugar, atrás da China.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/China",
+            "https://en.wikipedia.org/wiki/United_States"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Mais de 1,35 milhão de artigos científicos foram publicados por cientistas da China em 2025.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "As evidências não trazem o número de artigos chineses em 2025; mostram só que a China é a maior publicadora desde 2016 e publicou 121.500 em 2010.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/China",
+            "https://en.wikipedia.org/wiki/China"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Em 2025, a Ásia concentrava 40,3% da produção científica mundial, mais que a América do Norte e a Europa Ocidental juntas (37,4%).",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Nenhum trecho trata da participação da Ásia, da América do Norte ou da Europa Ocidental na produção científica mundial; os trechos são sobre geografia, esporte e outros temas.",
+          "fontes": [],
+          "destacada": true
+        },
+        {
+          "texto": "O Brasil passou de 9,2 mil artigos científicos em 1996 para 99 mil em 2025.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Nenhum trecho trata da produção de artigos científicos do Brasil nem dos números do SCImago em 1996 ou 2025.",
+          "fontes": [],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "Brasil Escola",
+      "url": "https://brasilescola.uol.com.br/historiab/independencia-brasil.htm",
+      "caracteres": 10659,
+      "parcial": false,
+      "idioma": "pt",
+      "afirmacoes": [
+        {
+          "texto": "O grito da independência do Brasil foi dado por Pedro de Alcântara às margens do Rio Ipiranga, em 7 de setembro de 1822.",
+          "veredito": "supported",
+          "explicacao": "As evidências confirmam que o Grito do Ipiranga foi dado por Pedro de Alcântara às margens do riacho Ipiranga, em São Paulo, em 7 de setembro de 1822.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Independence_of_Brazil",
+            "https://en.wikipedia.org/wiki/Brazilian_War_of_Independence",
+            "https://pt.wikipedia.org/wiki/Hist%C3%B3ria_do_Brasil",
+            "https://en.wikipedia.org/wiki/Ipiranga_Brook"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "A família real portuguesa mudou-se para o Brasil em 1808, fugindo das tropas francesas que invadiram Portugal.",
+          "veredito": "supported",
+          "explicacao": "As fontes confirmam que a família real chegou ao Brasil em 1808 fugindo da ocupação francesa, embora a partida de Lisboa tenha ocorrido em novembro de 1807, pouco antes da invasão.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Transfer_of_the_Portuguese_court_to_Brazil",
+            "https://en.wikipedia.org/wiki/1808",
+            "https://en.wikipedia.org/wiki/Invasion_of_Portugal_(1807)"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Em 16 de dezembro de 1815, D. João VI decretou a elevação do Brasil à condição de parte do Reino Unido.",
+          "veredito": "supported",
+          "explicacao": "Fontes confirmam a data de 16 de dezembro de 1815 para a elevação do Brasil a reino integrante do Reino Unido, por lei emitida pelo príncipe regente João, que depois foi D. João VI.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Jo%C3%A3o_VI_de_Portugal",
+            "https://en.wikipedia.org/wiki/Kingdom_of_Brazil",
+            "https://en.wikipedia.org/wiki/United_Kingdom_of_Portugal%2C_Brazil_and_the_Algarves"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "A Revolução Liberal do Porto eclodiu em 1820.",
+          "veredito": "supported",
+          "explicacao": "As fontes confirmam que a Revolução Liberal do Porto eclodiu em 1820, mais precisamente em 24 de agosto, na cidade do Porto.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Liberal_Revolution_of_1820",
+            "https://pt.wikipedia.org/wiki/Revolu%C3%A7%C3%A3o_liberal_do_Porto",
+            "https://pt.wikipedia.org/wiki/Reino_do_Brasil",
+            "https://en.wikipedia.org/wiki/History_of_Portugal_(1777%E2%80%931834)"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "D. João VI retornou a Portugal em 26 de abril de 1821.",
+          "veredito": "supported",
+          "explicacao": "Várias fontes dizem que D. João VI partiu para Portugal em 26 de abril de 1821, sob pressão das Cortes; a evidência fala em partida, não em chegada.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Pedro_I_do_Brasil",
+            "https://en.wikipedia.org/wiki/Pedro_I_of_Brazil",
+            "https://pt.wikipedia.org/wiki/Jo%C3%A3o_VI_de_Portugal"
+          ],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "Mundo Educação",
+      "url": "https://mundoeducacao.uol.com.br/geografia/amazonia.htm",
+      "caracteres": 14611,
+      "parcial": true,
+      "idioma": "pt",
+      "afirmacoes": [
+        {
+          "texto": "O Rio Amazonas nasce na base da Cordilheira dos Andes, no Peru, e percorre 6.992 quilômetros até a foz no litoral do Pará.",
+          "veredito": "supported",
+          "explicacao": "As evidências dizem que o Amazonas nasce na base dos Andes no sul do Peru, com 6.992 km de extensão, e deságua no norte brasileiro; o Pará não é citado explicitamente.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Rio_Amazonas",
+            "https://en.wikipedia.org/wiki/Amazon_River"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "A Bacia Amazônica tem mais de 7.000.000 km² de área e é a maior bacia hidrográfica do mundo.",
+          "veredito": "supported",
+          "explicacao": "As fontes dizem que a bacia amazônica é a maior do mundo, com cerca de 7 milhões de km²; um trecho da Wikipedia em inglês cita 7.050.000 km².",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Amazon_River",
+            "https://pt.wikipedia.org/wiki/Bacia_do_rio_Amazonas"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "O bioma Amazônia tem área de 4,1 milhões de km² e representa 49% do território brasileiro.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "E2 confirma que o bioma Amazônia ocupa 49,29% do território brasileiro, mas nenhuma evidência informa a área de 4,1 milhões de km².",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Amaz%C3%B4nia"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Entre 2024 e 2025, a área desflorestada da Amazônia foi de 5.796 km².",
+          "veredito": "not_enough_evidence",
+          "explicacao": "As evidências tratam de queimadas e do PRODES de 2019, sem citar o valor de 5.796 km² para 2024–2025.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/2019_Amazon_rainforest_wildfires"
+          ],
+          "destacada": false
+        },
+        {
+          "texto": "Em dezembro de 2024, 964 mil hectares da Amazônia foram atingidos pelo fogo.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Nenhum trecho cita área queimada na Amazônia em dezembro de 2024; os excertos tratam de geografia, desmatamento até 2017 e temas não relacionados.",
+          "fontes": [],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "Toda Matéria",
+      "url": "https://www.todamateria.com.br/segunda-guerra-mundial/",
+      "caracteres": 14524,
+      "parcial": true,
+      "idioma": "pt",
+      "afirmacoes": [
+        {
+          "texto": "O custo total estimado da Segunda Guerra Mundial chegou a 1 trilhão e 385 bilhões de dólares.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "As evidências citam apenas custos parciais, como os 27,8 bilhões de dólares arrecadados pela Alemanha na Europa, mas nenhuma informa o custo total de 1,385 trilhão de dólares.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Segunda_Guerra_Mundial",
+            "https://en.wikipedia.org/wiki/World_War_II"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "A Segunda Guerra Mundial causou cerca de 45 milhões de mortos, 35 milhões de feridos e três milhões de desaparecidos.",
+          "veredito": "refuted",
+          "explicacao": "As fontes estimam entre 60 e 85 milhões de mortos, número bem acima dos 45 milhões afirmados; nenhuma cita feridos ou desaparecidos nesses valores.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Mortos_na_Segunda_Guerra_Mundial",
+            "https://en.wikipedia.org/wiki/World_War_II_casualties",
+            "https://en.wikipedia.org/wiki/World_War_II"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "A Segunda Guerra Mundial começou com a invasão da Polônia pela Alemanha em 1º de setembro de 1939.",
+          "veredito": "supported",
+          "explicacao": "A Wikipédia em português afirma que o ponto inicial geralmente considerado é a invasão alemã da Polônia em 1º de setembro de 1939, com declarações de guerra dias depois.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Segunda_Guerra_Mundial",
+            "https://pt.wikipedia.org/wiki/Aliados_da_Segunda_Guerra_Mundial",
+            "https://pt.wikipedia.org/wiki/Alemanha"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "O Brasil declarou guerra ao Eixo em 22 de agosto de 1942.",
+          "veredito": "supported",
+          "explicacao": "As evidências indicam que o Brasil declarou guerra à Alemanha e à Itália (Eixo) em 22 de agosto de 1942, após o afundamento de navios mercantes.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Brazil_in_World_War_II",
+            "https://en.wikipedia.org/wiki/Allies_of_World_War_II",
+            "https://pt.wikipedia.org/wiki/Aliados_da_Segunda_Guerra_Mundial"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Em 6 de agosto de 1945, os Estados Unidos bombardearam Hiroshima com uma bomba atômica, e em 9 de agosto fizeram o mesmo em Nagasaki.",
+          "veredito": "supported",
+          "explicacao": "As fontes confirmam que os EUA bombardearam Hiroshima em 6 de agosto de 1945 e Nagasaki em 9 de agosto de 1945, com bombas atômicas.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki",
+            "https://en.wikipedia.org/wiki/Debate_over_the_atomic_bombings_of_Hiroshima_and_Nagasaki",
+            "https://en.wikipedia.org/wiki/Nagasaki_Peace_Park",
+            "https://pt.wikipedia.org/wiki/Guerra_do_Pac%C3%ADfico"
+          ],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "eBiografia",
+      "url": "https://www.ebiografia.com/machado_assis/",
+      "caracteres": 15080,
+      "parcial": true,
+      "idioma": "pt",
+      "afirmacoes": [
+        {
+          "texto": "Machado de Assis (1839-1908) foi um escritor brasileiro, um dos nomes mais importantes da literatura brasileira do século XIX.",
+          "veredito": "supported",
+          "explicacao": "As evidências confirmam que Machado de Assis (1839–1908) foi escritor brasileiro, considerado o maior expoente da literatura brasileira, com obra fundamental para as escolas do século XIX.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Machado_de_Assis",
+            "https://pt.wikipedia.org/wiki/Literatura_do_Brasil",
+            "https://en.wikipedia.org/wiki/Machado_de_Assis"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Joaquim Maria Machado de Assis nasceu no Rio de Janeiro em 21 de junho de 1839.",
+          "veredito": "supported",
+          "explicacao": "As fontes confirmam que Machado de Assis nasceu em 21 de junho de 1839 no Rio de Janeiro, no Morro do Livramento.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Machado_de_Assis",
+            "https://pt.wikipedia.org/wiki/Machado_de_Assis"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Machado de Assis foi um dos fundadores da Academia Brasileira de Letras e seu primeiro presidente.",
+          "veredito": "supported",
+          "explicacao": "As fontes confirmam que Machado de Assis esteve entre os fundadores da ABL, em 1897, e foi seu primeiro presidente, eleito por aclamação.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Academia_Brasileira_de_Letras",
+            "https://pt.wikipedia.org/wiki/Machado_de_Assis",
+            "https://en.wikipedia.org/wiki/Machado_de_Assis"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Em 1881, Machado de Assis publicou o romance Memórias Póstumas de Brás Cubas, que marcou o início da fase realista de sua obra.",
+          "veredito": "supported",
+          "explicacao": "As evidências confirmam que o livro foi publicado em 1881 pela Tipografia Nacional e é considerado a obra que iniciou o Realismo no Brasil, embora tenha saído em folhetim em 1880.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Machado_de_Assis",
+            "https://pt.wikipedia.org/wiki/Mem%C3%B3rias_P%C3%B3stumas_de_Br%C3%A1s_Cubas",
+            "https://en.wikipedia.org/wiki/Dom_Casmurro"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "A sessão inaugural da Academia Brasileira de Letras foi realizada em 20 de julho de 1897.",
+          "veredito": "supported",
+          "explicacao": "A Wikipedia em português e em inglês afirmam que a sessão inaugural da Academia ocorreu em 20 de julho de 1897, no Pedagogium, no Rio de Janeiro.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Academia_Brasileira_de_Letras",
+            "https://en.wikipedia.org/wiki/Brazilian_Academy_of_Letters"
+          ],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "Embrapa",
+      "url": "https://www.embrapa.br/soja/cultivos/soja1/historia",
+      "caracteres": 3403,
+      "parcial": false,
+      "idioma": "pt",
+      "afirmacoes": [
+        {
+          "texto": "As primeiras citações à soja aparecem no período entre 2883 e 2838 a.C.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Nenhuma evidência menciona a soja; a E1 lista eventos do século XXIX a.C. e a E2 trata da letra C, sem relação com o tema.",
+          "fontes": [],
+          "destacada": true
+        },
+        {
+          "texto": "Em 1966, o Brasil produziu cerca de 500 mil toneladas de soja.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Nenhuma evidência informa a produção brasileira de soja em 1966; as excertos tratam de safras de anos posteriores, como 2019, e de outros temas.",
+          "fontes": [],
+          "destacada": true
+        },
+        {
+          "texto": "A soja foi introduzida na Europa apenas no final do século XV, como curiosidade, em jardins botânicos da Inglaterra, França e Alemanha.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Nenhum trecho trata da história da soja; os excertos falam de Europa, cacau, futebol e outros temas, sem mencionar a introdução da soja no continente.",
+          "fontes": [],
+          "destacada": true
+        },
+        {
+          "texto": "Pesquisas brasileiras permitiram o cultivo da soja em regiões de baixas latitudes, entre o Trópico de Capricórnio e a linha do Equador, pela primeira vez.",
+          "veredito": "supported",
+          "explicacao": "A Embrapa é associada à adaptação da soja às baixas latitudes, pois cultivares dos EUA não produziam bem no Brasil Central; porém, a exclusividade do \"pela primeira vez\" não é explicitada.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Empresa_Brasileira_de_Pesquisa_Agropecu%C3%A1ria"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Até cerca de 1894, a produção de soja ficou restrita à China.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Os trechos tratam da guerra sino-japonesa e da história da China e do Japão, mas não mencionam a produção de soja antes de 1894.",
+          "fontes": [],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "Fiocruz",
+      "url": "https://portal.fiocruz.br/historia",
+      "caracteres": 3740,
+      "parcial": false,
+      "idioma": "pt",
+      "afirmacoes": [
+        {
+          "texto": "A história da Fundação Oswaldo Cruz começou em 25 de maio de 1900, com a criação do Instituto Soroterápico Federal.",
+          "veredito": "supported",
+          "explicacao": "Fontes em português datam a criação do Instituto Soroterápico em 25 de maio de 1900, no Rio de Janeiro; a E4 cita 1898, e o nome \"Federal\" veio depois.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Funda%C3%A7%C3%A3o_Oswaldo_Cruz",
+            "https://pt.wikipedia.org/wiki/Massacre_de_Manguinhos"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "A reforma sanitária conduzida por Oswaldo Cruz erradicou a epidemia de peste bubônica e a febre amarela da cidade do Rio de Janeiro.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "As evidências dizem que a febre amarela foi erradicada do Rio em 1907, mas não confirmam que a peste bubônica tenha sido erradicada; apenas descrevem campanhas contra ela.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Oswaldo_Cruz",
+            "https://en.wikipedia.org/wiki/Vaccine_Revolt"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "O Instituto Oswaldo Cruz foi peça chave para a criação do Departamento Nacional de Saúde Pública, em 1920.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "O DNSP foi criado em 2 de janeiro de 1920, e seu primeiro diretor, Carlos Chagas, dirigia o Instituto Oswaldo Cruz, mas não se diz que o instituto foi peça-chave da criação.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Departamento_Nacional_de_Sa%C3%BAde_P%C3%BAblica",
+            "https://pt.wikipedia.org/wiki/Funda%C3%A7%C3%A3o_Oswaldo_Cruz"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "A Fiocruz realizou o isolamento do vírus HIV pela primeira vez na América Latina.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "A E1 menciona o isolamento do vírus da SIDA no Brasil por Bernardo Galvão, mas não diz que foi o primeiro na América Latina; E3 trata do Instituto Pasteur.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/Funda%C3%A7%C3%A3o_Oswaldo_Cruz",
+            "https://en.wikipedia.org/wiki/Pasteur_Institute"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Em 2016, a Fiocruz elegeu Nisia Trindade de Lima como a primeira mulher presidente em sua história.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "As evidências confirmam que Nísia foi a primeira mulher a presidir a Fiocruz e que assumiu em janeiro de 2017, mas não informam o ano da eleição.",
+          "fontes": [
+            "https://pt.wikipedia.org/wiki/N%C3%ADsia_Trindade_Lima",
+            "https://en.wikipedia.org/wiki/N%C3%ADsia_Trindade"
+          ],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "NASA",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "caracteres": 8760,
+      "parcial": false,
+      "idioma": "en",
+      "afirmacoes": [
+        {
+          "texto": "Olympus Mons is the largest volcano in the solar system.",
+          "veredito": "supported",
+          "explicacao": "A Wikipedia sobre vulcanismo em Marte cita Olympus Mons entre os maiores vulcões conhecidos do Sistema Solar e o chama de maior em altura; E2 o descreve como a montanha mais alta conhecida.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Shield_volcano",
+            "https://en.wikipedia.org/wiki/Volcanism_on_Mars"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Valles Marineris is the largest canyon in the solar system, extending about 2,400 miles (3,870 kilometers) in length.",
+          "veredito": "refuted",
+          "explicacao": "A E3 confirma que Valles Marineris é o maior cânion do Sistema Solar, mas diz que ele tem mais de 4.000 km (2.500 mi), contrariando o comprimento de 3.870 km informado.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Valles_Marineris"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Mars has a radius of 2,106 miles (3,390 kilometers) and is about half the size of Earth.",
+          "veredito": "supported",
+          "explicacao": "O texto da Wikipedia informa que Marte tem diâmetro médio de 6.779 km, cerca da metade do da Terra; o raio, metade disso, é de cerca de 3.390 km.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Mars"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "A year on Mars lasts 669.6 sols, which is the same as 687 Earth days.",
+          "veredito": "refuted",
+          "explicacao": "As fontes dão cerca de 668,6 sóis (668,6 em E1 e 668,6 em E3) para um ano marciano, não 669,6; a equivalência de 687 dias terrestres está correta.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Mars_sol",
+            "https://en.wikipedia.org/wiki/Timekeeping_on_Mars"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "On Mars, temperatures can reach as high as 70 degrees Fahrenheit (20 degrees Celsius).",
+          "veredito": "supported",
+          "explicacao": "A E2 indica que a temperatura atmosférica de Marte vai até 20 °C (68 °F), o que confirma o valor máximo em Celsius; o 70 °F do claim é um arredondamento aproximado.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Mars"
+          ],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "Prêmio Nobel",
+      "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/",
+      "caracteres": 5202,
+      "parcial": false,
+      "idioma": "en",
+      "afirmacoes": [
+        {
+          "texto": "Albert Einstein was born in Ulm, Württemberg, Germany, on March 14, 1879.",
+          "veredito": "supported",
+          "explicacao": "Múltiplas fontes confirmam que Einstein nasceu em Ulm, no Reino de Württemberg, em 14 de março de 1879.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "https://en.wikipedia.org/wiki/Ulm",
+            "https://en.wikipedia.org/wiki/Einstein_family"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Albert Einstein obtained his doctor's degree in 1905.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Nenhum trecho menciona o doutorado de Einstein; E1 cita apenas os artigos de 1905, e E2 trata do doutorado do filho, Hans Albert, em 1936.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "https://en.wikipedia.org/wiki/Hans_Albert_Einstein"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Albert Einstein published his paper on the general theory of relativity in 1916.",
+          "veredito": "supported",
+          "explicacao": "As evidências indicam que Einstein publicou a teoria geral da relatividade em maio de 1916, no artigo \"Die Grundlage der allgemeinen Relativitätstheorie\".",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/General_relativity",
+            "https://en.wikipedia.org/wiki/Introduction_to_general_relativity",
+            "https://en.wikipedia.org/wiki/Theory_of_relativity"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Albert Einstein received the Copley Medal of the Royal Society of London in 1925.",
+          "veredito": "supported",
+          "explicacao": "A Wikipedia EN do Einstein diz que a Copley Medal só lhe foi concedida em 1925, o que confirma a data citada na afirmação.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Albert_Einstein"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "Albert Einstein died on April 18, 1955, at Princeton, New Jersey.",
+          "veredito": "supported",
+          "explicacao": "A E1 confirma que Einstein morreu em 18 de abril de 1955, e a E3 situa a autópsia no Princeton Hospital nessa data, o que corrobora o local.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Albert_Einstein",
+            "https://en.wikipedia.org/wiki/Thomas_Stoltz_Harvey"
+          ],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "UNICEF",
+      "url": "https://www.unicef.org/history",
+      "caracteres": 2664,
+      "parcial": false,
+      "idioma": "en",
+      "afirmacoes": [
+        {
+          "texto": "UNICEF (the United Nations International Children's Emergency Fund) was established in 1946, in the aftermath of World War II.",
+          "veredito": "supported",
+          "explicacao": "A evidência indica que o UNICEF foi criado em 11 de dezembro de 1946 pela Assembleia Geral da ONU, para ajudar crianças afetadas pela Segunda Guerra Mundial.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/UNICEF"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "UNICEF received the Nobel Peace Prize in 1965.",
+          "veredito": "supported",
+          "explicacao": "As evidências confirmam que o Prêmio Nobel da Paz de 1965 foi concedido ao UNICEF, citado em E1 e E2.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/1965_Nobel_Peace_Prize",
+            "https://en.wikipedia.org/wiki/UNICEF"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "The Convention on the Rights of the Child was adopted in 1989 and is the most widely ratified human rights treaty in history.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "A E1 confirma que a Convenção foi adotada em 1989, mas não diz que ela é o tratado de direitos humanos mais ratificado da história.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Convention_on_the_Rights_of_the_Child"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "The UNICEF Archives are located in UNICEF's New York Headquarters.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Os trechos confirmam que a UNICEF tem sede em Nova York, mas nenhum menciona onde ficam especificamente os Arquivos da UNICEF.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Three_United_Nations_Plaza",
+            "https://en.wikipedia.org/wiki/UNICEF"
+          ],
+          "destacada": true
+        }
+      ]
+    },
+    {
+      "site": "Our World in Data",
+      "url": "https://ourworldindata.org/life-expectancy",
+      "caracteres": 5488,
+      "parcial": false,
+      "idioma": "en",
+      "afirmacoes": [
+        {
+          "texto": "In 1900, the average life expectancy of a newborn was 32 years.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "Nenhuma evidência traz a expectativa de vida global em 1900; E3 cita 47 anos apenas para os EUA, e as demais tratam de outros países ou do ano em geral.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Race_and_health_in_the_United_States"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "By 2021, the average life expectancy of a newborn had risen to 71 years.",
+          "veredito": "supported",
+          "explicacao": "O trecho cita a média mundial de expectativa de vida como 71,0 anos, no contexto de comparação com dados de 2021.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Health_in_Uganda"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "In 2021, the global average life expectancy was just over 70 years.",
+          "veredito": "supported",
+          "explicacao": "O texto da Wikipedia cita que a expectativa de vida global ao nascer subiu para 71 anos em 2021, o que corresponde a \"pouco acima de 70\".",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Human_population_projections"
+          ],
+          "destacada": true
+        },
+        {
+          "texto": "In 1800, no world region had a life expectancy higher than 40 years.",
+          "veredito": "not_enough_evidence",
+          "explicacao": "A evidência cita que a expectativa de vida inglesa era de cerca de 36 anos nos séculos XVII e XVIII, mas não traz dados de todas as regiões do mundo em 1800.",
+          "fontes": [
+            "https://en.wikipedia.org/wiki/Life_expectancy"
+          ],
+          "destacada": true
+        }
+      ]
+    }
+  ]
+}

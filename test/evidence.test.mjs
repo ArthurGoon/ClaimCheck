@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import {
+import { entityQueries,
   tokenize,
   keywordQuery,
   stripTags,
@@ -79,4 +79,19 @@ test("rankEvidence deduplica, limita por domínio, filtra irrelevantes e ordena"
   assert.ok(!urls.some((u) => u.startsWith("ftp")), "só http(s)");
   for (let i = 1; i < ranked.length; i += 1) assert.ok(ranked[i - 1].score >= ranked[i].score);
   assert.ok(ranked.every((r) => r.domain));
+});
+
+test("entityQueries acha o sujeito e o segundo nome próprio", () => {
+  assert.deepEqual(entityQueries("Ice-T began his career as a rapper in 1984."), ["Ice-T"]);
+  assert.deepEqual(entityQueries("Chinatown was directed by Roman Polanski."), ["Chinatown", "Roman Polanski"]);
+  assert.deepEqual(entityQueries("O Brasil conquistou a Copa do Mundo de 2002 em casa."), ["Brasil", "Copa do Mundo de 2002"]);
+  assert.deepEqual(entityQueries("Unison (Celine Dion album) was released in 1990."), ["Unison (Celine Dion album)"]);
+  assert.deepEqual(entityQueries("the sky is blue"), []);
+});
+
+test("selectPassages dá mais peso ao termo raro do que ao nome que aparece em toda frase", () => {
+  const text =
+    "Marie Curie was born in Warsaw and studied there. Marie Curie moved to Paris to study physics. " +
+    "In 1911 she received the Nobel Prize in Chemistry. Marie Curie is buried in the Panthéon.";
+  assert.match(selectPassages(text, "Marie Curie won a Nobel Prize in Chemistry", 60), /1911/);
 });

@@ -1,0 +1,18 @@
+[
+  { "site": "Wikipédia (pt)", "url": "https://pt.wikipedia.org/wiki/Alberto_Santos-Dumont" },
+  { "site": "Wikipedia (en)", "url": "https://en.wikipedia.org/wiki/Marie_Curie" },
+  { "site": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/bancos-terao-horarios-especiais-de-funcionamento-no-fim-do-ano" },
+  { "site": "BBC News Brasil", "url": "https://www.bbc.com/portuguese/articles/c67881912d9eo" },
+  { "site": "g1 Ciência", "url": "https://g1.globo.com/ciencia/noticia/2026/12/10/por-que-jesus-pode-ter-nascido-antes-do-ano-1-do-nosso-calendario.ghtml" },
+  { "site": "Pesquisa Fapesp", "url": "https://revistapesquisa.fapesp.br/ciencia-mundial-cresce-cinco-vezes-em-30-anos-com-asia-no-topo/" },
+  { "site": "Brasil Escola", "url": "https://brasilescola.uol.com.br/historiab/independencia-brasil.htm" },
+  { "site": "Mundo Educação", "url": "https://mundoeducacao.uol.com.br/geografia/amazonia.htm" },
+  { "site": "Toda Matéria", "url": "https://www.todamateria.com.br/segunda-guerra-mundial/" },
+  { "site": "eBiografia", "url": "https://www.ebiografia.com/machado_assis/" },
+  { "site": "Embrapa", "url": "https://www.embrapa.br/soja/cultivos/soja1/historia" },
+  { "site": "Fiocruz", "url": "https://portal.fiocruz.br/historia" },
+  { "site": "NASA", "url": "https://science.nasa.gov/mars/facts/" },
+  { "site": "Prêmio Nobel", "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/" },
+  { "site": "UNICEF", "url": "https://www.unicef.org/history" },
+  { "site": "Our World in Data", "url": "https://ourworldindata.org/life-expectancy" }
+]

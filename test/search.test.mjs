@@ -5,20 +5,57 @@ import { searchWikipedia } from "../lib/search/wikipedia.js";
 import { gatherEvidence, guessLanguage } from "../lib/search/index.js";
 import { mockFetch, noSleep, jsonResponse, textResponse } from "./helpers.mjs";
 
-test("searchWikipedia junta snippet da busca e resumo da página", async () => {
+const article = (title, extract) => () => jsonResponse({ query: { pages: [{ title, extract }] } });
+
+test("searchWikipedia lê o artigo inteiro e fica com o trecho ligado à afirmação", async () => {
+  const filler = Array.from({ length: 40 }, (_, i) => `The wall section number ${i} was inspected by several officers.`).join(" ");
+  const fetchImpl = mockFetch([
+    [/list=search/, () => jsonResponse({ query: { search: [{ title: "Berlin Wall", snippet: "a guarded barrier" }] } })],
+    [
+      /prop=extracts/,
+      article("Berlin Wall", `The Berlin Wall was a guarded concrete barrier.\n\n== History ==\n${filler}\nThe border opened in November 1989 after weeks of protests.`),
+    ],
+  ]);
+  const out = await searchWikipedia("Berlin Wall 1989", { claim: "The Berlin Wall fell in 1989.", lang: "en", fetchImpl, sleep: noSleep });
+  assert.equal(out.length, 1);
+  assert.equal(out[0].url, "https://en.wikipedia.org/wiki/Berlin_Wall");
+  assert.ok(out[0].text.startsWith("The Berlin Wall was a guarded concrete barrier."));
+  assert.match(out[0].text, /opened in November 1989/);
+  assert.doesNotMatch(out[0].text, /== History ==/);
+  assert.equal(out[0].provider, "wikipedia-en");
+  assert.ok(fetchImpl.calls[0].init.headers["Api-User-Agent"].startsWith("ClaimCheck"));
+});
+
+test("searchWikipedia busca também pelo nome próprio e não repete artigo", async () => {
   const fetchImpl = mockFetch([
     [
       /list=search/,
-      () => jsonResponse({ query: { search: [{ title: "Berlin Wall", snippet: 'The <span class="searchmatch">wall</span> fell in 1989' }] } }),
+      (url) =>
+        jsonResponse({
+          query: {
+            search: url.includes("career")
+              ? [{ title: "Hip hop", snippet: "a" }, { title: "Ice-T", snippet: "b" }]
+              : [{ title: "Ice-T", snippet: "b" }],
+          },
+        }),
     ],
-    [/prop=extracts/, () => jsonResponse({ query: { pages: [{ title: "Berlin Wall", extract: "The Berlin Wall was a guarded concrete barrier." }] } })],
+    [/prop=extracts/, article("x", "")],
+  ]);
+  const out = await searchWikipedia("Ice-T began career 1984", {
+    claim: "Ice-T began his career as a rapper in 1984.",
+    fetchImpl,
+    sleep: noSleep,
+  });
+  assert.deepEqual(out.map((r) => r.title), ["Ice-T (Wikipedia EN)", "Hip hop (Wikipedia EN)"]);
+});
+
+test("searchWikipedia usa o trecho da busca se o artigo não puder ser lido", async () => {
+  const fetchImpl = mockFetch([
+    [/list=search/, () => jsonResponse({ query: { search: [{ title: "Berlin Wall", snippet: 'The <span class="searchmatch">wall</span> fell in 1989' }] } })],
+    [/prop=extracts/, () => new Response("erro", { status: 500 })],
   ]);
   const out = await searchWikipedia("Berlin Wall 1989", { lang: "en", fetchImpl, sleep: noSleep });
-  assert.equal(out.length, 1);
-  assert.equal(out[0].url, "https://en.wikipedia.org/wiki/Berlin_Wall");
-  assert.equal(out[0].text, "The wall fell in 1989 … The Berlin Wall was a guarded concrete barrier.");
-  assert.equal(out[0].provider, "wikipedia-en");
-  assert.ok(fetchImpl.calls[0].init.headers["Api-User-Agent"].startsWith("ClaimCheck"));
+  assert.equal(out[0].text, "The wall fell in 1989");
 });
 
 test("searchWikipedia tenta consulta mais curta quando não acha nada", async () => {
@@ -154,4 +191,32 @@ test("a própria página checada não entra como evidência", async () => {
   const urls = out.evidence.map((e) => e.url);
   assert.ok(!urls.includes("https://pt.wikipedia.org/wiki/Bras%C3%ADlia"), urls.join(" "));
   assert.ok(urls.includes("https://en.wikipedia.org/wiki/Bras%C3%ADlia"), "outra edição da Wikipedia continua valendo");
+});
+
+test("wikipedia: afirmações sobre o mesmo assunto reaproveitam os pedidos, no máximo 4 ao mesmo tempo", async () => {
+  let running = 0;
+  let peak = 0;
+  const urls = [];
+  const fetchImpl = async (url) => {
+    urls.push(url);
+    running += 1;
+    peak = Math.max(peak, running);
+    await new Promise((resolve) => setTimeout(resolve, 2));
+    running -= 1;
+    const search = [1, 2, 3].map((n) => ({ title: `Berlin Wall ${n}`, snippet: "wall" }));
+    return jsonResponse({ query: { search, pages: [{ extract: "The Berlin Wall fell in 1989." }] } });
+  };
+  const search = () => searchWikipedia("berlin wall fell 1989", { claim: "The Berlin Wall fell in 1989.", fetchImpl, sleep: noSleep });
+  const [first, second] = await Promise.all([search(), search()]);
+  assert.deepEqual(first, second);
+  assert.equal(new Set(urls).size, urls.length, "nenhum pedido repetido");
+  assert.ok(peak <= 4, `pico de ${peak}`);
+});
+
+test("wikipedia: pedido que falhou não fica guardado", async () => {
+  let failing = true;
+  const fetchImpl = async () => (failing ? jsonResponse({}, 400) : jsonResponse({ query: { search: [], pages: [] } }));
+  await assert.rejects(searchWikipedia("berlin wall", { fetchImpl, sleep: noSleep }));
+  failing = false;
+  assert.deepEqual(await searchWikipedia("berlin wall", { fetchImpl, sleep: noSleep }), []);
 });

@@ -1,0 +1,241 @@
+id,afirmacao,gabarito,v1.2.0,v1.3.0
+fever-100138,Brazilian jiu-jitsu is a form of armed combat.,not_enough_evidence,refuted,refuted
+fever-101118,Sabbir Khan directed a film featuring an Indian actress.,supported,supported,supported
+fever-101552,The Book of Mormon won a Tony Award.,supported,supported,supported
+fever-101619,Ronaldinho has scored 33 goals for the Brazil national basketball team.,supported,not_enough_evidence,refuted
+fever-106526,Two and a Half Men starred Max Weber.,refuted,not_enough_evidence,not_enough_evidence
+fever-10675,Manchester United F.C. was the world's highest-earning tennis club for a season.,refuted,not_enough_evidence,not_enough_evidence
+fever-108917,No Country for Old Men was listed.,supported,not_enough_evidence,not_enough_evidence
+fever-109564,The Independent Spirit Awards are held in California.,supported,supported,supported
+fever-110749,Chris Eubank Jr. was born.,supported,supported,supported
+fever-112273,Sonny & Cher are English speakers.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-115459,The Tenth Doctor appears in his standard suit and blazer.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-115940,Party Down is a show that Lizzy Caplan starred in.,supported,supported,supported
+fever-116464,"Watertown, Massachusetts is a city in Suffolk County.",refuted,not_enough_evidence,refuted
+fever-116565,Hannah and Her Sisters is a 1997 film.,refuted,refuted,refuted
+fever-117153,Alex Jones is a Birther.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-118272,The Walking Dead (comic book) was a franchise inspiration.,supported,supported,supported
+fever-120925,Fargo (season 3) premiered in Paris in 2017.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-121113,Billboard Dad is a genre of music.,not_enough_evidence,not_enough_evidence,refuted
+fever-121238,The heart beats at a resting rate close to 52 beats per minute.,refuted,refuted,refuted
+fever-121251,Syco is an entertainment corporation.,supported,supported,supported
+fever-122239,The Invisible Man was based on a H. G. Wells novel from 1897.,supported,supported,supported
+fever-123488,The Quiet was released in May of 2005.,refuted,refuted,refuted
+fever-124264,Tye Sheridan is a dancer.,refuted,not_enough_evidence,not_enough_evidence
+fever-124622,Nate Diaz refused to ever sign with the UFC.,refuted,refuted,refuted
+fever-125275,The CONCACAF Champions League is rarely organized for football clubs in North America.,refuted,not_enough_evidence,refuted
+fever-126266,Ned Stark was employed with a set of actors in a drama.,not_enough_evidence,supported,supported
+fever-126399,Liverpool is a cultural landmark.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-128176,Rob Sheridan is from Alaska.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-129051,Aestheticism values ethics over cultural themes.,refuted,not_enough_evidence,refuted
+fever-129241,Super Bowl XLV was the first time the Super Bowl was played in the D.C. metropolitan area.,refuted,not_enough_evidence,refuted
+fever-129378,The first inauguration of Bill Clinton was on Neptune.,refuted,not_enough_evidence,refuted
+fever-130627,Kentucky inmates who do not choose electrocution and inmates who committed their crimes after the designated date are executed by fuzzy injection instead of the electric chair.,not_enough_evidence,not_enough_evidence,refuted
+fever-131277,Balibo (film) takes place in Boston only.,refuted,not_enough_evidence,refuted
+fever-131690,The Dodo has only been depicted with a red head.,refuted,refuted,refuted
+fever-131735,Watchmen is a film about superheroes.,supported,supported,supported
+fever-131786,Lorelai Gilmore's mother remains an offscreen and unvoiced character for the entire length of the show.,refuted,refuted,refuted
+fever-131965,Andrew Kevin Walker is a writer.,supported,supported,supported
+fever-132151,Marjorie Gross wrote for a television show.,supported,supported,supported
+fever-134566,Tim McGraw acted in a movie.,supported,supported,supported
+fever-134682,The Lincoln-Douglas debates happened in a town.,refuted,not_enough_evidence,supported
+fever-134710,Starrcade was an annual professional wrestling event that began in 1988.,refuted,refuted,refuted
+fever-135499,Martin Van Buren held office.,supported,supported,supported
+fever-135680,The Prowler is a real-life character.,refuted,refuted,refuted
+fever-136048,Golf is played in Switzerland.,not_enough_evidence,supported,supported
+fever-136413,Victor Frankenstein is an award-winning film.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-136841,Kleshas manifest in exclusively wholesome actions.,refuted,refuted,refuted
+fever-13688,Salt River Valley is on the Mississippi River.,refuted,not_enough_evidence,refuted
+fever-137122,Inside Llewyn Davis won the Grand Prix at Monaco.,not_enough_evidence,not_enough_evidence,refuted
+fever-137198,Rupert Murdoch formed BSkyB in 1990.,supported,supported,supported
+fever-137665,Anne Boleyn was maid of honour to the Queen of Spain.,refuted,refuted,refuted
+fever-13830,Balibo (film) starts in the year 1971.,refuted,not_enough_evidence,refuted
+fever-139118,"The Bassoon King has the subtitle of My Life in Art, Faith, and Idiocy.",supported,not_enough_evidence,supported
+fever-139317,Due Date was shot in space.,refuted,not_enough_evidence,not_enough_evidence
+fever-139762,Ekta Kapoor is a producer.,supported,supported,supported
+fever-140353,Henry II of France did not die.,refuted,refuted,refuted
+fever-142317,Daredevil was produced by a production company.,not_enough_evidence,supported,supported
+fever-142899,Fred Seibert only has a career as a gospel record producer.,refuted,not_enough_evidence,refuted
+fever-143097,Johnny Van Zant is from ancient China.,refuted,not_enough_evidence,refuted
+fever-143123,Daenerys Targaryen was introduced in a novel.,supported,supported,supported
+fever-143816,Kununurra is the location for the production of Australia (2008 film).,not_enough_evidence,supported,supported
+fever-14428,Gordon Ramsay has had apprentices.,supported,not_enough_evidence,not_enough_evidence
+fever-144418,Dark matter is the same as neutrinos.,refuted,refuted,refuted
+fever-145491,George III of the United Kingdom had experiences.,refuted,supported,supported
+fever-145562,"Camden, New Jersey is in Camden County, New York.",refuted,refuted,refuted
+fever-147737,Sebastian Stan was nominated for a Golden Globe Award.,not_enough_evidence,supported,supported
+fever-148255,"Wolfgang Amadeus Mozart was married to a woman named Constanze, who survived him.",supported,not_enough_evidence,supported
+fever-149204,Superhuman abilities may result from human enhancement by nanotechnology developed by MIT.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-150689,John S. McCain Jr. graduated in 1931 and has a fan base.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-151207,Cheese in the Trap (TV series) is a movie.,refuted,refuted,refuted
+fever-151397,Ann Richards was the 43rd Governor of Texas.,not_enough_evidence,refuted,refuted
+fever-151846,Emma Watson is an Irish actress.,refuted,refuted,refuted
+fever-151996,Meghan Markle is someone who campaigns for a cause.,supported,not_enough_evidence,supported
+fever-153086,Macklemore plays chess with Ryan Lewis.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-15425,Kendall Jenner is a person.,supported,supported,supported
+fever-154314,Southern Hospitality was unable to reach the Top 40.,refuted,not_enough_evidence,not_enough_evidence
+fever-154437,Cambridgeshire's county council is underground.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-154811,Toy Story 2 was manufactured by General Electric.,refuted,not_enough_evidence,refuted
+fever-155212,Taran Killam is a person.,supported,supported,supported
+fever-155860,Richard Fortus is a guitarist of Guns N' Roses.,supported,supported,supported
+fever-155955,Janelle Monáe is part of a record label.,supported,supported,supported
+fever-156026,West Ham United F.C. is a basketball club.,refuted,refuted,refuted
+fever-159338,Weill Cornell Medicine has no history of being related to the field of education.,refuted,refuted,refuted
+fever-160775,"Charlotte, North Carolina is home to corporate headquarters of a bank.",supported,supported,supported
+fever-161544,Baz Luhrmann's film Australia stars an Australian actress and film director.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-161566,Baz Luhrmann's film Waluigi is an epic historical romantic drama.,not_enough_evidence,not_enough_evidence,refuted
+fever-161568,Baz Luhrmann has a 2008 film mainly about monkeys.,not_enough_evidence,not_enough_evidence,refuted
+fever-161906,Alan Shepard served in the US Navy.,supported,supported,supported
+fever-164508,The Nobel Prize in Chemistry was given to a human from Holland.,supported,not_enough_evidence,supported
+fever-164893,Syria provided political support to Hezbollah.,supported,not_enough_evidence,not_enough_evidence
+fever-165882,Buffy Summers has been written by Kristy Swanson.,refuted,refuted,refuted
+fever-168092,"Jean-Jacques Dessalines was born on September 20th, 1758 in Hati.",not_enough_evidence,not_enough_evidence,supported
+fever-168530,Rick Yune was on a series that cancelled.,supported,supported,supported
+fever-168608,The Thin Red Line (1998 film) portrays soldiers.,supported,supported,supported
+fever-170095,Ann Biderman is a film editor.,not_enough_evidence,refuted,refuted
+fever-170955,Smriti Mandhana is an Indian soccer player.,not_enough_evidence,refuted,refuted
+fever-172112,Selena Gomez & the Scene's debut album earned a Gold certification and it came out in September.,not_enough_evidence,supported,supported
+fever-172467,"Matteo Renzi was born on January 11th, 1975 in a log cabin.",not_enough_evidence,not_enough_evidence,refuted
+fever-172484,Matteo Renzi has only served as the Prime Minister of Colombia.,refuted,refuted,refuted
+fever-172491,Entourage (film) is a film that grossed over $49 million dollars.,supported,not_enough_evidence,supported
+fever-17252,"The 2013 Africa Cup of Nations was the first held in an odd-numbered year, leading to a 3-year gap between the 2010 and 2013 tournaments.",not_enough_evidence,refuted,refuted
+fever-17273,The Catcher in the Rye is a novel.,supported,supported,supported
+fever-173498,Sancho Panza is a character who appears exclusively in Harry Potter and the Chamber of Secrets.,refuted,refuted,refuted
+fever-17399,Super Bowl XLV was played at Cowboys Stadium.,supported,supported,supported
+fever-174020,The Endless River is the fifteenth studio album of Pink Floyd.,supported,supported,supported
+fever-174979,The 1998 American action drama film The Man in the Iron Mask was written by Randall Wallace.,not_enough_evidence,supported,supported
+fever-178887,Dawood Ibrahim is a crook.,not_enough_evidence,supported,supported
+fever-179088,Cate Blanchett starred in the film The Good German.,supported,not_enough_evidence,supported
+fever-179105,Fritz Lang directed the film The Good German.,refuted,not_enough_evidence,refuted
+fever-181187,Southpaw is a movie in the sports drama genre.,supported,supported,supported
+fever-181254,Sean Gunn was in the church.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-181637,Mogadishu is a village.,refuted,refuted,refuted
+fever-181824,Don Hall is a film writer.,supported,supported,supported
+fever-183593,Finding Dory was written by Harry S. Truman.,refuted,not_enough_evidence,refuted
+fever-183636,Finding Dory was written by Victoria Strouse and it is a film.,not_enough_evidence,supported,supported
+fever-185206,Home for the Holidays stars the fourth stepchild of Charlie Chaplin,refuted,not_enough_evidence,not_enough_evidence
+fever-185288,Bradley Fuller is the sole owner of Platinum Dunes.,refuted,refuted,refuted
+fever-186600,Asylum Records is an English record label.,refuted,not_enough_evidence,refuted
+fever-187317,"Diana, Princess of Wales married Glenn Beck",not_enough_evidence,not_enough_evidence,refuted
+fever-190090,Terrence Howard was in the film Iron Man.,supported,supported,supported
+fever-192029,American Library Association is anything except the largest of its kind.,refuted,not_enough_evidence,refuted
+fever-192176,"Sacre-Coeur, Paris is publicly dedicated to the Sacred Heart of Jesus.",not_enough_evidence,supported,supported
+fever-192582,Live Nation Entertainment is an American global entertainment company.,supported,supported,supported
+fever-192792,A staging area is only an unused piece of land.,refuted,refuted,refuted
+fever-192844,Ian Brennan is a singer.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-19310,The Indian Army is composed of more than 80% of India's currently employed members of the armed forces.,supported,not_enough_evidence,supported
+fever-194172,Jeb Bush's father is Barbara Bush.,refuted,refuted,refuted
+fever-194344,Happiness in Slavery is a song by an American band.,refuted,supported,supported
+fever-194910,Stripes featured only John Denver in a role.,refuted,not_enough_evidence,not_enough_evidence
+fever-195040,There is a studio album called Girl.,supported,not_enough_evidence,supported
+fever-195384,Graffiti was released by Motown Records.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-195941,The Hyksos' chief deity was dead.,not_enough_evidence,refuted,refuted
+fever-1961,Birthday Song (2 Chainz song) was written by Anthony Kilhoffer.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-196992,Diwali is a festival.,supported,supported,supported
+fever-198084,Story of My Life wasn't recorded by One Direction.,refuted,not_enough_evidence,refuted
+fever-198545,Catherine Hardwicke is an award-winning film director.,supported,not_enough_evidence,supported
+fever-198554,Catherine Hardwicke refused to ever work as a screenwriter.,refuted,not_enough_evidence,refuted
+fever-19866,Yemen's temporary capital is not Aden.,refuted,refuted,refuted
+fever-199276,Prince Charles and Lady Diana were married in Puerto Rico.,refuted,not_enough_evidence,refuted
+fever-201076,Regina King acts.,supported,not_enough_evidence,supported
+fever-202469,Tinker Tailor Soldier Spy stars Ben Stiller.,not_enough_evidence,refuted,refuted
+fever-202754,Despicable Me 2 was produced for Universal Pictures.,supported,supported,supported
+fever-203068,Akon has had more than ten songs certified as silver.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-20572,The Catcher in the Rye is a written work.,supported,supported,supported
+fever-206157,"Palo Alto, California is a city.",supported,supported,supported
+fever-207390,Efraim Diveroli was sentenced to federal jail.,supported,not_enough_evidence,supported
+fever-207539,"Mel B partied with Missy ""Misdemeanor"" Elliott.",not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-207543,Mel B released a song on Virgin Records in 2007.,supported,not_enough_evidence,refuted
+fever-209847,Tie Your Mother Down was from Queen's best-selling album.,not_enough_evidence,refuted,refuted
+fever-212323,Mary-Kate Olsen and Ashley Olsen are current child teachers.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-213437,The Originals (TV series) began airing on The CW in October of 2005.,refuted,not_enough_evidence,refuted
+fever-213936,"Gray Matter Interactive Studios, Inc. was only a art studio.",refuted,refuted,refuted
+fever-2147,Elizabeth Olsen was born.,supported,supported,supported
+fever-215491,Weekly Idol is hosted by a musical performer.,supported,not_enough_evidence,supported
+fever-216590,Calcaneal spurs are only detected by audio techniques.,not_enough_evidence,not_enough_evidence,refuted
+fever-216793,Timur decisively defeated the Christian Knights Hospitaller at the Siege of Smyrna.,supported,supported,supported
+fever-217676,The Pelican Brief is based on the novel of the same name by John Grisham.,supported,supported,supported
+fever-219684,Corsica is an island.,supported,supported,supported
+fever-220293,Bullitt is an action film directed by Peter Yates.,not_enough_evidence,supported,supported
+fever-220460,The Church of Jesus Christ of Latter-day Saints has an annual fundraiser.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-220978,The Group of 15 denounced Kenya.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-22187,Highway to Heaven ended its run before the 1990's.,supported,supported,refuted
+fever-224113,Celebrity Rehab with Dr. Drew was set in the Serenity Treatment Center.,not_enough_evidence,refuted,refuted
+fever-224200,The 66th Primetime Emmy Awards occurred in 1970.,refuted,not_enough_evidence,refuted
+fever-225747,David Lloyd George has yet to be the subject of any vote.,refuted,refuted,refuted
+fever-225790,Chinatown's screenplay was by Robert Towne.,supported,supported,supported
+fever-225826,Chinatown is a 1874 film directed by Roman Polanski.,refuted,refuted,refuted
+fever-225871,Revolver has only ever topped a single chart.,refuted,not_enough_evidence,refuted
+fever-226137,Richard Dawkins has been awarded prestigious awards.,supported,not_enough_evidence,supported
+fever-226871,Jenna Jameson started acting in erotic videos in 1999.,refuted,refuted,refuted
+fever-227110,Blank Space is on a top 100 list in the country Austria.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-227366,Giada at Home first aired in Italy.,not_enough_evidence,refuted,refuted
+fever-228320,Island Records was founded by only Batman.,refuted,not_enough_evidence,refuted
+fever-23317,Papua was formerly West Irian.,supported,supported,supported
+fever-23807,Thomas Jefferson founded the University of Virginia after retiring.,supported,not_enough_evidence,supported
+fever-24,The filming of Dilwale Dulhania Le Jayenge ended in Dubai.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-24934,Goldie Hawn was in three movies with Chevy Chase.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-28560,Morgan Fairchild played the role of Jordan Roberts.,supported,supported,supported
+fever-32307,Physics' main goal is to understand the behavior of the universe through the study of matter and its movement.,not_enough_evidence,supported,supported
+fever-32825,The CONCACAF Champions League is organized for football clubs in the evil realm.,not_enough_evidence,refuted,refuted
+fever-35260,Shane McMahon won the European Championship once in 1998.,not_enough_evidence,not_enough_evidence,refuted
+fever-3598,Ice-T began his career as a rapper in 1984.,refuted,not_enough_evidence,not_enough_evidence
+fever-36353,Stephen Hillenburg was born in Kansas.,refuted,not_enough_evidence,refuted
+fever-37390,Taylor Lautner appeared on Modern Family.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-37749,The Mighty Ducks was distributed by Walt Disney Pictures in 2017.,refuted,refuted,refuted
+fever-40876,2 Hearts was the first commercial single since Minogue was diagnosed with breast cancer and it was successful.,not_enough_evidence,supported,supported
+fever-43964,Jackie (2016 film) is a action film.,refuted,not_enough_evidence,refuted
+fever-45699,"On December 27, 1931, Scotty Moore was born.",supported,supported,supported
+fever-46508,Angelsberg is not a town.,refuted,refuted,refuted
+fever-46681,Awkward Black Girl is an American comedy club.,not_enough_evidence,refuted,refuted
+fever-4716,Moscovium is a synthetic element.,supported,supported,supported
+fever-478,Bank of America has centers.,supported,supported,supported
+fever-48482,How to Train Your Dragon 2 was an award-winning film.,supported,not_enough_evidence,not_enough_evidence
+fever-50258,House is a one-man show starring Hugh Laurie.,refuted,not_enough_evidence,refuted
+fever-50260,Physical entities are distinguished by life.,not_enough_evidence,not_enough_evidence,refuted
+fever-50920,A polynomial is an expression and it is important in mathematics.,not_enough_evidence,supported,supported
+fever-51174,Acetylcholine induces neuromodulation by binding to receptors.,not_enough_evidence,supported,supported
+fever-52572,Bad Romance was one of the best-selling stocks of all time.,refuted,not_enough_evidence,supported
+fever-53147,A polynomial consists of things.,supported,not_enough_evidence,not_enough_evidence
+fever-5378,Renato Balestra came from a family of carpenters.,not_enough_evidence,not_enough_evidence,refuted
+fever-5398,Miranda Otto began her cooking career at age 18.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-54586,Sonny & Cher started with record producer David Richards.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-55024,Lorelai Gilmore's father is a banker.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-55703,Aparshakti Khurana works in India.,supported,supported,supported
+fever-56660,The Bloods have distinctive feet signs.,not_enough_evidence,not_enough_evidence,refuted
+fever-57988,Arjit Singh is a man.,not_enough_evidence,supported,supported
+fever-64523,Sandra Bullock worked with HBO.,not_enough_evidence,not_enough_evidence,supported
+fever-66371,Kerplunk was the last album by Green Day released through Lookout Records.,supported,supported,supported
+fever-66489,Melancholia's cast includes Kiefer Sutherland.,supported,supported,supported
+fever-66938,The CONCACAF Champions League is organized for dead bodies.,refuted,refuted,refuted
+fever-67721,The Maze Runner made 348 million American dollars.,supported,not_enough_evidence,supported
+fever-67903,Murda Beatz's real name is Donald Trump.,refuted,not_enough_evidence,refuted
+fever-67971,Baloch people are part of a writers' union.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-68454,James Brolin appeared on The Young and The Restless and General Hospital.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-69173,Yemen is the second-largest country in the Arabian peninsula after Saudi Arabia.,not_enough_evidence,not_enough_evidence,supported
+fever-72403,The House of the Spirits is about the life of a young lady named Clara during the military dictatorship in Chile.,supported,not_enough_evidence,refuted
+fever-73564,Yves Saint Laurent was founded in 1962.,refuted,refuted,supported
+fever-73880,A near-Earth object is a tiny Solar System entity.,supported,not_enough_evidence,not_enough_evidence
+fever-74581,GLOW is a coloring book.,refuted,not_enough_evidence,refuted
+fever-75486,Dulquer Salmaan received a Filmfare Award nomination.,supported,supported,supported
+fever-76112,Bank of America has online and mobile banking platforms in Wisconsin.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-79472,Chris Eubank Jr. is Canadian.,refuted,not_enough_evidence,refuted
+fever-81542,Highway to Heaven began airing in 1994.,refuted,refuted,refuted
+fever-81912,Heath Ledger did not aspire to be a film director.,refuted,not_enough_evidence,refuted
+fever-82196,Martin Van Buren was elected governor.,supported,not_enough_evidence,supported
+fever-83258,Bhagat Singh was a Gemini.,not_enough_evidence,not_enough_evidence,refuted
+fever-84647,Angelsberg is a country.,refuted,refuted,refuted
+fever-85061,Margaret Thatcher was the earliest woman to lead a major political party in the UK.,supported,supported,supported
+fever-85821,Manchester United was sued in 1878.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-87651,Aphrodite is Jewish.,not_enough_evidence,refuted,refuted
+fever-87944,Sora (Kingdom Hearts) went on an adventure with a Disney character.,supported,supported,supported
+fever-88208,The Columbia River has ships and barges for trade.,not_enough_evidence,not_enough_evidence,supported
+fever-89875,Justin Chatwin did not perform in Doctor Who.,refuted,refuted,refuted
+fever-90314,Billboard Dad was released in the 1990s.,supported,supported,supported
+fever-90958,Kerplunk was released through Epitaph Records.,refuted,refuted,refuted
+fever-91984,Joe Rogan moved to Los Angeles in May of 1994.,supported,not_enough_evidence,not_enough_evidence
+fever-93857,George III was succeeded by his daughter.,refuted,refuted,refuted
+fever-93864,An award won by Color of Night is one for the worst film.,supported,supported,supported
+fever-93915,Georges Gilles de la Tourette described literature.,not_enough_evidence,not_enough_evidence,not_enough_evidence
+fever-96262,Medical school around the world shares the same structure.,refuted,not_enough_evidence,refuted
+fever-98020,Brian Michael Bendis has worked in television for the WB network.,not_enough_evidence,not_enough_evidence,not_enough_evidence

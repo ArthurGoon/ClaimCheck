@@ -85,7 +85,7 @@ try {
         await run(`document.querySelectorAll(".frase")[${j}].click()`);
         const [quote, stamp, passage, wide] = await run(`[document.querySelector(".ativa .frase-texto").textContent, document.querySelector(".carimbo b").textContent, document.querySelector(".fonte .trecho-texto")?.textContent, document.documentElement.scrollWidth > innerWidth]`);
         const label = { supported: "Confirmada", refuted: "Refutada", not_enough_evidence: "Inconclusiva" }[claim.verdict];
-        if (quote !== claim.quote || stamp !== label || passage !== claim.passage?.text || wide) wrong.push(`${report.site} ${j}`);
+        if (quote !== claim.quote || stamp !== label || passage !== (claim.passage?.text ?? null) || wide) wrong.push(`${report.site} ${j}`);
       }
     }
     check(`${name}: as frases das ${reports.length} páginas mostram o veredito e o trecho gravados`, wrong.length === 0, wrong.slice(0, 3).join("; "));

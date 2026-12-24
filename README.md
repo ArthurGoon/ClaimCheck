@@ -18,7 +18,7 @@ Conferir um texto na mão exige abrir várias abas e achar a frase certa em cada
 
 **Em 160 afirmações com resposta conhecida, a extensão acertou 128 (80%).** Em 25 ela preferiu dizer que não sabia, e em 7 deu a resposta contrária à da base. A margem de erro vai de 73% a 85%.
 
-**Quando deu uma resposta, acertou 95% das vezes** (128 de 135 confirmações ou recusas). Sem prova nas fontes, a extensão responde "inconclusiva" em vez de arriscar.
+**Quando deu uma resposta, acertou 95% das vezes** (128 de 135 confirmações ou recusas). Sem um trecho que exista na fonte, a resposta vira "inconclusiva". Essa conta não inclui outras 80 frases, que a base deixa em aberto: em 38 delas a extensão deu resposta.
 
 **O modelo sozinho, sem nenhuma fonte, acertou 138 (86%).** Nesta base a busca não aumentou o acerto: o que ela acrescenta é a prova, com o trecho e o link para conferir.
 
@@ -131,7 +131,7 @@ Código sob [MIT](LICENSE). As afirmações em `eval/fever*` vêm do [FEVER](htt
 
 ClaimCheck is a Chrome extension that fact-checks the page you are reading. A language model extracts the factual claims, the extension searches Wikipedia (and optionally the open web), and each claim gets a verdict (confirmed, refuted or inconclusive) with the exact source passage and link. The code checks that the quoted passage really exists in the source; otherwise the verdict becomes inconclusive.
 
-On 160 unseen true or false claims from FEVER, a public fact-checking dataset, it got 128 right (80%, 95% interval 73% to 85%), abstained on 25 and contradicted the label on 7. When it gave a verdict, it was right about 95% of the time. The same model with no sources got 138 right (86%), so on this dataset the search did not raise accuracy: what it adds is evidence the reader can check. [Try the recorded demo](https://arthurgoon.github.io/ClaimCheck/), no install or API key needed.
+On 160 unseen true or false claims from FEVER, a public fact-checking dataset, it got 128 right (80%, 95% interval 73% to 85%), abstained on 25 and contradicted the label on 7. When it gave a verdict, it was right about 95% of the time. That figure leaves out 80 other claims the dataset marks as lacking evidence, where it still gave a verdict on 38. The same model with no sources got 138 right (86%), so on this dataset the search did not raise accuracy: what it adds is evidence the reader can check. [Try the recorded demo](https://arthurgoon.github.io/ClaimCheck/), no install or API key needed.
 
 JavaScript, Manifest V3, structured output, no dependencies. Works with OpenRouter, Anthropic, OpenAI and Gemini using your own API key.
 

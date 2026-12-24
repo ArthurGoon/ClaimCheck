@@ -2863,7 +2863,7 @@ export default {
       "quote": "O Brasil declarou guerra ao Eixo em 22 de agosto de 1942",
       "verdict": "not_enough_evidence",
       "confidence": 0.45,
-      "explanation": "E1 e E2 datam a declaração em 22 de agosto de 1942, mas E3 a датa em 21 de agosto de 1942, havendo divergência sobre a data decisiva.",
+      "explanation": "E1 e E2 datam a declaração em 22 de agosto de 1942, mas E3 a data em 21 de agosto de 1942, havendo divergência sobre a data decisiva.",
       "passage": null,
       "citations": [
        {
@@ -5181,6 +5181,10 @@ export default {
      }
     ],
     "outcome": "errada",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Nawaz Sharif foi o 20º primeiro-ministro do Paquistão no mandato de 2013–2017, embora também tenha ocupado o cargo em outros mandatos com numeração diferente (12º e 14º)."
+    },
     "reason": {
      "origem": "extensão",
      "nota": "Erro da extensão. Nawaz Sharif governou três vezes e é contado como 12º, 14º e 20º primeiro-ministro. Ela leu só o trecho do primeiro mandato."
@@ -5229,7 +5233,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Kevin_Costner"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Kevin Costner não recusou o papel: ele estrelou como Devil Anse Hatfield na minissérie \"Hatfields & McCoys\", exibida pelo History em 2012."
+    }
    },
    {
     "id": "fever-161784",
@@ -5249,7 +5257,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Planet_Hollywood_Las_Vegas"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "not_enough_evidence",
+     "explanation": "Não tenho informação confiável sobre quais entidades operam o Planet Hollywood Las Vegas, e a afirmação não define o conjunto de \"todas as entidades\", então não é possível verificá-la."
+    }
    },
    {
     "id": "fever-16259",
@@ -5274,7 +5286,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Port_of_Longview"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O rio Columbia possui canais de navegação, como o canal de navegação dimensionado mantido pelo Exército dos EUA entre Vancouver e o Oceano Pacífico, usado por grandes navios comerciais."
+    }
    },
    {
     "id": "fever-166907",
@@ -5329,7 +5345,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Socialist_Republic_of_Macedonia"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "A República da Macedônia (atualmente Macedônia do Norte) fica nos Bálcãs, no Sudeste Europeu, e não no norte da Europa."
+    }
    },
    {
     "id": "fever-84041",
@@ -5349,7 +5369,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Ashley_Graham_(model)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "not_enough_evidence",
+     "explanation": "Não tenho certeza de que Ashley Graham tenha estampado a capa de uma edição da Vogue em 2017, e não consigo confirmar a data exata de suas capas da Vogue."
+    }
    },
    {
     "id": "fever-217014",
@@ -5371,7 +5395,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Jab_Harry_Met_Sejal"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "A crítica elogiou a fotografia de Anil Mehta, com suas paisagens da Ladakh e da Europa, além da trilha de A.R. Rahman."
+    }
    },
    {
     "id": "fever-32976",
@@ -5453,7 +5481,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Kenneth_Branagh_on_stage_and_screen"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Kenneth Branagh faz parte do elenco de vozes do filme de animação The Road to El Dorado (2000), embora não seja o protagonista principal."
+    }
    },
    {
     "id": "fever-92816",
@@ -5470,7 +5502,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Charles_Manson"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Charles Manson foi líder de culto e criminoso condenado (morreu em 2017), sem registro de atuação como professor."
+    }
    },
    {
     "id": "fever-93739",
@@ -5490,7 +5526,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Warcraft_(film)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O filme Warcraft (2016) foi distribuído nos Estados Unidos pela Universal Pictures, enquanto a produção foi da Legendary Pictures."
+    }
    },
    {
     "id": "fever-195056",
@@ -5510,7 +5550,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Albert_S._Ruddy"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Albert S. Ruddy, produtor de \"O Poderoso Chefão\", nasceu em 1930, mas a data que me lembro é 28 de março, não 24 de março."
+    }
    },
    {
     "id": "fever-105419",
@@ -5535,7 +5579,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/History_of_YouTube"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O YouTube é um site (youtube.com) que também possui aplicativos, mas isso não o torna \"não um site\"."
+    }
    },
    {
     "id": "fever-106150",
@@ -5571,7 +5619,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/No%C3%ABl_Coward"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "\"Private Lives\" é de fato uma peça de Noël Coward (1930), mas é uma comédia de costumes sobre um casal divorciado, e não uma comédia sobre drogas."
+    }
    },
    {
     "id": "fever-42300",
@@ -5596,7 +5648,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Die_Hard"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "A Good Day to Die Hard (2013) é o quinto filme da franquia Die Hard, com John McClane."
+    }
    },
    {
     "id": "fever-69857",
@@ -5633,7 +5689,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Brubaker"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "\"Brubaker\" (1980), dirigido por Stuart Rosenberg e estrelado por Robert Redford, é um drama carcerário baseado na experiência real de um diretor de prisão no Arkansas."
+    }
    },
    {
     "id": "fever-54877",
@@ -5695,7 +5755,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Trilogy"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Nymphomaniac (2013), de Lars von Trier, é frequentemente apontado como parte da \"Trilogia da Depressão\", ao lado de Anticristo e Melancolia, embora seja um filme lançado em dois volumes."
+    }
    },
    {
     "id": "fever-150125",
@@ -5776,7 +5840,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Dilwale_Dulhania_Le_Jayenge"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "not_enough_evidence",
+     "explanation": "Sei que as filmagens de DDLJ ocorreram em 1994, mas não tenho certeza do mês exato de início para confirmar ou refutar setembro."
+    }
    },
    {
     "id": "fever-223681",
@@ -5890,7 +5958,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Invasion_literature"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "A literatura de invasão (como The War of the Worlds, Invasion of the Body Snatchers e obras contemporâneas de ficção científica) continua presente e popular na cultura atual, em livros, filmes e séries."
+    }
    },
    {
     "id": "fever-186935",
@@ -5968,6 +6040,10 @@ export default {
      }
     ],
     "outcome": "errada",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "A franquia Saw é uma série de filmes de terror, e não uma coleção de insetos ou bugs."
+    },
     "reason": {
      "origem": "base",
      "nota": "Erro da base. Saw é uma franquia de filmes de terror, e não uma coleção de insetos. A extensão está certa."
@@ -6016,7 +6092,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Burj_Khalifa"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Eu me lembro de relatos de que o Burj Khalifa tem cerca de 57 elevadores e alguns escadas rolantes, então a afirmação de zero escadas rolantes provavelmente é falsa, mas não tenho certeza do número exato."
+    }
    },
    {
     "id": "fever-14501",
@@ -6036,7 +6116,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Tort_law_in_China"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "A dinastia Qin (221–206 a.C.) criou diversas leis e normas, como o código legal Qin baseado no legalismo, além da padronização de pesos, medidas, moeda e escrita."
+    }
    },
    {
     "id": "fever-172743",
@@ -6056,7 +6140,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/John_Hodge_(screenwriter)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O roteiro do filme \"A Praia\" (2000), baseado no romance de Alex Garland, foi escrito por John Hodge, que também trabalhou com Danny Boyle."
+    }
    },
    {
     "id": "fever-44837",
@@ -6081,7 +6169,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/DC_Extended_Universe"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Henry Cavill interpretou o Superman em filmes do DC Extended Universe, como O Homem de Aço (2013), Batman v Superman (2016) e Liga da Justiça (2017)."
+    }
    },
    {
     "id": "fever-62637",
@@ -6103,7 +6195,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/1850s"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O romance foi publicado em folhetins na Inglaterra entre 1855 e 1857, e as obras de Dickens foram traduzidas e publicadas na França nessa década, embora eu não tenha certeza da data exata da edição francesa."
+    }
    },
    {
     "id": "fever-96817",
@@ -6123,7 +6219,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Goldie_Hawn"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "A afirmação é falsa: Goldie Hawn venceu o Oscar de Melhor Atriz Coadjuvante por \"Cactus Flower\" (1969) e foi indicada a Melhor Atriz por \"Private Benjamin\" (1980), além de outras indicações."
+    }
    },
    {
     "id": "fever-50116",
@@ -6148,7 +6248,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Peter_Boyle"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O elenco de The Adventures of Pluto Nash (2002) inclui Eddie Murphy (nascido em 1961), Rosario Dawson (1979) e Randy Quaid (1950), todos nascidos no século XX."
+    }
    },
    {
     "id": "fever-33544",
@@ -6198,7 +6302,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Visigothic_Kingdom"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Historiadores concordam que os visigodos foram gradualmente assimilados à cultura hispano-romana, adotando o latim, o direito romano (como no Breviário de Alarico) e, após a conversão de Recaredo em 589, o catolicismo."
+    }
    },
    {
     "id": "fever-134582",
@@ -6215,7 +6323,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/IPhone_4"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O iPhone 4 rodava o iOS (iOS 4 de fábrica, atualizável até o iOS 7), um sistema operacional móvel completo e sofisticado, não apenas \"simples\"."
+    }
    },
    {
     "id": "fever-124677",
@@ -6232,7 +6344,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Zoroastrianism"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "A crença no saoshyant, um salvador que virá para inaugurar a renovação final do mundo (frashokereti), é uma doutrina escatológica central e muito destacada do zoroastrismo, embora \"a mais notável\" seja uma avaliação subjetiva."
+    }
    },
    {
     "id": "fever-110276",
@@ -6249,7 +6365,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Stanley_Williams"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O Stanley Williams mais conhecido (Tookie Williams, cofundador dos Crips) foi executado em 2005, então não poderia ser estudante universitário em 2017, embora o nome seja comum e a afirmação seja ambígua."
+    }
    },
    {
     "id": "fever-61892",
@@ -6294,7 +6414,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Edgar_Wright"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Edgar Wright é cineasta britânico conhecido principalmente como diretor e roteirista, mas também atua como produtor em alguns projetos."
+    }
    },
    {
     "id": "fever-217386",
@@ -6339,7 +6463,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/The_Raven_(2012_film)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O filme \"The Raven\" (2012), dirigido por James McTeigue e estrelado por John Cusack, foi lançado em abril de 2012, portanto não é inédito."
+    }
    },
    {
     "id": "fever-137788",
@@ -6364,7 +6492,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Luke_Cage_(TV_series)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Luke Cage é um super-herói da Marvel Comics, conhecido também como Power Man, com superforça e pele à prova de balas."
+    }
    },
    {
     "id": "fever-84516",
@@ -6385,6 +6517,10 @@ export default {
      }
     ],
     "outcome": "errada",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Chaka Khan teve sucessos crossover como carreira solo sem artistas convidados, como \"I'm Every Woman\" (1978), \"Through the Fire\" (1984) e \"I Feel for You\" (1984), embora a formulação \"sem features\" seja um pouco ambígua."
+    },
     "reason": {
      "origem": "extensão",
      "nota": "Erro da extensão. A fonte confirma o sucesso, mas não diz se havia participação de outro artista. O certo seria inconclusiva."
@@ -6433,7 +6569,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Quran"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O Alcorão é um texto religioso que os muçulmanos acreditam ser a revelação de Allah ao profeta Maomé."
+    }
    },
    {
     "id": "fever-143157",
@@ -6455,7 +6595,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/University_of_Florida"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Em 2013, a Flórida, por meio de lei sancionada pelo governador e aprovada pela legislatura, designou a Universidade da Flórida e a Florida State University como as duas universidades \"preeminentes\" do estado."
+    }
    },
    {
     "id": "fever-93228",
@@ -6497,7 +6641,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Laura_Robson"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Laura Robson é lembrada por ter vencido o torneio juvenil feminino de Wimbledon em 2008, e não por tê-lo perdido, mas minha memória sobre esse detalhe não é totalmente segura."
+    }
    },
    {
     "id": "fever-45829",
@@ -6524,7 +6672,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/MTV_Movie_Award_for_Best_Kiss"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Stomp the Yard (2007) tem como protagonistas Columbus Short e Meagan Good, e Amber Heard não consta no elenco principal que conheço."
+    }
    },
    {
     "id": "fever-143728",
@@ -6544,7 +6696,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Veeru_Devgan"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Veeru Devgan foi um coreógrafo de ação e diretor de cenas de ação do cinema indiano (Bollywood), e não de Hollywood, além de ter falecido em 2003."
+    }
    },
    {
     "id": "fever-6810",
@@ -6569,7 +6725,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Hundred_Years'_War"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "A Guerra Eduardiana (1337–1360, também chamada de Guerra de Eduardo III) é a primeira fase da Guerra dos Cem Anos, embora a frase esteja redigida de forma ambígua quanto ao sujeito."
+    }
    },
    {
     "id": "fever-166923",
@@ -6591,7 +6751,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Baadshah_(1999_film)"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "not_enough_evidence",
+     "explanation": "Há várias produções com o título \"Baadshah\" (inclusive filmes indianos de 1999 e 2011) e não tenho informação confiável sobre quais dublagens cada uma recebeu, então não é possível confirmar a afirmação."
+    }
    },
    {
     "id": "fever-14226",
@@ -6608,7 +6772,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Connie_Nielsen"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Connie Nielsen, embora conhecida principalmente por filmes como \"Gladiador\", também trabalhou em séries de TV, como \"The Following\" e \"Nikita\"."
+    }
    },
    {
     "id": "fever-66580",
@@ -6634,6 +6802,10 @@ export default {
      }
     ],
     "outcome": "errada",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Honeymoon (2015) é o terceiro álbum de estúdio de Lana Del Rey pela Interscope/Polydor, depois de Born to Die e Ultraviolence, embora a contagem dependa de incluir ou não o EP Paradise (2012)."
+    },
     "reason": {
      "origem": "extensão",
      "nota": "Erro da extensão. Ela usou a contagem de todos os álbuns de estúdio (quarto), e a frase fala só dos lançados por gravadora grande."
@@ -6657,7 +6829,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Spider-Man_2"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O roteiro de Homem-Aranha 2 (2004) é de Alvin Sargent, com história de Alfred Gough e Miles Millar, e não de George R. R. Martin."
+    }
    },
    {
     "id": "fever-130614",
@@ -6682,7 +6858,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/List_of_Harry_Potter_characters"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Ron Weasley é personagem de Harry Potter e não faz parte de Game of Thrones."
+    }
    },
    {
     "id": "fever-128123",
@@ -6702,7 +6882,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Mohra"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "\"Mohra\" é conhecido como um filme de ação indiano de 1994 (com Akshay Kumar e Raveena Tandon), e não como um caminhão."
+    }
    },
    {
     "id": "fever-3087",
@@ -6724,7 +6908,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/SummerSlam_(2026)"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "not_enough_evidence",
+     "explanation": "A afirmação é vaga, pois não especifica a edição do SummerSlam, e o SummerSlam costuma ter pre-shows (como o Kickoff), então não consigo confirmar se alguma edição específica pulou o pre-show."
+    }
    },
    {
     "id": "fever-64402",
@@ -6744,7 +6932,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Columbia_River"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O rio Columbia possui um canal de navegação de grande calado, mantido pelo Exército dos EUA, que permite a passagem de grandes navios de Portland até o Oceano Pacífico."
+    }
    },
    {
     "id": "fever-54008",
@@ -6789,7 +6981,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Krak%C3%B3w_UNESCO_City_of_Literature"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "A Cidade da Literatura não é um programa separado: é uma das sete áreas criativas da Rede de Cidades Criativas da UNESCO, criada em 2004."
+    }
    },
    {
     "id": "fever-216192",
@@ -6816,7 +7012,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Tenacious_D_(album)"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O álbum homônimo do Tenacious D (2001) foi, até onde sei, certificado platina pela RIAA, embora eu não tenha certeza absoluta e a afirmação não especifique qual lançamento."
+    }
    },
    {
     "id": "fever-159951",
@@ -6836,7 +7036,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Christa_McAuliffe"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Christa McAuliffe foi professora de estudos sociais na Concord High School, em New Hampshire, onde lecionou antes de ser selecionada para o programa Teacher in Space, e não recusou o cargo."
+    }
    },
    {
     "id": "fever-59410",
@@ -6853,7 +7057,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Amazon_MGM_Studios"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Manchester by the Sea (2016) foi distribuído nos EUA pela Roadside Attractions e pela Amazon Studios, que o adquiriu em Sundance, e não pela Paramount."
+    }
    },
    {
     "id": "fever-7209",
@@ -6878,7 +7086,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Colombiana_(disambiguation)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Colombiana (2011) é um thriller de ação estadunidense-francês dirigido por Olivier Megaton, não um filme irlandês."
+    }
    },
    {
     "id": "fever-63806",
@@ -6903,7 +7115,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/The_Cincinnati_Times-Star"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O The Times de Londres foi fundado em 1785 (como The Daily Universal Register) e The New York Times em 1851, não em 1880."
+    }
    },
    {
     "id": "fever-20497",
@@ -6928,7 +7144,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/List_of_mental_disorders"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Transtorno dissociativo de identidade é um transtorno mental (psiquiátrico), não uma doença de pele."
+    }
    },
    {
     "id": "fever-188142",
@@ -6953,7 +7173,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Prince_Valiant_(1997_film)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "not_enough_evidence",
+     "explanation": "Não tenho registro confiável de um trabalho conjunto entre Stephen Moyer e Ron Perlman, então não é possível confirmar nem refutar a afirmação."
+    }
    },
    {
     "id": "fever-94058",
@@ -6973,7 +7197,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/XHamster"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O XHamster é um site de vídeos adultos que publica conteúdo online, incluindo material próprio produzido por sua equipe e estúdios associados, além do conteúdo enviado por usuários."
+    }
    },
    {
     "id": "fever-36451",
@@ -7030,7 +7258,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Ed_and_Lorraine_Warren"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Ed e Lorraine Warren, investigadores do paranormal, eram católicos romanos praticantes, e a fé católica é central em seu trabalho e em suas biografias."
+    }
    },
    {
     "id": "fever-8248",
@@ -7050,7 +7282,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/The_Good_Wife"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "The Good Wife é uma série de TV norte-americana (CBS, 2009–2016), não um filme, embora existam outras obras de mesmo título."
+    }
    },
    {
     "id": "fever-106850",
@@ -7087,7 +7323,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Aphrodite"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Na mitologia grega, Afrodite é casada com Hefesto, embora tenha tido um caso com Ares, então a afirmação de que ela é solteira é falsa."
+    }
    },
    {
     "id": "fever-159565",
@@ -7132,7 +7372,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Mass_marketing"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Na definição clássica de marketing (Kotler), a propaganda é uma forma paga de apresentação não pessoal, veiculada em mídia de massa, diferentemente da venda pessoal."
+    }
    },
    {
     "id": "fever-34111",
@@ -7157,7 +7401,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Dravidian_languages"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Fidaa é um filme em telugu (2017, dirigido por Sekhar Kammula), e o telugu é uma língua dravidiana."
+    }
    },
    {
     "id": "fever-81519",
@@ -7203,6 +7451,10 @@ export default {
      }
     ],
     "outcome": "errada",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "A data de nascimento de Loretta Sanchez é 7 de janeiro de 1960, mas esse dia foi uma quinta-feira, não uma segunda-feira."
+    },
     "reason": {
      "origem": "base",
      "nota": "Erro da base. 7 de janeiro de 1960 foi uma quinta-feira. A extensão está certa, mas concluiu isso sem uma fonte sobre o dia da semana."
@@ -7226,7 +7478,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Andrew_Carnegie"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "No ensaio \"O Evangelho da Riqueza\" (1889), Andrew Carnegie defendeu que os ricos deveriam usar seu excedente de riqueza para beneficiar a sociedade, em vez de deixá-lo para a família ou gastá-lo de forma supérflua."
+    }
    },
    {
     "id": "fever-204310",
@@ -7251,7 +7507,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Soviet_Union"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "A República Socialista Soviética da Letônia (RSS da Letônia) foi uma república federada da União Soviética entre 1940 e 1991."
+    }
    },
    {
     "id": "fever-223493",
@@ -7268,7 +7528,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Prague_Castle"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O Castelo de Praga recebe cerca de 1,5 a 2 milhões de visitantes por ano, muito acima de 5.000."
+    }
    },
    {
     "id": "fever-24454",
@@ -7288,7 +7552,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Azithromycin"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "A azitromicina é um antibiótico de amplo uso comercializado em praticamente todos os países do mundo, por diversos fabricantes e como genéricos."
+    }
    },
    {
     "id": "fever-61781",
@@ -7315,7 +7583,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Norway"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Geograficamente, a Escandinávia costuma ser definida como a Península Escandinava mais a Dinamarca, e Svalbard e Jan Mayen, apesar de pertencerem à Noruega, ficam fora dessa região; a afirmação é ambígua, pois depende da definição usada."
+    }
    },
    {
     "id": "fever-18477",
@@ -7335,7 +7607,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Psych_season_2"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Pelo que sei, a segunda temporada de Psych estreou em 13 de julho de 2007 na USA Network, após a primeira em julho de 2006, mas não consigo verificar a data exata."
+    }
    },
    {
     "id": "fever-138301",
@@ -7355,7 +7631,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Birthday_Song_(2_Chainz_song)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "\"Birthday Song\", de 2 Chainz (com Kanye West), foi produzida por produtores como Sonny Digital, então a afirmação genérica é verdadeira."
+    }
    },
    {
     "id": "fever-127665",
@@ -7385,7 +7665,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Gal_Gadot"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "not_enough_evidence",
+     "explanation": "Não encontrei um ranking específico de \"maiores rendimentos de atrizes/modelos de Israel\"; sabe-se que Bar Refaeli foi muito citada como top model, mas o patrimônio de Gal Gadot costuma ser estimado acima, o que torna a afirmação ambígua sem uma fonte definida."
+    }
    },
    {
     "id": "fever-129533",
@@ -7422,7 +7706,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Tamerlan_Tsarnaev"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Tamerlan Tsarnaev teve um incidente de agressão doméstica em 2009 (com acusação de agressão), foi investigado por um triplo homicídio em Waltham em 2011 e participou do atentado de Boston em 2013, portanto não foi sempre cumpridor da lei."
+    }
    },
    {
     "id": "fever-22192",
@@ -7442,7 +7730,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Duff_McKagan"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Duff McKagan, baixista do Guns N' Roses, nasceu em 5 de fevereiro de 1964, em Seattle."
+    }
    },
    {
     "id": "fever-184071",
@@ -7462,7 +7754,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Kenneth_Lonergan"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Kenneth Lonergan, dramaturgo e diretor de cinema, é geralmente indicado como nascido em Nova York em 16 de outubro de 1962, segundo minha memória, sem consulta a fontes atuais."
+    }
    },
    {
     "id": "fever-19087",
@@ -7482,7 +7778,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Veep"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Veep venceu o Emmy de Melhor Série de Comédia em 2015, 2016 e 2017, além de prêmios de atuação em categorias de comédia para Julia Louis-Dreyfus."
+    }
    },
    {
     "id": "fever-81391",
@@ -7502,7 +7802,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Cthulhu"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Cthulhu é uma entidade ficcional criada por H. P. Lovecraft, descrita como gigantesca e colossal, e não como microscópica."
+    }
    },
    {
     "id": "fever-119536",
@@ -7571,7 +7875,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Peter_Boyle"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O elenco de The Adventures of Pluto Nash (2002), com Eddie Murphy, Rosario Dawson, Randy Quaid e Joe Pantoliano, não inclui nenhum ator que tenha morrido em 1961, pelo que sei."
+    }
    },
    {
     "id": "fever-202459",
@@ -7610,7 +7918,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Trollhunters%3A_Tales_of_Arcadia"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Trollhunters é uma série animada da Netflix criada por Guillermo del Toro e Marc Guggenheim, baseada na trilogia de livros de del Toro e Daniel Kraus, e não foi feita para gatos."
+    }
    },
    {
     "id": "fever-124462",
@@ -7652,7 +7964,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Chris_Benoit_double-murder_and_suicide"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Chris Benoit foi um lutador profissional canadense que atuou nos Estados Unidos (WWE, WCW) e não tem qualquer ligação exclusiva com a Noruega."
+    }
    },
    {
     "id": "fever-180736",
@@ -7672,7 +7988,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Victoria_(Dance_Exponents_song)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "\"Victoria\" é uma canção da banda brasileira Dance Exponents, não um livro, e a afirmação de que foi lançada como livro em 1982 está errada."
+    }
    },
    {
     "id": "fever-181830",
@@ -7709,7 +8029,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Private_Lives"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Private Lives (1930), de Noël Coward, é classificada como comédia de costumes (comedy of manners), e não como tragédia."
+    }
    },
    {
     "id": "fever-75291",
@@ -7729,7 +8053,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Fargo_season_2"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "A segunda temporada de Fargo se passa em 1979 no Minnesota e na Dakota do Norte, nos Estados Unidos, e não no Canadá."
+    }
    },
    {
     "id": "fever-55801",
@@ -7749,7 +8077,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Human"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "A espécie Homo sapiens não está ameaçada de extinção; com cerca de 8 bilhões de indivíduos, é uma das espécies mais abundantes do planeta."
+    }
    },
    {
     "id": "fever-211873",
@@ -7787,6 +8119,10 @@ export default {
      }
     ],
     "outcome": "errada",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Mohra (1995) recebeu indicações ao Filmfare, que é uma revista e não um jornal, e não tenho certeza da contagem exata de indicações."
+    },
     "reason": {
      "origem": "base",
      "nota": "Erro da base. As nove indicações são do Filmfare, prêmio de uma revista de cinema, e não de um jornal."
@@ -7886,7 +8222,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Mani_Ratnam_filmography"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Mani Ratnam é amplamente reconhecido por modernizar o cinema tamil e indiano e por influenciar gerações de cineastas, embora a formulação seja vaga e avaliativa."
+    }
    },
    {
     "id": "fever-206023",
@@ -7903,7 +8243,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/The_Office_(American_TV_series)"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "The Office (US) começou com audiência modesta em 2005 e não foi o programa de maior faturamento ou audiência no lançamento, além de \"faturamento\" não ser uma métrica usual para séries."
+    }
    },
    {
     "id": "fever-89562",
@@ -7970,7 +8314,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Trevor_Griffiths"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "not_enough_evidence",
+     "explanation": "Sei que Trevor Griffiths, dramaturgo inglês, nasceu em Manchester, mas não tenho certeza do bairro exato, então não consigo confirmar se foi numa área periférica."
+    }
    },
    {
     "id": "fever-68044",
@@ -8004,7 +8352,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Key_%26_Peele"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "not_enough_evidence",
+     "explanation": "Não há registro conhecido de que a dupla Key & Peele tenha ganhado um carro, e a afirmação é vaga demais para ser confirmada ou refutada com segurança."
+    }
    },
    {
     "id": "fever-201453",
@@ -8049,7 +8401,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/The_SpongeBob_SquarePants_Movie"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O filme Bob Esponja: O Filme (2004) tem como elenco principal Tom Kenny, Clancy Brown, Rodger Bumpass e Antonio Banderas, entre outros, e não é estrelado por Donald Trump."
+    }
    },
    {
     "id": "fever-159714",
@@ -8069,7 +8425,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Edgar_Wright"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Edgar Wright é um diretor, roteirista e produtor de cinema britânico, portanto é uma pessoa real."
+    }
    },
    {
     "id": "fever-169328",
@@ -8134,7 +8494,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Victor_Frankenstein_(film)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "\"Victor Frankenstein\" é um filme de terror gótico de 2015, dirigido por Paul McGuigan, com produção classificada como americana."
+    }
    },
    {
     "id": "fever-134615",
@@ -8154,7 +8518,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Muscarinic_acetylcholine_receptor"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Os receptores muscarínicos de acetilcolina são receptores de membrana celular (receptores acoplados à proteína G), portanto são receptores celulares."
+    }
    },
    {
     "id": "fever-227095",
@@ -8171,7 +8539,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Blank_Space"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "\"Blank Space\" de Taylor Swift alcançou posições no topo das paradas austríacas em 2014–2015, então não há impedimento para estar em uma lista top 10 na Áustria."
+    }
    },
    {
     "id": "fever-167166",
@@ -8196,7 +8568,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Westworld"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "A estreia da primeira temporada de Westworld foi em 2 de outubro de 2016, mas o público foi de cerca de 3,3 milhões de espectadores, e não 10 bilhões."
+    }
    },
    {
     "id": "fever-22309",
@@ -8221,7 +8597,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Fred_Armisen_filmography"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "not_enough_evidence",
+     "explanation": "Fred Armisen é conhecido principalmente como ator, comediante e músico, tendo colaborado como roteirista em séries como Portlandia, mas não é claro que seja definido como roteirista de cinema."
+    }
    },
    {
     "id": "fever-216788",
@@ -8263,7 +8643,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/French_Indochina"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "A Indochina Francesa deixou de existir em 1954, após os Acordos de Genebra, então não era uma união de territórios coloniais em 1996."
+    }
    },
    {
     "id": "fever-173922",
@@ -8283,7 +8667,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/An_Education"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "\"An Education\" (2009, dirigido por Lone Scherfig) é normalmente classificado como drama de amadurecimento (coming-of-age), com o romance como apenas um dos elementos, e não como um filme exclusivamente romântico."
+    }
    },
    {
     "id": "fever-141775",
@@ -8325,7 +8713,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Rhythm_Nation"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "not_enough_evidence",
+     "explanation": "Não há como comprovar uma alegação sobre a \"incapacidade\" de Crystal Kay, e não sei de nenhuma informação confiável sobre ela ter ou não gravado uma versão de \"Rhythm Nation\"."
+    }
    },
    {
     "id": "fever-81703",
@@ -8345,7 +8737,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Jack_Falahee"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Jack Falahee é um ator americano nascido em 1989, conhecido por interpretar Connor Walsh em \"How to Get Away with Murder\"."
+    }
    },
    {
     "id": "fever-143526",
@@ -8370,7 +8766,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Wicca"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O Alcorão é o texto sagrado central do Islã, enquanto a Wicca é uma religião neopagã moderna, de origem britânica no século XX, sem relação com o livro."
+    }
    },
    {
     "id": "fever-98107",
@@ -8390,7 +8790,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Henry_Condell"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Henry Condell morreu em 1627, e minha lembrança é que sua viúva, Elizabeth, foi sepultada em 1636, mas não tenho certeza absoluta dessa data."
+    }
    },
    {
     "id": "fever-166847",
@@ -8415,7 +8819,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Drake_Bell_discography"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Creio que Drake Bell lançou o EP \"It's Only Time\" em 2011, mas não tenho certeza absoluta da data e do formato."
+    }
    },
    {
     "id": "fever-120846",
@@ -8432,7 +8840,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Charles_Howard_Hinton"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Charles Howard Hinton é conhecido como matemático e escritor de ficção científica (romances científicos), não como escritor de fantasia."
+    }
    },
    {
     "id": "fever-134854",
@@ -8457,7 +8869,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Judo"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O jiu-jitsu brasileiro descende principalmente do ensino de Mitsuyo Maeda, formado no Kodokan, cujo jiu-jitsu/judô de solo foi transmitido à família Gracie, embora outras tradições japonesas também tenham contribuído."
+    }
    },
    {
     "id": "fever-112877",
@@ -8482,7 +8898,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Elegantly_Wasted"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Michael Hutchence, vocalista do INXS, morreu em 22 de novembro de 1997, em Sydney, na Austrália."
+    }
    },
    {
     "id": "fever-51247",
@@ -8529,7 +8949,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/IMDb"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O IMDb é um site (imdb.com) que reúne informações sobre filmes, séries e celebridades, portanto a afirmação é falsa."
+    }
    },
    {
     "id": "fever-5079",
@@ -8574,7 +8998,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/World_Trade_Center_(2001%E2%80%93present)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "not_enough_evidence",
+     "explanation": "O World Trade Center foi inaugurado oficialmente (dedicado) em 4 de abril de 1973, e a abertura ao público pode ter ocorrido no dia 5, mas não tenho certeza sobre essa data exata, então a afirmação não pode ser confirmada."
+    }
    },
    {
     "id": "fever-30451",
@@ -8649,7 +9077,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/The_Hunger_Games%3A_The_Ballad_of_Songbirds_%26_Snakes"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "A trilogia Jogos Vorazes é um conjunto de livros de Suzanne Collins (2008–2010), e a série de filmes, que começou em 2012, tem quatro longas-metragens, não três."
+    }
    },
    {
     "id": "fever-148798",
@@ -8679,7 +9111,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Glory_Road_(Gillan_album)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Ian Gillan é conhecido principalmente como vocalista do Deep Purple (e também do Black Sabbath e de sua própria banda Gillan), não sendo apenas produtor."
+    }
    },
    {
     "id": "fever-216351",
@@ -8704,7 +9140,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Karluk_languages"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O chagatai é uma língua turcomana que foi falada e usada como língua literária na Ásia Central (Transoxiana, Khorasan, Xinjiang e Afeganistão)."
+    }
    },
    {
     "id": "fever-168986",
@@ -8754,7 +9194,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Amy_Winehouse"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Amy Winehouse morreu em 2011 por intoxicação alcoólica aguda (envenenamento por álcool), e não por \"envenenamento cerebral\"."
+    }
    },
    {
     "id": "fever-48101",
@@ -8776,7 +9220,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Topman"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Topman é uma marca de varejo de moda britânica que pertence ao Frasers Group (antes pertencia à Arcadia Group), ambas empresas de varejo multinacionais do Reino Unido."
+    }
    },
    {
     "id": "fever-88377",
@@ -8796,7 +9244,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Charles_Howard_Hinton"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Charles Howard Hinton nasceu em Londres, na Inglaterra, em 1853, e a Tchecoslováquia só surgiu em 1918."
+    }
    },
    {
     "id": "fever-160595",
@@ -8821,7 +9273,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Jake_Gyllenhaal_on_screen_and_stage"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Jake Gyllenhaal estrelou Jarhead (2005) de Sam Mendes como Anthony Swofford, então ele não desistiu antes das filmagens."
+    }
    },
    {
     "id": "fever-148674",
@@ -8841,7 +9297,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Aarhus"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Aarhus é a segunda maior cidade da Dinamarca, atrás apenas de Copenhague, e não a segunda menor."
+    }
    },
    {
     "id": "fever-62817",
@@ -8888,7 +9348,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/List_of_Minor_League_Baseball_leagues_and_teams"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Minor League Baseball é a organização que administra as ligas profissionais de beisebol abaixo da Major League Baseball nos Estados Unidos e no Canadá, formando uma hierarquia de ligas profissionais."
+    }
    },
    {
     "id": "fever-183489",
@@ -8913,7 +9377,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/The_Golden_Girls"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Estelle Getty era uma atriz conhecida por seu humor, especialmente como Sophia Petrillo em The Golden Girls, o que contradiz a afirmação de que ela se recusa a produzir ações, pensamentos ou imagens humorísticas."
+    }
    },
    {
     "id": "fever-8316",
@@ -8938,7 +9406,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Grateful_Dead"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Brent Mydland foi tecladista e vocalista do Grateful Dead de 1979 até sua morte em 1990."
+    }
    },
    {
     "id": "fever-53165",
@@ -8968,7 +9440,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/List_of_Sebastian_Stan_performances"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Sebastian Stan integrou o elenco da minissérie \"Political Animals\" (USA Network, 2012), no papel de Douglas Hammond, segundo o que lembro."
+    }
    },
    {
     "id": "fever-71511",
@@ -8993,7 +9469,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Porno_(novel)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "T2 Trainspotting é um filme britânico de 2017, uma comédia dramática dirigida por Danny Boyle, e não um livro; a sequência literária de Irvine Welsh chama-se \"Porno\"."
+    }
    },
    {
     "id": "fever-178153",
@@ -9018,7 +9498,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/World_Trade_Center_(2001%E2%80%93present)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "As torres do World Trade Center foram destruídas em 11 de setembro de 2001, após os ataques terroristas em Nova York."
+    }
    },
    {
     "id": "fever-73734",
@@ -9058,7 +9542,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Daggering"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "not_enough_evidence",
+     "explanation": "O termo \"daggering\" tem usos distintos (tosquia de ovelhas, associado a Austrália/Nova Zelândia, e gíria/dança britânica), e não tenho informação segura para determinar qual origem a afirmação se refere."
+    }
    },
    {
     "id": "fever-204458",
@@ -9083,7 +9571,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Brad_Wilk"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Brad Wilk é baterista do Rage Against the Machine, banda formada em 1991 (não em 1986, cinco anos antes de agosto de 1991), portanto a afirmação é falsa."
+    }
    },
    {
     "id": "fever-4864",
@@ -9159,7 +9651,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/South_Wales_Coalfield"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O South Wales Coalfield é uma grande região carbonífera do País de Gales, historicamente uma das mais importantes do Reino Unido."
+    }
    },
    {
     "id": "fever-88946",
@@ -9179,7 +9675,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Brian_Michael_Bendis"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Brian Michael Bendis atuou na mídia audiovisual como co-criador e produtor executivo de séries como Jessica Jones e Powers, além de quadrinhos."
+    }
    },
    {
     "id": "fever-168606",
@@ -9283,7 +9783,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Monk"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Por definição, monges seguem a vida monástica, dedicando-se à oração e à disciplina comunitária ou eremítica em mosteiros ou retiros."
+    }
    },
    {
     "id": "fever-70049",
@@ -9325,7 +9829,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/To_Pimp_a_Butterfly"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "To Pimp a Butterfly, de Kendrick Lamar, tem vendas nos EUA amplamente reportadas acima de 1 milhão de unidades (certificação de platina), o que supera 850 mil, embora eu não tenha um número exato verificado."
+    }
    },
    {
     "id": "fever-83010",
@@ -9369,7 +9877,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean"
      }
     ],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O Piratas do Caribe já existe no Tokyo Disneyland desde a inauguração do parque, em 1983."
+    }
    },
    {
     "id": "fever-151591",
@@ -9410,6 +9922,10 @@ export default {
      }
     ],
     "outcome": "errada",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Júlio César, o ditador, nasceu em 100 a.C., que é posterior a 150 a.C."
+    },
     "reason": {
      "origem": "base",
      "nota": "Erro da base. Júlio César nasceu em 100 a.C., que vem depois de 150 a.C. A extensão está certa."
@@ -9455,7 +9971,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/The_Disaster_Artist_(film)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "not_enough_evidence",
+     "explanation": "Não tenho certeza da data exata do início das filmagens principais de The Disaster Artist; minha impressão é que ocorreram por volta de 2016, não em 2015."
+    }
    },
    {
     "id": "fever-96065",
@@ -9475,7 +9995,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Jefferson_Davis"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Jefferson Davis nasceu em 1808 em Fairview, no atual Condado de Todd, Kentucky, e não no Texas."
+    }
    },
    {
     "id": "fever-99099",
@@ -9500,7 +10024,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/2010s"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "A primeira temporada de Louie estreou na FX em 29 de junho de 2010, o que está na década de 2010."
+    }
    },
    {
     "id": "fever-89815",
@@ -9520,7 +10048,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Russian_sloop_Mirny"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O sloop Mirny foi comandado por Fabian Gottlieb von Bellingshausen na expedição antártica russa de 1819–1821, e não por inteligência artificial."
+    }
    },
    {
     "id": "fever-113712",
@@ -9540,7 +10072,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Saw_II"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Saw II (2005) foi lançado em formatos domésticos como DVD, além de ter sido exibido nos cinemas, o que torna a afirmação verdadeira."
+    }
    },
    {
     "id": "fever-29581",
@@ -9565,7 +10101,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/History_of_Airbus"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O A380 entrou em serviço comercial em 25 de outubro de 2007, com o voo da Singapore Airlines entre Singapura e Sydney."
+    }
    },
    {
     "id": "fever-74752",
@@ -9590,7 +10130,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Jack_Black"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O Tenacious D foi formado em Los Angeles em 1994 por Jack Black e Kyle Gass, segundo as referências conhecidas sobre a banda."
+    }
    },
    {
     "id": "fever-204980",
@@ -9620,7 +10164,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Tyler_Perry"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Tyler Perry é um cineasta, roteirista, produtor e ator americano conhecido por dirigir e produzir filmes como a série Madea e por seu estúdio em Atlanta."
+    }
    },
    {
     "id": "fever-61949",
@@ -9657,7 +10205,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Trollhunters%3A_Tales_of_Arcadia"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Trollhunters foi criada por Guillermo del Toro e Daniel Kraus (baseada no livro de Kraus e del Toro), e não por um cavalo."
+    }
    },
    {
     "id": "fever-144062",
@@ -9699,7 +10251,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Flaked"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Flaked, série da Netflix com Will Arnett, teve temporadas de oito episódios e não há registro de renovação para uma temporada de seis episódios."
+    }
    },
    {
     "id": "fever-125163",
@@ -9736,7 +10292,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Uranium"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Urânio é um elemento químico (símbolo U, número atômico 92), não um país."
+    }
    },
    {
     "id": "fever-199403",
@@ -9756,7 +10316,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Boyhood_(2014_film)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O filme Boyhood (2014), de Richard Linklater, acompanha o crescimento de Mason Evans Jr., interpretado por Ellar Coltrane, da infância até o início da vida adulta."
+    }
    },
    {
     "id": "fever-84661",
@@ -9778,7 +10342,11 @@ export default {
     "explanation": "Nenhuma evidência traz o número de membros mórmons em meados do século XX; os trechos tratam de Esperanto, do anjo Moroni e de outros temas.",
     "passage": null,
     "citations": [],
-    "outcome": "inconclusiva"
+    "outcome": "inconclusiva",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Em meados do século XX (por volta de 1950) a Igreja SUD tinha cerca de 1,1 milhão de membros; o número de aproximadamente 3 milhões só foi atingido no início dos anos 1970."
+    }
    },
    {
     "id": "fever-67727",
@@ -9850,7 +10418,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Bad_Romance"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O primeiro álbum do Selena Gomez & the Scene foi \"Kiss & Tell\" (2009); \"Bad Romance\" é uma música de Lady Gaga, não um álbum do grupo."
+    }
    },
    {
     "id": "fever-222652",
@@ -9870,7 +10442,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/A_United_Kingdom"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Existe o filme \"A United Kingdom\" (2016), dirigido por Amma Asante, sobre Seretse Khama, embora \"United Kingdom\" como país não seja um filme."
+    }
    },
    {
     "id": "fever-156013",
@@ -9925,7 +10501,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Wendy's"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O filme \"Moonlight\" (2016) estreou no Telluride Film Festival, e não em um evento ou local da rede Wendy's."
+    }
    },
    {
     "id": "fever-68628",
@@ -9962,7 +10542,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Alice_Cooper"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "O cantor Alice Cooper nasceu em 4 de fevereiro de 1948 (como Vincent Damon Furnier), não em 3 de julho de 1922."
+    }
    },
    {
     "id": "fever-75922",
@@ -9987,7 +10571,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Cultural_references_to_absinthe"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "A absinta é uma bebida alcoólica de alto teor (geralmente 45% a 74% de álcool), e o etanol tem efeitos psicoativos conhecidos."
+    }
    },
    {
     "id": "fever-28370",
@@ -10029,7 +10617,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Jack_Dylan_Grazer"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Jack Dylan Grazer é um ator americano que começou a carreira ainda criança, ficando conhecido como Eddie em \"It\" (2017), porém hoje já é adulto, o que torna o rótulo \"child actor\" apenas parcialmente atual."
+    }
    },
    {
     "id": "fever-105611",
@@ -10069,7 +10661,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Harris_Jayaraj"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Harris Jayaraj, compositor indiano de cinema, é de Chennai (Tamil Nadu), não de Hyderabad."
+    }
    },
    {
     "id": "fever-191880",
@@ -10111,7 +10707,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Calcaneal_spur"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Esporões calcâneos são detectados rotineiramente por radiografia, e também por ultrassom e ressonância magnética, então a afirmação é falsa."
+    }
    },
    {
     "id": "fever-204556",
@@ -10146,7 +10746,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Commodore_(India)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Commodore é um posto naval, situado entre capitão de mar e guerra e contra-almirante em marinhas como a Royal Navy, embora em algumas delas seja hoje apenas um cargo ou título temporário."
+    }
    },
    {
     "id": "fever-195484",
@@ -10166,7 +10770,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/William_Howard_Taft"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Taft recusou ofertas conhecidas, como a vaga na Suprema Corte oferecida por Theodore Roosevelt em 1902, para continuar seu trabalho nas Filipinas."
+    }
    },
    {
     "id": "fever-227139",
@@ -10191,7 +10799,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/History_of_the_New_Orleans_Pelicans"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O New Orleans Pelicans integram a Divisão Sudoeste da Conferência Oeste da NBA, ao lado de Dallas, Houston, Memphis e San Antonio."
+    }
    },
    {
     "id": "fever-161234",
@@ -10211,7 +10823,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Mamata_Banerjee"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Mamata Banerjee é uma política indiana, ex-Ministra-Chefe de Bengala Ocidental, e não uma musicista francesa."
+    }
    },
    {
     "id": "fever-31631",
@@ -10231,7 +10847,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Chris_Kyle"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Chris Kyle foi um atirador de elite (sniper) dos Navy SEALs, creditado com o maior número de abates confirmados na história militar dos EUA."
+    }
    },
    {
     "id": "fever-173047",
@@ -10268,7 +10888,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Nero"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Nero, o último imperador da linhagem júlio-claudiana, morreu em 68 d.C. e sua morte encerrou a dinastia, seguida pelo Ano dos Quatro Imperadores."
+    }
    },
    {
     "id": "fever-121058",
@@ -10305,7 +10929,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Pattern_recognition"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "Sistemas de reconhecimento de padrões são tipicamente treinados com dados rotulados (aprendizado supervisionado), embora existam abordagens não supervisionadas que não usam rótulos."
+    }
    },
    {
     "id": "fever-146109",
@@ -10325,7 +10953,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/Raees_(2017_film)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O filme Raees (2017) é estrelado por Shah Rukh Khan, ator indiano, ao lado de Mahira Khan e Nawazuddin Siddiqui."
+    }
    },
    {
     "id": "fever-194028",
@@ -10362,7 +10994,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/The_Raven_(2012_film)"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "supported",
+     "explanation": "O filme \"The Raven\" (2012), com John Cusack como Edgar Allan Poe, foi lançado nos Estados Unidos em abril de 2012."
+    }
    },
    {
     "id": "fever-101583",
@@ -10387,7 +11023,11 @@ export default {
       "url": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Guillermo_del_Toro"
      }
     ],
-    "outcome": "certa"
+    "outcome": "certa",
+    "memory": {
+     "predicted": "refuted",
+     "explanation": "Guillermo del Toro é um diretor, roteirista e produtor de cinema reconhecido, com filmes como \"O Labirinto do Fauno\" e \"A Forma da Água\", vencedor do Oscar de Melhor Filme."
+    }
    }
   ],
   "summary": {

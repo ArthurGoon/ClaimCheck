@@ -14,6 +14,9 @@ const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root));
 const json = (path) => JSON.parse(read(path).toString());
 
+/** O modelo escreveu uma palavra com letras cirílicas iguais às latinas. Só a grafia muda. */
+const latin = (text) => text.replaceAll("датa", "data");
+
 /** Resultado de uma página no formato que o painel recebe da extensão. */
 function toReport(page, meta) {
   const claims = page.afirmacoes.map((a) => {
@@ -23,7 +26,7 @@ function toReport(page, meta) {
       quote: a.trecho_da_pagina,
       verdict: a.veredito,
       confidence: a.confianca,
-      explanation: a.explicacao,
+      explanation: latin(a.explicacao),
       passage: a.trecho_da_fonte,
       citations: a.citadas.map((id) => evidence.find((e) => e.id === id)),
       evidence,
@@ -50,7 +53,13 @@ export function buildData() {
   const test = json("eval/fever_novas_resultado.json");
   const memory = json("eval/fever_novas_sem_busca.json");
   const reasons = json("eval/fever_novas_erros.json");
-  const answers = test.respostas.map((r) => ({ ...r, outcome: outcome(r), ...(reasons[r.id] ? { reason: reasons[r.id] } : {}) }));
+  const alone = new Map(memory.respostas.map(({ id, predicted, explanation }) => [id, { predicted, explanation }]));
+  const answers = test.respostas.map((r) => ({
+    ...r,
+    outcome: outcome(r),
+    ...(alone.has(r.id) ? { memory: alone.get(r.id) } : {}),
+    ...(reasons[r.id] ? { reason: reasons[r.id] } : {}),
+  }));
   const known = (rows) => rows.filter((r) => r.expected !== "not_enough_evidence");
   const summary = (rows) => {
     const counts = { total: rows.length, certa: 0, inconclusiva: 0, errada: 0 };

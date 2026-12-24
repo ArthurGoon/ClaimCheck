@@ -1,0 +1,6 @@
+Fontes da página, reduzidas aos caracteres usados (pyftsubset, woff2).
+
+manchete, manchete-italica              Noto Serif Display Bold e Bold Italic   OFL.txt
+recorte, recorte-negrito, recorte-italico   TeX Gyre Schola                     GUST-FONT-LICENSE.txt
+texto, texto-negrito                    TeX Gyre Heros                          GUST-FONT-LICENSE.txt
+rotulo                                  TeX Gyre Heros Condensed Bold           GUST-FONT-LICENSE.txt

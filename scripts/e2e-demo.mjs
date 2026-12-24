@@ -56,42 +56,77 @@ try {
       return false;
     };
     const inPanel = (code) => `(() => { const document = window.document.getElementById("painel").contentDocument; return ${code}; })()`;
-    const pick = (id, value, type = "change") => run(`(() => { const e = document.getElementById("${id}"); e.value = ${JSON.stringify(value)}; e.dispatchEvent(new Event("${type}")); })()`);
+    const text = (selector) => run(`document.querySelector(${JSON.stringify(selector)})?.textContent ?? ""`);
+    const fits = () => run("document.documentElement.scrollWidth <= innerWidth");
+    const settle = () => new Promise((r) => setTimeout(r, 1800));
+    const { reports } = data.pages;
+    const { summary, memory } = data.test;
 
-    check(`${name}: abre com um resultado pronto`, await until(inPanel(`document.querySelectorAll(".claims > .claim").length === ${data.pages.reports[0].claims.length}`)));
-    await run("document.fonts.ready.then(() => true)");
+    /* A checagem */
+    const first = reports.findIndex((r) => r.site === "Toda Matéria");
+    check(`${name}: abre com uma frase já checada`, await until(`document.querySelector(".frases .ativa .margem .forma") && document.querySelector(".fonte .carimbo")`));
+    check(`${name}: o trecho mostrado é o gravado`, (await text(".fonte .trecho-texto")) === reports[first].claims[1].passage.text);
+    await settle();
     await screenshot(tab, join(outDir, `${name}-inicio.png`));
-    check(`${name}: sem rolagem lateral`, await run("document.documentElement.scrollWidth <= innerWidth") && (await run(inPanel("document.documentElement.scrollWidth <= document.documentElement.clientWidth"))));
+    check(`${name}: sem rolagem lateral`, await fits());
 
-    await run(inPanel(`document.querySelector("[data-locate='1']").click()`));
-    check(`${name}: "Mostrar na página" marca o trecho certo`, await until(`document.querySelector("#trechos .marcado")?.textContent === ${JSON.stringify(data.pages.reports[0].claims[1].quote)}`));
+    await run(`(() => { const b = document.querySelectorAll(".frase"); for (const i of [4, 0, 2, 3]) b[i].click(); })()`);
+    await settle();
+    check(`${name}: cliques seguidos ficam na última frase`, (await run(`[...document.querySelectorAll(".frases li")].findIndex((li) => li.matches(".ativa"))`)) === 3 && (await run(`document.querySelectorAll(".frases .tinta").length`)) === 1);
+    check(`${name}: sem trecho, a fonte diz que não decidiu`, /inconclusiva/i.test(await text(".carimbo")) && !(await run(`!!document.querySelector(".fonte .trecho-texto")`)));
 
-    const index = width > 1000 ? 12 : 3;
-    await pick("pagina", String(index));
-    check(`${name}: trocar de página repete a verificação`, await until(inPanel(`!!document.querySelector(".stepper")`)));
-    if (width > 1000) {
-      check(`${name}: a repetição termina com as afirmações gravadas`, await until(inPanel(`document.querySelector(".summary") && [...document.querySelectorAll(".claims > .claim > .claim-text")].map((e) => e.textContent).join("|") === ${JSON.stringify(data.pages.reports[index].claims.map((c) => c.claim).join("|"))}`)));
+    const wrong = [];
+    for (const [i, report] of reports.entries()) {
+      await run(`document.querySelectorAll("#paginas button")[${i}].click()`);
+      for (const [j, claim] of report.claims.entries()) {
+        await run(`document.querySelectorAll(".frase")[${j}].click()`);
+        const [quote, stamp, passage, wide] = await run(`[document.querySelector(".ativa .frase-texto").textContent, document.querySelector(".carimbo b").textContent, document.querySelector(".fonte .trecho-texto")?.textContent, document.documentElement.scrollWidth > innerWidth]`);
+        const label = { supported: "Confirmada", refuted: "Refutada", not_enough_evidence: "Inconclusiva" }[claim.verdict];
+        if (quote !== claim.quote || stamp !== label || passage !== claim.passage?.text || wide) wrong.push(`${report.site} ${j}`);
+      }
     }
+    check(`${name}: as frases das ${reports.length} páginas mostram o veredito e o trecho gravados`, wrong.length === 0, wrong.slice(0, 3).join("; "));
 
-    check(`${name}: números do teste iguais aos de eval/`, (await run(`document.querySelector("#numeros").innerText`)).includes(`${data.test.summary.certa} de ${data.test.summary.certa + data.test.summary.errada}`));
-    const wrong = known.filter((a) => a.outcome === "errada").length;
-    check(`${name}: a lista abre nas divergências`, (await run(`document.getElementById("contagem").textContent`)).startsWith(`${wrong} `), `${wrong}`);
-    await run(`document.querySelector("#lista summary")?.click()`);
-    await run(`document.getElementById("t-teste").scrollIntoView({ behavior: "instant" })`);
+    /* As marcas do teste */
+    await run(`document.getElementById("teste").scrollIntoView({ behavior: "instant" })`);
+    await settle();
     await screenshot(tab, join(outDir, `${name}-teste.png`));
-    await run(`document.getElementById("t-lista").scrollIntoView({ behavior: "instant" })`);
-    await screenshot(tab, join(outDir, `${name}-lista.png`));
+    const groups = () => run(`[...document.querySelectorAll(".grupo b")].map((b) => Number(b.textContent)).join()`);
+    const ask = async (i) => {
+      await run(`document.querySelectorAll("#perguntas button")[${i}].click()`);
+      await settle();
+      return [await text("#numero"), await groups()].join(" ");
+    };
+    const share = (k, n) => `${Math.round((100 * k) / n)}%`;
+    const base = data.test.answers.filter((a) => a.reason?.origem === "base").length;
+    check(`${name}: uma marca por frase`, (await run(`document.querySelectorAll("#marcas .marca").length`)) === known.length, `${known.length}`);
+    const expected = [
+      `${share(summary.certa, summary.total)} ${summary.certa},${summary.inconclusiva},${summary.errada}`,
+      `${share(summary.certa, summary.certa + summary.errada)} ${summary.certa},${summary.errada},${summary.inconclusiva}`,
+      `${share(memory.certa, memory.total)} ${memory.certa},${memory.inconclusiva},${memory.errada}`,
+      `${summary.errada} ${summary.errada - base},${base}`,
+    ];
+    for (const [i, want] of expected.entries()) {
+      const got = await ask(i);
+      check(`${name}: pergunta ${i + 1} com os números de eval/`, got === want, got);
+    }
+    await screenshot(tab, join(outDir, `${name}-erros.png`));
+    await run(`document.querySelectorAll("#perguntas button")[0].click()`);
+    const mismatched = await run(`(() => { const bad = []; for (const m of document.querySelectorAll("#marcas .marca")) { m.click(); if (document.querySelector(".afirmacao").textContent !== m.textContent || document.documentElement.scrollWidth > innerWidth) bad.push(m.textContent); } return bad; })()`);
+    check(`${name}: clicar em cada marca abre a frase dela`, mismatched.length === 0, mismatched.slice(0, 2).join("; "));
+    await run(`document.querySelector("#marcas .escolhida").focus()`);
+    const from = await text(".afirmacao");
+    await tab.send("Input.dispatchKeyEvent", { type: "keyDown", key: "ArrowLeft", code: "ArrowLeft", windowsVirtualKeyCode: 37 });
+    check(`${name}: as setas do teclado andam pelas marcas`, (await text(".afirmacao")) !== from);
 
-    await run(`document.querySelector("#classes .parte.certa").click()`);
-    const right = known.filter((a) => a.expected === "supported" && a.outcome === "certa").length;
-    check(`${name}: clicar na barra filtra a lista`, (await run(`document.getElementById("contagem").textContent`)).startsWith(`${right} `), `${right}`);
-    await pick("f-texto", "zzzz<b>", "input");
-    check(`${name}: busca sem resultado avisa`, (await run(`document.getElementById("contagem").textContent`)).startsWith("Nenhuma"));
-    await run(`document.getElementById("limpar").click()`);
-    for (let i = 0; i < 10; i += 1) await run(`document.getElementById("mais").click()`);
-    check(`${name}: "Mostrar mais" chega ao fim da lista`, await run(`document.querySelectorAll("#lista details").length === ${data.test.answers.length} && document.getElementById("mais").hidden`));
-    await run(`document.querySelectorAll("#lista details").forEach((d) => (d.open = true))`);
-    check(`${name}: tudo aberto, sem rolagem lateral`, await run("document.documentElement.scrollWidth <= innerWidth"));
+    /* O painel de verdade */
+    await run(`document.getElementById("painel").scrollIntoView({ behavior: "instant", block: "center" })`);
+    const last = reports.at(-1);
+    check(`${name}: o painel da extensão mostra a página escolhida`, await until(inPanel(`document.querySelectorAll(".claims > .claim").length === ${last.claims.length}`)));
+    await run(inPanel(`document.querySelector("[data-locate='1']").click()`));
+    check(`${name}: "Mostrar na página" marca o trecho certo`, await until(`document.querySelector("#janela-trechos .marcado")?.textContent === ${JSON.stringify(last.claims[1].quote)}`));
+    await screenshot(tab, join(outDir, `${name}-painel.png`));
+    check(`${name}: painel sem rolagem lateral`, await run(inPanel("document.documentElement.scrollWidth <= document.documentElement.clientWidth")));
     await browser.send("Target.closeTarget", { targetId: tab.targetId });
   }
   check("sem erro no console e sem pedido a outros sites", problems.length === 0, [...new Set(problems)].slice(0, 3).join("; "));

@@ -1,6 +1,6 @@
 // Abertura: a frase da página, o trecho da fonte e o fio que liga os dois. No fim, o painel da extensão com a mesma página.
 import dados from "./dados.js";
-import { $, el, svg, VERDICTS, verdictIcon, highlight, circle, enter, reduced, wait, sourceName, sourceLang } from "./comum.js";
+import { $, el, svg, VERDICTS, verdictIcon, highlight, circle, enter, settled, reduced, wait, sourceName, sourceLang } from "./comum.js";
 
 const { reports, date } = dados.pages;
 const FIRST = { page: reports.findIndex((r) => r.site === "Toda Matéria"), phrase: 1 };
@@ -211,10 +211,15 @@ async function check(index) {
   if (!alive()) return;
 
   if (passage) await wait(highlight(passage, 340));
+  if (passage) await settled([passage]);
   if (!alive()) return;
   if (clash.length) {
-    clash.forEach((node, i) => setTimeout(() => alive() && circle(node, 260), i * 130));
-    await wait(420);
+    circle(clash[0], 260);
+    await wait(130);
+    if (!alive()) return;
+    if (clash[1]) circle(clash[1], 260);
+    await settled(clash);
+    await wait(60);
     if (!alive()) return;
   }
 

@@ -39,6 +39,9 @@ export const sourceLang = (url) => new URL(url).hostname.split(".")[0];
 /** Animação que já nasce no primeiro quadro, mesmo com atraso. */
 export const enter = (node, frames, duration, { delay = 0, easing = "cubic-bezier(.2,.7,.2,1)" } = {}) => node.animate(frames, { delay, duration, easing, fill: "backwards" });
 
+/** Espera o que ainda estiver se movendo dentro dos elementos, mesmo com a página ocupada. */
+export const settled = (nodes) => Promise.all(nodes.flatMap((node) => node.getAnimations({ subtree: true })).map((a) => a.finished.catch(() => {})));
+
 /** Um retângulo por linha de texto dentro do elemento. */
 function lines(node, box) {
   const range = document.createRange();

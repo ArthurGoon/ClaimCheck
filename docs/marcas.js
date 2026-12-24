@@ -170,6 +170,7 @@ function arrange({ animate = true } = {}) {
   const { labels, height } = layout(q);
   stage.classList.toggle("parada", !animate || reduced());
   stage.style.height = `${height}px`;
+  stage.classList.toggle("estreito", stage.clientWidth < 560);
   items.forEach((m, i) => {
     const outcome = q.alone ? m.alone : m.own;
     const big = q.enlarge && m.answer.reason;
@@ -237,10 +238,21 @@ function ask(index, options) {
   showCard();
 }
 
+/** No celular as perguntas ficam presas no alto: se a resposta estiver escondida atrás delas, a página volta até ela. */
+function showAnswer() {
+  const bar = $("perguntas");
+  if (getComputedStyle(bar).position !== "sticky") return;
+  const gap = $("numero").getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
+  if (gap < 0) scrollBy({ top: gap - 12, behavior: reduced() ? "instant" : "smooth" });
+}
+
 $("perguntas").append(
   ...QUESTIONS.map((q, i) => {
     const button = el("button", { type: "button", textContent: q.label });
-    button.addEventListener("click", () => ask(i));
+    button.addEventListener("click", () => {
+      ask(i);
+      showAnswer();
+    });
     return button;
   })
 );

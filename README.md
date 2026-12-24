@@ -4,13 +4,15 @@
 [![Release](https://img.shields.io/github/v/release/ArthurGoon/ClaimCheck)](https://github.com/ArthurGoon/ClaimCheck/releases/latest)
 [![Licença MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+[![A frase da página é marcada, um fio a liga ao trecho da Wikipedia e o carimbo mostra o veredito](docs/checagem.gif)](https://arthurgoon.github.io/ClaimCheck/)
+
+### **[Abrir a página e checar uma frase](https://arthurgoon.github.io/ClaimCheck/)**
+
+Não precisa instalar nada. Clique em uma frase e veja o trecho que confirma ou nega. São 16 páginas reais e as 160 frases do teste, com os erros também. As respostas são gravadas.
+
 O ClaimCheck é uma extensão de Chrome que confere as afirmações da página que você está lendo. Ela separa os fatos do texto, procura cada um na Wikipedia e responde se as fontes confirmam, negam ou não bastam para decidir.
 
 Conferir um texto na mão exige abrir várias abas e achar a frase certa em cada fonte. A extensão faz essa busca e entrega o trecho e o link, para a decisão final continuar com quem lê.
-
-**[Abrir a demonstração](https://arthurgoon.github.io/ClaimCheck/)**: escolha uma entre 16 páginas reais, veja as afirmações com as fontes e explore os acertos e os erros do teste. Não precisa instalar nada. Os resultados são gravados.
-
-[![ClaimCheck no painel lateral do Chrome, ao lado de um artigo da Wikipedia](docs/claimcheck.png)](https://arthurgoon.github.io/ClaimCheck/)
 
 ## Resultado
 
@@ -20,6 +22,8 @@ Conferir um texto na mão exige abrir várias abas e achar a frase certa em cada
 
 **O modelo sozinho, sem nenhuma fonte, acertou 138 (86%).** Nesta base a busca não aumentou o acerto: o que ela acrescenta é a prova, com o trecho e o link para conferir.
 
+[![As 160 frases do teste, uma marca para cada: 128 certas, 25 sem decisão e 7 diferentes da base](docs/painel.png)](https://arthurgoon.github.io/ClaimCheck/#teste)
+
 ## Como funciona
 
 1. **Leitura.** A extensão pega o texto principal da página, sem menu, rodapé nem partes escondidas.
@@ -27,6 +31,8 @@ Conferir um texto na mão exige abrir várias abas e achar a frase certa em cada
 3. **Busca.** Para cada fato, a extensão procura artigos na Wikipedia, no idioma da página e em inglês, e separa as partes ligadas à afirmação. Dá para ligar também uma busca na web aberta.
 4. **Resposta.** O modelo lê só esses trechos e responde **confirmada**, **refutada** ou **inconclusiva**. Ele precisa apontar a fonte e copiar a frase que decide.
 5. **Conferência.** O código verifica se a fonte existe e se a frase copiada está mesmo nela. Se não estiver, a resposta vira inconclusiva.
+
+![A extensão no painel lateral do Chrome, ao lado de um artigo da Wikipedia](docs/claimcheck.png)
 
 A própria página nunca conta como fonte. Se a busca não achar nada, a resposta é inconclusiva, sem consultar o modelo.
 
@@ -84,7 +90,7 @@ O provedor mais simples é a [OpenRouter](https://openrouter.ai/settings/keys): 
 |---|---|---|
 | ![Configuração inicial](docs/configuracao.png) | ![Verificação em andamento](docs/progresso.png) | ![Fontes abertas](docs/claimcheck-fontes.png) |
 
-<sub>Nas imagens deste README, a página e as fontes são reais e as respostas do modelo são um roteiro de teste. As respostas reais estão na demonstração.</sub>
+<sub>Nesta tabela e na imagem da extensão ao lado do artigo, a página e as fontes são reais e as respostas do modelo são um roteiro de teste. As respostas reais estão na [demonstração](https://arthurgoon.github.io/ClaimCheck/) e nas duas primeiras imagens.</sub>
 
 ## Para desenvolver
 
@@ -95,7 +101,7 @@ npm test                # 106 testes, sem rede
 npm run check           # sintaxe
 npm run test:e2e        # 27 verificações no Chrome, com a extensão e a busca reais
 npm run build:demo      # refaz a demonstração em docs/
-npm run test:demo       # 22 verificações da demonstração, no tamanho de computador e de celular
+npm run test:demo       # 33 verificações da demonstração, no tamanho de computador e de celular
 ```
 
 Para repetir a avaliação com a sua chave:
@@ -118,7 +124,7 @@ Mudanças de cada versão no [CHANGELOG](CHANGELOG.md). Para contribuir ou relat
 
 ## Licença
 
-Código sob [MIT](LICENSE). As afirmações em `eval/fever*` vêm do [FEVER](https://fever.ai/dataset/fever.html) (CC BY-SA 3.0), e os trechos das fontes, da Wikipedia (CC BY-SA 4.0). A fonte Inter usa a [SIL Open Font License](fonts/OFL.txt).
+Código sob [MIT](LICENSE). As afirmações em `eval/fever*` vêm do [FEVER](https://fever.ai/dataset/fever.html) (CC BY-SA 3.0), e os trechos das fontes, da Wikipedia (CC BY-SA 4.0). Inter e Noto Serif Display usam a [SIL Open Font License](fonts/OFL.txt), e TeX Gyre, a [GUST Font License](docs/fontes/GUST-FONT-LICENSE.txt).
 
 <details>
 <summary>English summary</summary>

@@ -5,9 +5,9 @@ Versão 1.4.0, 23 de dezembro de 2026, com Node 24.21.0 e Google Chrome 157 no L
 | Verificação | Resultado |
 |---|---|
 | `npm test` | 106 de 106 |
-| `npm run check` | 48 arquivos sem erro |
+| `npm run check` | 50 arquivos sem erro |
 | `npm run test:e2e` | 27 de 27 |
-| `npm run test:demo` | 22 de 22 |
+| `npm run test:demo` | 33 de 33 |
 | FEVER, verdadeiras ou falsas | 128 de 160 (80,0%, intervalo de 95% de 73,1% a 85,5%) |
 | FEVER, três classes | 170 de 240 (70,8%), macro-F1 de 0,70 |
 | 24 afirmações em português e inglês | 24 de 24 |
@@ -70,7 +70,7 @@ O teste carrega a extensão de verdade no Chrome, abre um artigo da Wikipedia e 
 - queda da Tavily, com o resultado saindo só com a Wikipedia;
 - cancelamento, páginas internas do navegador, modo escuro e painel de 320 px.
 
-A lista completa está em `docs/e2e-checks.json`. O teste da demonstração abre `docs/` em 1240 e 390 px, percorre as páginas e os filtros e procura corte, rolagem lateral e erro no console.
+A lista completa está em `docs/e2e-checks.json`. O teste da demonstração abre `docs/` em 1240 e 390 px, checa cada frase das 16 páginas, abre cada uma das 160 marcas, compara os números das quatro perguntas com `eval/` e procura rolagem lateral e erro no console.
 
 ## O que ainda não foi testado
 

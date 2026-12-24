@@ -31,7 +31,7 @@ const QUESTIONS = [
     label: "Quantas ela acerta?",
     value: rounded(summary.certa / summary.total),
     unit: "%",
-    finding: `Nas outras, ela não decidiu ${summary.inconclusiva} e contrariou o gabarito em ${summary.errada}.`,
+    finding: `Nas outras, ela não decidiu em ${summary.inconclusiva} e contrariou o gabarito em ${summary.errada}.`,
     caveat: `Margem de erro: de ${low}% a ${high}%.`,
     groups: [["certa", "certas"], ["inconclusiva", "sem decisão"], ["errada", "contra o gabarito"]],
     group: (m) => m.own,
@@ -229,7 +229,7 @@ function ask(index, options) {
   );
   if (q.enlarge) {
     const rest = items.length - summary.errada;
-    $("legenda").replaceChildren(`Embaixo, as outras ${rest}: ${summary.certa} certas e ${summary.inconclusiva} sem decisão.`);
+    $("legenda").replaceChildren(`Na fila acima, as outras ${rest}: ${summary.certa} certas e ${summary.inconclusiva} sem decisão.`);
     if (!selected.answer.reason) selected = items.find((m) => m.answer.reason);
   }
   hint.hidden = true;

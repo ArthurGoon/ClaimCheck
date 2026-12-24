@@ -79,6 +79,9 @@ try {
     const motion = (value) => tab.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value }] });
     await motion("reduce");
     const wrong = [];
+    const covered = [];
+    // O carimbo não pode tapar o nome da fonte.
+    const overlap = `(() => { const s = document.querySelector(".carimbo").getBoundingClientRect(); const range = document.createRange(); range.selectNodeContents(document.querySelector(".fonte .origem")); return [...range.getClientRects()].some((r) => r.right > s.left && r.left < s.right && r.top < s.bottom - 1 && r.bottom > s.top); })()`;
     for (const [i, report] of reports.entries()) {
       await run(`document.querySelectorAll("#paginas button")[${i}].click()`);
       for (const [j, claim] of report.claims.entries()) {
@@ -86,10 +89,12 @@ try {
         const [quote, stamp, passage, wide] = await run(`[document.querySelector(".ativa .frase-texto").textContent, document.querySelector(".carimbo b").textContent, document.querySelector(".fonte .trecho-texto")?.textContent, document.documentElement.scrollWidth > innerWidth]`);
         const label = { supported: "Confirmada", refuted: "Refutada", not_enough_evidence: "Inconclusiva" }[claim.verdict];
         if (quote !== claim.quote || stamp !== label || passage !== (claim.passage?.text ?? null) || wide) wrong.push(`${report.site} ${j}`);
+        if (await run(overlap)) covered.push(`${report.site} ${j}`);
       }
     }
     check(`${name}: as frases das ${reports.length} páginas mostram o veredito e o trecho gravados`, wrong.length === 0, wrong.slice(0, 3).join("; "));
 
+    check(`${name}: o carimbo nunca cobre o nome da fonte`, covered.length === 0, `${covered.length ? covered.join("; ") : "nenhuma"}`);
     check(`${name}: nas refutadas, os dois números em choque são circulados`, (await run(`(() => { document.querySelectorAll("#paginas button")[${first}].click(); return [...document.querySelectorAll(".choque")].filter((c) => c.querySelector(".caneta")).map((c) => c.textContent).join(); })()`)) === "45 milhões,60 million");
     await run(`document.querySelectorAll("#paginas button")[${reports.length - 1}].click()`);
     await motion("no-preference");

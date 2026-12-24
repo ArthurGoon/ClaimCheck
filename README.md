@@ -101,7 +101,7 @@ npm test                # 106 testes, sem rede
 npm run check           # sintaxe
 npm run test:e2e        # 27 verificações no Chrome, com a extensão e a busca reais
 npm run build:demo      # refaz a demonstração em docs/
-npm run test:demo       # 35 verificações da demonstração, no tamanho de computador e de celular
+npm run test:demo       # 37 verificações da demonstração, no tamanho de computador e de celular
 ```
 
 Para repetir a avaliação com a sua chave:

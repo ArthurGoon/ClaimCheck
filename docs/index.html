@@ -9,7 +9,7 @@
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:url" content="https://arthurgoon.github.io/ClaimCheck/" />
     <meta property="og:title" content="ClaimCheck: o site afirma, a fonte confirma?" />
-    <meta property="og:description" content="Extensão de Chrome que mostra o trecho da fonte que confirma ou nega cada frase. Em 160 frases de teste, acertou 128." />
+    <meta property="og:description" content="Extensão de Chrome que procura os fatos da página na Wikipedia e mostra o trecho que confirma ou nega. Em 160 frases de teste, acertou 128." />
     <meta property="og:image" content="https://arthurgoon.github.io/ClaimCheck/capa.png" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
@@ -36,7 +36,7 @@
     <main>
       <section class="abertura largura" aria-labelledby="manchete">
         <h1 id="manchete">O site afirma. <span>A fonte confirma?</span></h1>
-        <p class="apoio">Extensão de Chrome com IA. Confere os fatos da página e mostra o trecho da Wikipedia que confirma ou nega.</p>
+        <p class="apoio">Extensão de Chrome com IA. Procura os fatos da página na Wikipedia e mostra o trecho que confirma ou nega.</p>
       </section>
 
       <section class="largura" id="cena" aria-label="Checagem de uma página real">
@@ -55,23 +55,23 @@
           <svg class="fio" id="fio" aria-hidden="true"></svg>
         </div>
         <div class="pilha">
-          <p id="pilha-titulo"><b>Troque a página.</b> <span id="gravacao"></span></p>
-          <div class="paginas" id="paginas" role="group" aria-labelledby="pilha-titulo" data-rola></div>
+          <p><b>Troque a página.</b> <span id="gravacao"></span></p>
+          <div class="paginas" id="paginas" role="group" aria-label="Trocar de página" data-rola></div>
         </div>
       </section>
 
       <section class="teste" id="teste" aria-labelledby="t-teste">
         <div class="largura">
           <div class="teste-topo">
-            <h2 id="t-teste">Em 160 frases de teste, ela acertou 128.</h2>
+            <h2 id="t-teste">Em 160 frases de teste, a extensão acertou 128.</h2>
             <p>O acerto não vem das páginas acima. Vem do FEVER, um teste público em inglês, com gabarito. <b>Cada marca é uma frase: abra qualquer uma.</b></p>
           </div>
           <div class="perguntas" id="perguntas" role="group" aria-label="Perguntas sobre o teste"></div>
           <div class="bancada">
             <div class="quadro">
-              <div class="placar" aria-live="polite">
-                <p class="numero" id="numero"></p>
-                <p class="achado" id="achado"></p>
+              <div class="placar">
+                <p class="numero" id="numero" aria-hidden="true"></p>
+                <p class="achado" id="achado" aria-live="polite"></p>
               </div>
               <p class="ressalva" id="ressalva"></p>
               <div class="marcas" id="marcas"></div>
@@ -88,8 +88,8 @@
             <h2 id="t-instalar">Teste em uma página sua</h2>
             <ol>
               <li><b>Baixe e extraia o ZIP</b> da última versão.</li>
-              <li>Em <code>chrome://extensions</code>, ligue o <b>Modo do desenvolvedor</b> e clique em <b>Carregar sem compactação</b>.</li>
-              <li><b>Cole a chave de um serviço de IA</b>, como a OpenRouter. O uso é pago ao serviço, e a chave fica só no seu navegador.</li>
+              <li>Em <code>chrome://extensions</code>, ligue o <b>Modo do desenvolvedor</b> e clique em <b>Carregar sem compactação</b>. Escolha a pasta extraída.</li>
+              <li>Abra o ClaimCheck e <b>cole a chave de um serviço de IA</b>, como a OpenRouter. O uso é pago ao serviço, que recebe o texto da página.</li>
             </ol>
             <p class="acoes">
               <a class="botao" href="https://github.com/ArthurGoon/ClaimCheck/releases/latest">Baixar a extensão</a>

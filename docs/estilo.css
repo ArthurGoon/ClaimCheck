@@ -63,7 +63,7 @@ h1 span { display: block; white-space: nowrap; }
 .recorte { padding: 22px 26px 24px 52px; background: var(--papel); clip-path: polygon(0 5px, 22% 0, 61% 4px, 100% 1px, 99.6% 48%, 100% 99%, 70% 100%, 34% 99.2%, .4% 100%, 0 60%); }
 .veiculo { font: 700 17px/1.2 var(--rotulo); }
 .recorte-topo { display: flex; justify-content: space-between; align-items: center; }
-.passador { display: flex; align-items: center; gap: 6px; font-size: 16px; }
+.passador { display: flex; align-items: center; gap: 6px; }
 .passador span { margin-right: 6px; color: var(--cinza); }
 .passador button { width: 36px; height: 32px; padding: 0; border: 1px solid var(--tinta); background: none; }
 .passador button:hover { background: var(--tinta); color: #fff; }
@@ -82,7 +82,7 @@ h1 span { display: block; white-space: nowrap; }
 .ativa .frase { background: #fff; translate: 10px -3px; rotate: -.5deg; box-shadow: 0 1px 1px #0003, 0 10px 18px -8px #0006; }
 .ativa .frase-texto, .ativa .frase:hover .frase-texto { text-decoration: none; }
 
-.choque { position: relative; display: inline-block; white-space: nowrap; text-decoration: inherit; }
+.choque { position: relative; margin-inline: .12em; display: inline-block; white-space: nowrap; text-decoration: inherit; }
 .caneta { position: absolute; left: 0; top: 0; z-index: 2; overflow: visible; pointer-events: none; }
 .caneta path { fill: none; stroke: var(--errado); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -91,7 +91,7 @@ h1 span { display: block; white-space: nowrap; }
 .fio .solta { stroke-dasharray: 7 8; }
 .fio circle { fill: var(--tinta); }
 
-.fonte { position: relative; margin-top: 26px; padding: 72px 32px 28px; min-height: 440px; background: #fff; box-shadow: 0 1px 1px #0003, 0 18px 30px -18px #0007; }
+.fonte { position: relative; margin-top: 20px; padding: 76px 32px 22px; min-height: 440px; background: #fff; box-shadow: 0 1px 1px #0003, 0 18px 30px -18px #0007; }
 .origem { font: 700 17px/1.3 var(--rotulo); }
 .origem a { font: 700 17px/1.3 var(--rotulo); }
 .sigla { margin-left: 8px; white-space: nowrap; color: var(--cinza); }
@@ -103,12 +103,12 @@ h1 span { display: block; white-space: nowrap; }
 .traducao { font: italic 17px/1.45 var(--recorte); margin-bottom: 14px; }
 .traducao b { font: 700 17px/1 var(--rotulo); }
 .motivo { max-width: 60ch; }
-.outras { margin-top: 10px; font-size: 15px; color: var(--cinza); }
+.outras { margin-top: 8px; font-size: 16px; color: var(--cinza); }
 .lidas { margin-bottom: 14px; }
-.lidas li { padding: 5px 0; border-top: 1px solid var(--traco); font-size: 16px; }
+.lidas li { padding: 5px 0; border-top: 1px solid var(--traco); font-size: 17px; }
 .lidas span { display: inline-block; width: 34px; font: 700 16px/1 var(--rotulo); color: var(--cinza); }
 
-.carimbo { position: absolute; top: -46px; right: -18px; z-index: 2; text-align: center; rotate: -5deg; background: #fff; border: 5px solid; border-radius: 6px; padding: 9px 18px 7px 14px; }
+.carimbo { position: absolute; top: -28px; right: -18px; transform-origin: 100% 100%; z-index: 2; text-align: center; rotate: -5deg; background: #fff; border: 5px solid; border-radius: 6px; padding: 9px 18px 7px 14px; }
 .carimbo b { display: flex; align-items: center; gap: 12px; font: 700 42px/1 var(--rotulo); text-transform: uppercase; }
 .carimbo span { font: 700 17px/1.2 var(--rotulo); }
 
@@ -165,14 +165,14 @@ h1 span { display: block; white-space: nowrap; }
 .marca.grande::before { display: none; }
 @keyframes surgir { from { opacity: 0; } }
 
-.grupo { position: absolute; left: 0; top: 0; max-width: 340px; font-size: 16px; line-height: 1.15; animation: surgir .4s .25s backwards; }
+.grupo { position: absolute; left: 0; top: 0; max-width: 340px; font-size: 17px; line-height: 1.15; animation: surgir .4s .25s backwards; }
 .grupo b { display: block; font: 700 36px/1 var(--manchete); }
 .dica { position: absolute; left: 0; top: 0; z-index: 5; max-width: 330px; padding: 8px 12px; background: #fff; color: var(--tinta); font: 16px/1.3 var(--recorte); pointer-events: none; box-shadow: 0 6px 18px #000a; }
-.legenda { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 24px; font-size: 16px; color: #cdd3d0; }
+.legenda { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 24px; font-size: 17px; color: #cdd3d0; }
 .legenda span { display: inline-flex; align-items: center; gap: 10px; }
 .legenda .marca { position: relative; width: 30px; height: 20px; }
 
-.ficha { position: relative; height: 590px; overflow: auto; padding: 20px 26px 26px; background: var(--papel); color: var(--tinta); }
+.ficha { position: relative; height: clamp(440px, 100vh - 270px, 590px); overflow: auto; padding: 20px 26px 26px; background: var(--papel); color: var(--tinta); }
 .ficha :focus-visible { outline-color: var(--tinta); }
 .ficha-topo { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 3px solid var(--tinta); }
 .ficha-topo p { flex: 1; font: 700 19px/1.1 var(--rotulo); }
@@ -182,14 +182,13 @@ h1 span { display: block; white-space: nowrap; }
 .ficha .fechar { display: none; padding: 0 12px; }
 .afirmacao { margin: 16px 0; font: 700 25px/1.2 var(--recorte); }
 .respostas { display: grid; grid-template-columns: 1fr 1.25fr; gap: 12px; margin-bottom: 16px; }
-.respostas dt { font-size: 15px; color: var(--cinza); }
+.respostas dt { font-size: 17px; color: var(--cinza); }
 .respostas dd { font: 700 22px/1.25 var(--rotulo); }
 .veredito { display: inline-flex; align-items: center; gap: 7px; }
 .revisao { margin-bottom: 14px; padding: 12px 0; border-block: 1px solid var(--traco); }
 .ficha blockquote { margin: 4px 0 8px; font: 19px/1.45 var(--recorte); }
-.de-onde { font-size: 15px; margin-bottom: 14px; }
+.de-onde { font-size: 17px; margin-bottom: 14px; }
 .sem-fonte { margin-bottom: 10px; font: 700 20px/1.3 var(--recorte); }
-.ficha .motivo { font-size: 16px; }
 
 /* ---------------------------------------------------------------- instalar */
 
@@ -210,9 +209,9 @@ code { font-family: inherit; font-weight: 700; }
 .janela-pagina li { margin-top: 16px; font: 17px/1.5 var(--recorte); }
 .janela-pagina li span { position: relative; display: block; isolation: isolate; }
 #painel { width: 100%; height: 100%; border: 0; }
-.janela figcaption { margin-top: 12px; font-size: 16px; }
+.janela figcaption { margin-top: 12px; }
 
-.rodape { background: var(--tinta); color: #dfe4e2; padding: 52px 0 60px; font-size: 16px; }
+.rodape { background: var(--tinta); color: #dfe4e2; padding: 52px 0 60px; }
 .rodape :focus-visible { outline-color: #fff; }
 .rodape > div { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px 80px; }
 .rodape h2 { font: 700 24px/1.1 var(--recorte); margin-bottom: 14px; }
@@ -223,17 +222,17 @@ code { font-family: inherit; font-weight: 700; }
 
 @media (max-width: 1240px) {
   .bancada { grid-template-columns: minmax(0, 1fr) 370px; gap: 36px; }
-  .instalar > .largura { grid-template-columns: minmax(0, 1fr); }
+  .instalar > .largura { grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: 40px; }
+  .janela-corpo { grid-template-columns: minmax(0, 1fr) 350px; }
   .numero { font-size: 112px; }
 }
 @media (max-width: 1000px) {
   .largura { width: min(1340px, 100% - 40px); }
   .paginas { grid-template-columns: repeat(4, 1fr); }
-  .bancada, .teste-topo, .rodape > div { grid-template-columns: minmax(0, 1fr); }
+  .bancada, .teste-topo, .instalar > .largura, .rodape > div { grid-template-columns: minmax(0, 1fr); }
   .ficha { height: auto; }
 }
 @media (max-width: 800px) {
-  body { font-size: 16px; }
   .largura { width: calc(100% - 32px); }
   .nome { font-size: 21px; }
   .topo nav { gap: 16px; }
@@ -264,10 +263,9 @@ code { font-family: inherit; font-weight: 700; }
   .placar { gap: 16px; }
   .numero { font-size: 68px; }
   .achado { font-size: 18px; }
-  .ressalva { font-size: 16px; }
   .grupo { display: flex; align-items: baseline; gap: 8px; }
   .grupo b { font-size: 28px; }
-  .ficha { position: fixed; inset: auto 0 0; z-index: 8; max-height: 62vh; padding: 12px 16px 20px; box-shadow: 0 -10px 30px #000a; translate: 0 105%; visibility: hidden; transition: translate .28s var(--suave), visibility 0s .28s; }
+  .ficha { position: fixed; inset: auto 0 0; z-index: 8; max-height: 54vh; padding: 12px 16px 20px; box-shadow: 0 -10px 30px #000a; translate: 0 105%; visibility: hidden; transition: translate .28s var(--suave), visibility 0s .28s; }
   .ficha.aberta { translate: 0; visibility: visible; transition: translate .28s var(--suave); }
   .ficha .fechar { display: block; }
   .afirmacao { font-size: 21px; margin: 12px 0; }

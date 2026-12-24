@@ -31,7 +31,7 @@ const QUESTIONS = [
     label: "Quantas ela acerta?",
     value: rounded(summary.certa / summary.total),
     unit: "%",
-    finding: `${summary.certa} de ${summary.total}. Em ${summary.inconclusiva} ela não decidiu e em ${summary.errada} contrariou o gabarito.`,
+    finding: `Nas outras, ela não decidiu ${summary.inconclusiva} e contrariou o gabarito em ${summary.errada}.`,
     caveat: `Margem de erro: de ${low}% a ${high}%.`,
     groups: [["certa", "certas"], ["inconclusiva", "sem decisão"], ["errada", "contra o gabarito"]],
     group: (m) => m.own,
@@ -51,7 +51,7 @@ const QUESTIONS = [
     value: rounded(memory.certa / memory.total),
     unit: "%",
     finding: `Acerta parecido, ${memory.certa} de ${memory.total}, mas não mostra de onde tirou. A busca não aumentou o acerto: trouxe a prova.`,
-    caveat: `Com fontes: ${rounded(summary.certa / summary.total)}%, e cada resposta com o trecho. A diferença cabe na margem de erro.`,
+    caveat: `Com fontes: ${rounded(summary.certa / summary.total)}%, e cada confirmação ou recusa com o trecho. A diferença cabe na margem de erro.`,
     groups: [["certa", "certas"], ["inconclusiva", "sem decisão"], ["errada", "contra o gabarito"]],
     group: (m) => m.alone,
     alone: true,
@@ -120,13 +120,13 @@ function layout(q) {
 
   const rows = 10;
   const gap = 34;
-  const lastWidth = 128;
   const columns = groups.map((g) => Math.ceil(g.items.length / rows));
-  const cw = Math.min(54, (W - 2 * gap - lastWidth - (q.away ? 60 : 0)) / Math.max(16, columns[0] + (q.away ? 1 : columns[1])));
+  // O tamanho da marca é o mesmo nas três primeiras perguntas, para a área continuar valendo como quantidade.
+  const cw = Math.min(54, (W - 2 * gap - 188) / 16);
   const ch = innerHeight < 860 ? 28 : 31;
   let x = 0;
   groups.forEach((g, k) => {
-    if (q.away === g.id) x = W - columns[k] * cw;
+    if (q.away === g.id) x = W - Math.max(columns[k] * cw, 124);
     labels.push({ ...g, x, y: 0 });
     g.items.forEach((m, i) => place(m, x + Math.floor(i / rows) * cw, 66 + (i % rows) * ch, cw - 7, ch - 8));
     x += Math.max(columns[k] * cw, k ? 92 : 0) + gap;
@@ -178,7 +178,7 @@ function arrange({ animate = true } = {}) {
     style.width = `${m.w}px`;
     style.height = `${m.h}px`;
     style.rotate = `${big ? m.tilt / 5 : m.tilt}deg`;
-    style.transitionDelay = `${(i % 40) * 5}ms`;
+    style.transitionDelay = `${Math.floor(i / 10) * 12}ms`;
     m.node.className = `marca ${outcome}`;
     classList.toggle("com-trecho", !q.alone && Boolean(m.answer.passage));
     classList.toggle("fora", q.away === m.own || Boolean(q.enlarge && !m.answer.reason));
@@ -227,6 +227,11 @@ function ask(index, options) {
       .filter((_, i) => i !== (q.alone ? 0 : 1))
       .map(([name, text]) => el("span", {}, el("i", { className: `marca ${name}` }), text))
   );
+  if (q.enlarge) {
+    const rest = items.length - summary.errada;
+    $("legenda").replaceChildren(`Embaixo, as outras ${rest}: ${summary.certa} certas e ${summary.inconclusiva} sem decisão.`);
+    if (!selected.answer.reason) selected = items.find((m) => m.answer.reason);
+  }
   hint.hidden = true;
   arrange(options);
   showCard();
@@ -251,7 +256,8 @@ function showCard() {
   const { answer: a, own, alone } = selected;
   const said = q.alone ? a.memory : a;
   const outcome = q.alone ? alone : own;
-  const peers = items.filter((m) => q.group(m) === q.group(selected));
+  const same = (m) => q.group(m) === q.group(selected) && (!q.enlarge || Boolean(m.answer.reason) || m.own === own);
+  const peers = items.filter(same);
   const at = peers.indexOf(selected);
   const move = (step, name, sign) => {
     const button = el("button", { type: "button", textContent: sign });
@@ -263,10 +269,7 @@ function showCard() {
     return button;
   };
   const close = el("button", { type: "button", className: "fechar", textContent: "Fechar" });
-  close.addEventListener("click", () => {
-    $("ficha").classList.remove("aberta");
-    selected.node.focus({ preventScroll: true });
-  });
+  close.addEventListener("click", closeCard);
 
   const heading = q.enlarge && a.reason ? (a.reason.origem === "base" ? "Erro do gabarito" : "Erro da extensão") : { certa: "Certa", inconclusiva: "Sem decisão", errada: "Contra o gabarito" }[outcome];
 
@@ -280,7 +283,7 @@ function showCard() {
   if (source) {
     content.push(
       el("blockquote", { lang: sourceLang(source.url) }, el("span", { className: "trecho-texto", textContent: a.passage.text })),
-      el("p", { className: "de-onde" }, "Wikipedia: ", el("a", { href: source.url, target: "_blank", rel: "noopener noreferrer", textContent: sourceName(source.title) }))
+      el("p", { className: "de-onde" }, "Wikipedia: ", el("a", { href: source.url, target: "_blank", rel: "noopener noreferrer", textContent: sourceName(source.title) }), ` (fonte ${source.id})`)
     );
   } else {
     content.push(el("p", { className: "sem-fonte", textContent: q.alone ? "Resposta de memória: neste teste a IA não recebeu fontes." : "Nenhum trecho decide." }));
@@ -292,6 +295,21 @@ function showCard() {
   if (passage) highlight(passage, reduced() ? 0 : 420);
 }
 
+function closeCard() {
+  if (!$("ficha").classList.contains("aberta")) return;
+  $("ficha").classList.remove("aberta");
+  selected.node.focus({ preventScroll: true });
+}
+
+/** No celular a ficha cobre a parte de baixo da tela: a marca escolhida sobe para a faixa que sobra. */
+function keepInSight(m) {
+  if (getComputedStyle($("ficha")).position !== "fixed") return;
+  const top = $("perguntas").getBoundingClientRect().height + 12;
+  const bottom = innerHeight - $("ficha").offsetHeight - 12;
+  const y = stage.getBoundingClientRect().top + m.y;
+  if (y < top || y + m.h > bottom) scrollBy({ top: y + m.h / 2 - (top + bottom) / 2, behavior: reduced() ? "instant" : "smooth" });
+}
+
 function select(m, { sheet = false } = {}) {
   selected.node.classList.remove("escolhida");
   selected.node.tabIndex = -1;
@@ -300,6 +318,7 @@ function select(m, { sheet = false } = {}) {
   m.node.tabIndex = 0;
   if (sheet) $("ficha").classList.add("aberta");
   showCard();
+  if (sheet) keepInSight(m);
 }
 
 /** Setas andam para a marca mais próxima naquela direção. */
@@ -323,7 +342,7 @@ stage.addEventListener("keydown", (event) => {
 });
 // No celular a ficha fica presa embaixo; fora da seção do teste ela não tem o que fazer.
 new IntersectionObserver(([entry]) => entry.isIntersecting || $("ficha").classList.remove("aberta")).observe($("teste"));
-addEventListener("keydown", (event) => event.key === "Escape" && $("ficha").classList.remove("aberta"));
+addEventListener("keydown", (event) => event.key === "Escape" && closeCard());
 
 /* ------------------------------------------------------------------ início */
 

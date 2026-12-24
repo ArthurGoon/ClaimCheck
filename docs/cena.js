@@ -4,7 +4,7 @@ import { $, el, svg, VERDICTS, verdictIcon, highlight, circle, enter, reduced, w
 
 const { reports, date } = dados.pages;
 const FIRST = { page: reports.findIndex((r) => r.site === "Toda Matéria"), phrase: 1 };
-const MEANING = { supported: "a fonte diz o mesmo", refuted: "a fonte diz outra coisa", not_enough_evidence: "as fontes lidas não bastam" };
+const MEANING = { supported: "a fonte apoia a frase", refuted: "a fonte diz outra coisa", not_enough_evidence: "as fontes lidas não bastam" };
 /** O trecho da abertura está em inglês; quem chega precisa entender sem ajuda. */
 const TRANSLATIONS = {
   "An estimated 60 million to more than 75 million people died in the war including at least 20 million who died from deprivation, famine and disease.":
@@ -62,7 +62,7 @@ function showPage(index, phrase) {
 
 /** O título da aba costuma repetir o nome do site no fim. */
 function shortTitle({ title }) {
-  return title.split(/ \| | [-–:] (?=(?:Toda Matéria|Brasil Escola|Mundo Educação|eBiografia|Portal Embrapa|BBC|Wikip|Revista|Fiocruz|NobelPrize|NASA)\b)/)[0].trim();
+  return title.split(/ \| | [-–:] (?=(?:Toda Matéria|Brasil Escola|Mundo Educação|eBiografia|Portal Embrapa|BBC|Wikip[eé]dia|Revista|Fiocruz|NobelPrize|NASA)\b)/)[0].trim();
 }
 
 function margin(index) {
@@ -100,7 +100,7 @@ function buildSheet(claim) {
     stamp,
     el("p", { className: "origem" }, `Wikipedia em ${lang === "pt" ? "português" : "inglês"}: `, link(source), el("span", { className: "sigla", textContent: `fonte ${source.id}` })),
     passage,
-    ...(translation ? [el("p", { className: "traducao" }, el("b", { textContent: "Tradução: " }), translation)] : []),
+    ...(translation ? [el("p", { className: "traducao" }, el("b", { textContent: "Tradução nossa: " }), translation)] : []),
     why,
     ...(others.length ? [el("p", { className: "outras" }, "Também citou ", ...others.flatMap((e, i) => [i ? ", " : "", `${e.id} `, link(e)]))] : []),
   ];
@@ -156,18 +156,21 @@ async function check(index) {
   });
   const phrase = items[index].querySelector(".frase-texto");
   phrase.querySelector(".caneta")?.remove();
-  thread.replaceChildren();
   sheet.getAnimations({ subtree: true }).forEach((a) => a.cancel());
   const animated = !reduced();
   highlight(phrase, animated ? 420 : 0);
 
-  // A folha anterior sai enquanto a frase nova é marcada.
+  // A folha anterior e o fio saem enquanto a frase nova é marcada.
   if (animated && sheet.childElementCount && !narrow.matches) {
+    thread.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: "forwards" });
     sheet.animate([{ opacity: 1, translate: "0" }, { opacity: 0, translate: "14px 0" }], { duration: 140, easing: "ease-in", fill: "forwards" });
     await wait(140);
     if (!alive()) return;
     sheet.getAnimations().forEach((a) => a.cancel());
   }
+
+  thread.replaceChildren();
+  thread.getAnimations().forEach((a) => a.cancel());
 
   // No celular a folha da fonte abre logo abaixo da frase tocada, sem tirar a frase do lugar.
   if (narrow.matches) items[index].append(sheet);
@@ -217,7 +220,7 @@ async function check(index) {
 
   for (const node of [stamp, ...notes]) node.style.opacity = "";
   notes.forEach((node) => enter(node, [{ opacity: 0 }, { opacity: 1 }], 260));
-  enter(stamp, [{ opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1.4, offset: 0.15 }, { scale: 0.96, offset: 0.7 }, { scale: 1 }], 210, { easing: "ease-in" });
+  enter(stamp, [{ opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1.2, offset: 0.15 }, { scale: 0.96, offset: 0.7 }, { scale: 1 }], 210, { easing: "ease-in" });
   enter(sheet, [{ rotate: "0deg" }, { rotate: ".35deg" }, { rotate: "0deg" }], 130, { delay: 140 });
   done();
 }
@@ -248,7 +251,7 @@ $("paginas").append(
     return button;
   })
 );
-$("gravacao").textContent = `São ${reports.length} páginas reais, com as respostas que a extensão deu em ${date.split("-").reverse().join("/")} (modelo Claude Haiku 5.5, busca na Wikipedia). Tudo gravado: aqui nada é verificado ao vivo.`;
+$("gravacao").textContent = `São ${reports.length} páginas reais, com as respostas que a extensão deu em ${date.split("-").reverse().join("/")} (modelo Claude Haiku 5.5, busca na Wikipedia). Tudo gravado: aqui nada é verificado ao vivo. O círculo vermelho é anotação desta demonstração, não da extensão.`;
 
 /* ------------------------------------------------------------------- painel */
 

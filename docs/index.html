@@ -25,7 +25,7 @@
     <a class="pular" href="#cena">Ir para a checagem</a>
 
     <header class="topo largura">
-      <p class="nome">ClaimCheck</p>
+      <p class="nome">ClaimCheck <span>por Arthur Gon</span></p>
       <nav aria-label="Nesta página">
         <a href="#teste">O teste</a>
         <a href="#instalar">Instalar</a>
@@ -36,16 +36,19 @@
     <main>
       <section class="abertura largura" aria-labelledby="manchete">
         <h1 id="manchete">O site afirma. <span>A fonte confirma?</span></h1>
-        <p class="apoio">Extensão de Chrome que procura na Wikipedia os fatos da página e mostra o trecho que confirma ou nega.</p>
+        <p class="apoio">Extensão de Chrome com IA. Confere os fatos da página e mostra o trecho da Wikipedia que confirma ou nega.</p>
       </section>
 
       <section class="largura" id="cena" aria-label="Checagem de uma página real">
         <noscript><p class="sem-js">Esta página precisa de JavaScript. Os resultados também estão no <a href="https://github.com/ArthurGoon/ClaimCheck">repositório do projeto</a>.</p></noscript>
         <div class="mesa" id="mesa">
           <article class="recorte" aria-labelledby="materia-titulo">
-            <p class="veiculo" id="materia-site"></p>
+            <div class="recorte-topo">
+              <p class="veiculo" id="materia-site"></p>
+              <div class="passador" role="group" aria-label="Trocar de página"><span id="materia-numero"></span><button type="button" id="anterior" aria-label="Página anterior">←</button><button type="button" id="proxima" aria-label="Próxima página">→</button></div>
+            </div>
             <h2 id="materia-titulo"></h2>
-            <p class="instrucao" id="instrucao"><span>Clique em uma frase para checar</span></p>
+            <p class="instrucao" id="instrucao">Clique em uma frase para checar <span aria-hidden="true">↓</span></p>
             <ol class="frases" id="frases"></ol>
           </article>
           <div class="fonte" id="fonte" aria-live="polite"></div>
@@ -60,8 +63,8 @@
       <section class="teste" id="teste" aria-labelledby="t-teste">
         <div class="largura">
           <div class="teste-topo">
-            <h2 id="t-teste">Em 160 frases de teste, ela acertou 128. Abra qualquer uma.</h2>
-            <p>As páginas acima mostram como funciona. O acerto foi medido em outras 160 frases, em inglês, do FEVER, uma base pública que já traz a resposta de cada uma. Cada marca é uma frase.</p>
+            <h2 id="t-teste">Em 160 frases de teste, ela acertou 128.</h2>
+            <p>O acerto não vem das páginas acima. Vem do FEVER, um teste público em inglês, com gabarito. <b>Cada marca é uma frase: abra qualquer uma.</b></p>
           </div>
           <div class="perguntas" id="perguntas" role="group" aria-label="Perguntas sobre o teste"></div>
           <div class="bancada">
@@ -70,6 +73,7 @@
                 <p class="numero" id="numero"></p>
                 <p class="achado" id="achado"></p>
               </div>
+              <p class="ressalva" id="ressalva"></p>
               <div class="marcas" id="marcas"></div>
               <p class="legenda" id="legenda"></p>
             </div>
@@ -85,7 +89,7 @@
             <ol>
               <li><b>Baixe e extraia o ZIP</b> da última versão.</li>
               <li>Em <code>chrome://extensions</code>, ligue o <b>Modo do desenvolvedor</b> e clique em <b>Carregar sem compactação</b>.</li>
-              <li><b>Cole sua chave de API</b> no painel. Ela fica só no seu navegador, e o uso é cobrado pelo provedor.</li>
+              <li><b>Cole a chave de um serviço de IA</b>, como a OpenRouter. O uso é pago ao serviço, e a chave fica só no seu navegador.</li>
             </ol>
             <p class="acoes">
               <a class="botao" href="https://github.com/ArthurGoon/ClaimCheck/releases/latest">Baixar a extensão</a>
@@ -102,7 +106,7 @@
               </div>
               <iframe id="painel" title="Painel da extensão ClaimCheck" loading="lazy"></iframe>
             </div>
-            <figcaption>À direita, o painel de verdade da extensão, com a página que você escolheu. Clique em <b>Mostrar na página</b>.</figcaption>
+            <figcaption>Este é o painel de verdade da extensão, com a página que você escolheu. Clique em <b>Mostrar na página</b>.</figcaption>
           </figure>
         </div>
       </section>

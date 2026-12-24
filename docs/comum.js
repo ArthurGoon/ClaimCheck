@@ -36,6 +36,9 @@ export const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export const sourceName = (title) => title.replace(/ \(Wikipedia \w+\)$/, "");
 export const sourceLang = (url) => new URL(url).hostname.split(".")[0];
 
+/** Animação que já nasce no primeiro quadro, mesmo com atraso. */
+export const enter = (node, frames, duration, { delay = 0, easing = "cubic-bezier(.2,.7,.2,1)" } = {}) => node.animate(frames, { delay, duration, easing, fill: "backwards" });
+
 /** Um retângulo por linha de texto dentro do elemento. */
 function lines(node, box) {
   const range = document.createRange();
@@ -82,4 +85,19 @@ export function highlight(node, ms = 0) {
   });
   node.prepend(layer);
   return ms;
+}
+
+/** Circula um pedaço curto do texto à caneta, com a ponta passando do começo. */
+export function circle(node, ms = 0) {
+  node.querySelector(":scope > .caneta")?.remove();
+  const [w, h] = [node.offsetWidth, node.offsetHeight];
+  const [rx, ry] = [w / 2 + h * 0.17, h * 0.6];
+  const [cx, cy] = [w / 2, h / 2];
+  const point = (angle, k) => `${cx + Math.cos(angle) * rx * k} ${cy + Math.sin(angle) * ry * k}`;
+  const steps = 26;
+  const points = Array.from({ length: steps + 1 }, (_, i) => point(-2.2 + (i / steps) * Math.PI * 2.16, 0.95 + (i / steps) * 0.12 + Math.sin(i * 1.7) * 0.012));
+  const path = svg("path", { d: `M${points.join("L")}`, pathLength: 1 });
+  node.append(svg("svg", { class: "caneta", "aria-hidden": "true", width: w, height: h }, path));
+  if (ms) enter(path, [{ strokeDasharray: "1", strokeDashoffset: 1 }, { strokeDasharray: "1", strokeDashoffset: 0 }], ms, { easing: "ease-in-out" });
+  return node;
 }

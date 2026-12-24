@@ -1,6 +1,6 @@
 // Abertura: a frase da página, o trecho da fonte e o fio que liga os dois. No fim, o painel da extensão com a mesma página.
 import dados from "./dados.js";
-import { $, el, svg, VERDICTS, verdictIcon, highlight, reduced, wait, sourceName, sourceLang } from "./comum.js";
+import { $, el, svg, VERDICTS, verdictIcon, highlight, circle, enter, reduced, wait, sourceName, sourceLang } from "./comum.js";
 
 const { reports, date } = dados.pages;
 const FIRST = { page: reports.findIndex((r) => r.site === "Toda Matéria"), phrase: 1 };
@@ -10,6 +10,13 @@ const TRANSLATIONS = {
   "An estimated 60 million to more than 75 million people died in the war including at least 20 million who died from deprivation, famine and disease.":
     "Estima-se que de 60 milhões a mais de 75 milhões de pessoas morreram na guerra, incluindo pelo menos 20 milhões por privação, fome e doença.",
 };
+/** Nas refutadas, o que a página diz e o que a fonte diz. É anotação desta demonstração, não saída da extensão. */
+const CLASHES = [
+  ["45 milhões", "60 million"],
+  ["1914", "1917"],
+  ["1932", "1925"],
+  ["2,400 miles", "2,500 mi"],
+];
 const narrow = matchMedia("(max-width: 800px)");
 
 const mesa = $("mesa");
@@ -20,10 +27,18 @@ let current = { page: -1, phrase: -1 };
 let run = 0;
 let panelReady = false;
 
+/** Separa num <span> o pedaço que será circulado. */
+function clashText(text, claim, side) {
+  const pair = claim.verdict === "refuted" && CLASHES.find(([a, b]) => claim.quote.includes(a) && claim.passage.text.includes(b));
+  if (!pair) return [text];
+  const at = text.lastIndexOf(pair[side]);
+  return [text.slice(0, at), el("span", { className: "choque", textContent: pair[side] }), text.slice(at + pair[side].length)].filter(Boolean);
+}
+
 /* ------------------------------------------------------------------- frases */
 
 function phraseItem(claim, index) {
-  const text = el("span", { className: "frase-texto", textContent: claim.quote });
+  const text = el("span", { className: "frase-texto" }, ...clashText(claim.quote, claim, 0));
   if (/^(Wikipedia|NASA|UNICEF|Prêmio Nobel|Our World)/.test(reports[current.page].site)) text.lang = "en";
   const button = el("button", { type: "button", className: "frase" }, text);
   button.addEventListener("click", () => check(index));
@@ -36,7 +51,10 @@ function showPage(index, phrase) {
   $("materia-site").replaceChildren(el("a", { href: report.url, target: "_blank", rel: "noopener noreferrer", textContent: report.site, title: "Abrir a página original" }));
   $("materia-titulo").textContent = shortTitle(report);
   $("frases").replaceChildren(...report.claims.map(phraseItem));
-  for (const [i, button] of [...$("paginas").children].entries()) button.setAttribute("aria-pressed", String(i === index));
+  $("materia-numero").textContent = `${index + 1} de ${reports.length}`;
+  const list = $("paginas");
+  for (const [i, button] of [...list.children].entries()) button.setAttribute("aria-pressed", String(i === index));
+  list.scrollTo({ left: list.children[index].offsetLeft - 16, behavior: reduced() || !run ? "instant" : "smooth" });
   seen[index].forEach((i) => margin(i));
   showPanel(index);
   return check(phrase);
@@ -74,12 +92,13 @@ function buildSheet(claim) {
   const source = claim.evidence.find((e) => e.id === claim.passage.id);
   const others = claim.evidence.filter((e) => cited.includes(e.id) && e !== source);
   const lang = sourceLang(source.url);
-  const passage = el("blockquote", { className: "trecho", lang }, el("span", { className: "trecho-texto", textContent: claim.passage.text }));
+  const passage = el("blockquote", { className: "trecho", lang }, el("span", { className: "trecho-texto" }, ...clashText(claim.passage.text, claim, 1)));
   if (claim.passage.text.length > 190) passage.classList.add("longo");
+  if (claim.passage.text.length < 120) passage.classList.add("curto");
   const translation = TRANSLATIONS[claim.passage.text];
   return [
     stamp,
-    el("p", { className: "origem" }, `Wikipedia em ${lang === "pt" ? "português" : "inglês"} `, link(source), el("span", { className: "sigla", textContent: source.id })),
+    el("p", { className: "origem" }, `Wikipedia em ${lang === "pt" ? "português" : "inglês"}: `, link(source), el("span", { className: "sigla", textContent: `fonte ${source.id}` })),
     passage,
     ...(translation ? [el("p", { className: "traducao" }, el("b", { textContent: "Tradução: " }), translation)] : []),
     why,
@@ -121,72 +140,95 @@ function drawThread() {
 /* ----------------------------------------------------------------- checagem */
 
 /** Uma checagem inteira: marca a frase, solta, puxa o fio, marca o trecho, carimba. Outro clique interrompe. */
-async function check(index, { slow = 1 } = {}) {
+async function check(index) {
   const mine = ++run;
   const alive = () => mine === run;
   const claim = reports[current.page].claims[index];
   const changed = current.phrase !== index;
   current.phrase = index;
   const items = [...$("frases").children];
-  const ms = (t) => (reduced() ? 0 : t * slow);
 
   const before = items[index].getBoundingClientRect().top;
   items.forEach((li, i) => {
     li.classList.toggle("ativa", i === index);
     li.querySelector(".frase").setAttribute("aria-pressed", String(i === index));
-    if (i !== index) li.querySelector(".tinta")?.remove();
+    if (i !== index) li.querySelectorAll(".tinta, .caneta").forEach((node) => node.remove());
   });
+  const phrase = items[index].querySelector(".frase-texto");
+  phrase.querySelector(".caneta")?.remove();
+  thread.replaceChildren();
+  sheet.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+  const animated = !reduced();
+  highlight(phrase, animated ? 420 : 0);
+
+  // A folha anterior sai enquanto a frase nova é marcada.
+  if (animated && sheet.childElementCount && !narrow.matches) {
+    sheet.animate([{ opacity: 1, translate: "0" }, { opacity: 0, translate: "14px 0" }], { duration: 140, easing: "ease-in", fill: "forwards" });
+    await wait(140);
+    if (!alive()) return;
+    sheet.getAnimations().forEach((a) => a.cancel());
+  }
+
   // No celular a folha da fonte abre logo abaixo da frase tocada, sem tirar a frase do lugar.
   if (narrow.matches) items[index].append(sheet);
   else if (sheet.parentNode !== mesa) mesa.insertBefore(sheet, thread);
   const moved = items[index].getBoundingClientRect().top - before;
   if (narrow.matches && moved && changed && scrollY > 0) scrollBy({ top: moved, behavior: "instant" });
-
   sheet.replaceChildren(...buildSheet(claim));
-  sheet.classList.toggle("vazia", !claim.passage);
-  thread.replaceChildren();
-  const phrase = items[index].querySelector(".frase-texto");
+
   const passage = sheet.querySelector(".trecho-texto");
-  const stamp = sheet.querySelector(".carimbo");
+  const clash = [phrase, passage].map((node) => node?.querySelector(".choque")).filter(Boolean);
   const done = () => {
     seen[current.page].add(index);
     margin(index);
   };
 
-  if (!ms(1)) {
-    highlight(phrase);
+  if (!animated) {
     if (passage) highlight(passage);
+    clash.forEach((node) => circle(node));
     drawThread();
     return done();
   }
 
-  sheet.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-  const enter = (node, delay, frames, duration, easing = "cubic-bezier(.2,.7,.2,1)") => node.animate(frames, { delay, duration, easing, fill: "backwards" });
-  const [T1, T2, T3] = [ms(420), ms(760), ms(1080)];
-  highlight(phrase, ms(460));
-  const arrival = enter(sheet, ms(60), [{ opacity: 0, translate: "28px 10px", rotate: "1.2deg" }, { opacity: 1, translate: "0 0", rotate: "0deg" }], ms(340));
-  for (const node of sheet.querySelectorAll(".motivo, .traducao, .outras, .lidas")) enter(node, T3, [{ opacity: 0 }, { opacity: 1 }], ms(300));
-  enter(stamp, T3 + ms(120), [{ opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1 }], ms(200), "cubic-bezier(.5,0,.9,.5)");
-
-  await Promise.allSettled([wait(T1), arrival.finished]);
+  // Um passo só começa quando o anterior termina: a prova sempre chega antes do veredito.
+  const stamp = sheet.querySelector(".carimbo");
+  const notes = sheet.querySelectorAll(".motivo, .traducao, .outras, .lidas");
+  for (const node of [stamp, ...notes]) node.style.opacity = 0;
+  await enter(sheet, [{ opacity: 0, translate: "28px 8px", rotate: "1.2deg" }, { opacity: 1, translate: "0 0", rotate: "0deg" }], 300).finished.catch(() => {});
   if (!alive()) return;
+
   const line = drawThread();
-  const length = line.getTotalLength();
-  const sweep = [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }];
-  if (narrow.matches || !claim.passage) enter(line, 0, narrow.matches ? [{ opacity: 0 }, { opacity: 1 }] : sweep, ms(340), "ease-out");
-  else line.animate([{ strokeDasharray: `${length}`, strokeDashoffset: length }, { strokeDasharray: `${length}`, strokeDashoffset: 0 }], { duration: ms(340), easing: "ease-in-out" });
-  const tip = thread.querySelector(".ponta");
-  if (tip) enter(tip, ms(320), [{ opacity: 0 }, { opacity: 1 }], ms(60));
-
-  await wait(T2 - T1);
+  if (narrow.matches || !claim.passage) enter(thread, [{ clipPath: narrow.matches ? "inset(0 0 100% 0)" : "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }], 300);
+  else {
+    const length = line.getTotalLength();
+    enter(line, [{ strokeDasharray: `${length}`, strokeDashoffset: length }, { strokeDasharray: `${length}`, strokeDashoffset: 0 }], 300, { easing: "ease-in-out" });
+    enter(thread.querySelector(".ponta"), [{ opacity: 0 }, { opacity: 1 }], 60, { delay: 270 });
+  }
+  await wait(290);
   if (!alive()) return;
-  if (passage) highlight(passage, ms(380));
 
-  await wait(T3 + ms(320) - T2);
-  if (alive()) done();
+  if (passage) await wait(highlight(passage, 340));
+  if (!alive()) return;
+  if (clash.length) {
+    clash.forEach((node, i) => setTimeout(() => alive() && circle(node, 260), i * 130));
+    await wait(420);
+    if (!alive()) return;
+  }
+
+  for (const node of [stamp, ...notes]) node.style.opacity = "";
+  notes.forEach((node) => enter(node, [{ opacity: 0 }, { opacity: 1 }], 260));
+  enter(stamp, [{ opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1.4, offset: 0.15 }, { scale: 0.96, offset: 0.7 }, { scale: 1 }], 210, { easing: "ease-in" });
+  enter(sheet, [{ rotate: "0deg" }, { rotate: ".35deg" }, { rotate: "0deg" }], 130, { delay: 140 });
+  done();
 }
 
 /* ------------------------------------------------------------------ páginas */
+
+/** Abre na frase que mais ensina: a refutada, se houver. */
+function openPage(index) {
+  showPage(index, Math.max(0, reports[index].claims.findIndex((c) => c.verdict === "refuted")));
+}
+for (const [id, step] of [["anterior", -1], ["proxima", 1]]) $(id).addEventListener("click", () => openPage((current.page + step + reports.length) % reports.length));
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 $("paginas").append(
@@ -199,9 +241,7 @@ $("paginas").append(
       return icon;
     })), el("span", { className: "so-leitor", textContent: `: ${score}` }));
     button.addEventListener("click", () => {
-      // Abre na frase que mais ensina: a refutada, se houver.
-      const refuted = report.claims.findIndex((c) => c.verdict === "refuted");
-      showPage(index, Math.max(0, refuted));
+      openPage(index);
       const top = mesa.getBoundingClientRect().top;
       if (top < 0) mesa.scrollIntoView({ behavior: reduced() ? "instant" : "smooth", block: "start" });
     });
@@ -223,27 +263,49 @@ function showPanel(index) {
   if (panelReady) $("painel").contentWindow.location.replace(src);
   else $("painel").src = src;
 }
-$("painel").addEventListener("load", () => (panelReady = $("painel").contentWindow.location.href !== "about:blank"));
 
-addEventListener("message", ({ source, data }) => {
-  if (source !== $("painel").contentWindow || data?.type !== "destacar") return;
-  [...$("janela-trechos").children].forEach((li, i) => {
-    li.classList.toggle("marcado", i === data.index);
-    if (i === data.index) highlight(li.firstChild, reduced() ? 0 : 420);
+/** Marca na página ao lado a frase que o painel pediu. */
+function locate(index, ms) {
+  const items = [...$("janela-trechos").children];
+  items.forEach((li, i) => {
+    li.classList.toggle("marcado", i === index);
+    if (i === index) highlight(li.firstChild, reduced() ? 0 : ms);
     else li.querySelector(".tinta")?.remove();
   });
   const list = $("janela-trechos").parentNode;
-  const line = $("janela-trechos").children[data.index];
-  if (line) list.scrollTo({ top: line.offsetTop - list.clientHeight / 2, behavior: reduced() ? "instant" : "smooth" });
+  if (items[index]) list.scrollTo({ top: items[index].offsetTop - list.clientHeight / 2, behavior: reduced() ? "instant" : "smooth" });
+}
+
+addEventListener("message", ({ source, data }) => {
+  if (source === $("painel").contentWindow && data?.type === "destacar") locate(data.index, 420);
+});
+
+/** O painel abre rolado até a afirmação que a cena está mostrando, com o botão "Mostrar na página" à vista. */
+$("painel").addEventListener("load", async () => {
+  const { contentWindow: win, contentDocument: doc } = $("painel");
+  panelReady = win.location.href !== "about:blank";
+  const page = Number(new URLSearchParams(win.location.search).get("tab")) - 1;
+  if (!reports[page]) return;
+  const index = Math.max(0, reports[page].claims.findIndex((c) => c.verdict === "refuted"));
+  for (let i = 0; i < 40; i += 1) {
+    const card = doc.querySelector(`[data-locate="${index}"]`)?.closest(".claim");
+    if (card) {
+      win.scrollTo(0, card.getBoundingClientRect().top + win.scrollY - doc.querySelector(".top").offsetHeight - 12);
+      return locate(index, 0);
+    }
+    await wait(50);
+  }
 });
 
 /* ------------------------------------------------------------------- início */
 
 function redraw() {
+  document.querySelectorAll(".choque").forEach((node) => node.querySelector(".caneta") && circle(node));
   for (const node of document.querySelectorAll(".frase-texto, .trecho-texto, .marcado > span")) if (node.querySelector(".tinta")) highlight(node);
   drawThread();
 }
 
+if (narrow.matches) for (const node of document.querySelectorAll(".instrucao, .janela figcaption")) node.innerHTML = node.innerHTML.replace("Clique", "Toque");
 await document.fonts.ready;
 showPage(FIRST.page, FIRST.phrase);
 let width = innerWidth;

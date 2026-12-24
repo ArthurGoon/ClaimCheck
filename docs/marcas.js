@@ -31,25 +31,28 @@ const QUESTIONS = [
     label: "Quantas ela acerta?",
     value: rounded(summary.certa / summary.total),
     unit: "%",
-    finding: `${summary.certa} de ${summary.total}. Em ${summary.inconclusiva} ela não decidiu e em ${summary.errada} respondeu diferente da base. Margem de erro: ${low}% a ${high}%.`,
-    groups: [["certa", "certas"], ["inconclusiva", "sem decisão"], ["errada", "diferentes da base"]],
+    finding: `${summary.certa} de ${summary.total}. Em ${summary.inconclusiva} ela não decidiu e em ${summary.errada} contrariou o gabarito.`,
+    caveat: `Margem de erro: de ${low}% a ${high}%.`,
+    groups: [["certa", "certas"], ["inconclusiva", "sem decisão"], ["errada", "contra o gabarito"]],
     group: (m) => m.own,
   },
   {
     label: "E quando ela decide?",
     value: rounded(summary.certa / decided),
     unit: "%",
-    finding: `${summary.certa} de ${decided}, contando só as que ela confirmou ou refutou. Em outras ${open.length} frases, que a base marca como sem evidência, ela decidiu ${open.filter((a) => a.predicted !== NEE).length}.`,
-    groups: [["certa", "certas"], ["errada", "diferentes da base"], ["inconclusiva", "fora desta conta"]],
+    finding: `${summary.certa} de ${decided}, contando só as que ela confirmou ou refutou.`,
+    caveat: `Cuidado: em outras ${open.length} frases, que o gabarito deixa em aberto, ela deu resposta em ${open.filter((a) => a.predicted !== NEE).length}.`,
+    groups: [["certa", "certas"], ["errada", "contra o gabarito"], ["inconclusiva", "fora desta conta"]],
     group: (m) => m.own,
     away: "inconclusiva",
   },
   {
-    label: "E o modelo sem fontes?",
+    label: "E a IA sem fontes?",
     value: rounded(memory.certa / memory.total),
     unit: "%",
-    finding: `${memory.certa} de ${memory.total}, mas sem trecho para conferir. A busca não aumentou o acerto: trouxe a prova. A diferença cabe na margem de erro.`,
-    groups: [["certa", "certas"], ["inconclusiva", "sem decisão"], ["errada", "diferentes da base"]],
+    finding: `Acerta parecido, ${memory.certa} de ${memory.total}, mas não mostra de onde tirou. A busca não aumentou o acerto: trouxe a prova.`,
+    caveat: `Com fontes: ${rounded(summary.certa / summary.total)}%, e cada resposta com o trecho. A diferença cabe na margem de erro.`,
+    groups: [["certa", "certas"], ["inconclusiva", "sem decisão"], ["errada", "contra o gabarito"]],
     group: (m) => m.alone,
     alone: true,
   },
@@ -57,13 +60,14 @@ const QUESTIONS = [
     label: `O que houve nas ${summary.errada}?`,
     value: summary.errada,
     unit: "",
-    finding: `Na revisão, ${summary.errada - byBase} são erros da extensão e ${byBase} são da própria base. As ${summary.errada} contam como erro nos ${rounded(summary.certa / summary.total)}%.`,
-    groups: [["extensão", "erros da extensão"], ["base", "erros da base"]],
+    finding: `Na revisão, ${summary.errada - byBase} são erros da extensão e ${byBase} são do próprio gabarito.`,
+    caveat: `As ${summary.errada} contam como erro nos ${rounded(summary.certa / summary.total)}%.`,
+    groups: [["extensão", "erros da extensão"], ["base", "erros do gabarito"]],
     group: (m) => m.answer.reason?.origem,
     enlarge: true,
   },
 ];
-const NAMES = { certa: "certa", inconclusiva: "sem decisão", errada: "diferente da base" };
+const NAMES = { certa: "certa", inconclusiva: "sem decisão", errada: "contra o gabarito" };
 
 const stage = $("marcas");
 let question = 0;
@@ -102,14 +106,14 @@ function layout(q) {
   if (q.enlarge) return enlarged(groups, W, small);
 
   if (small) {
-    const cols = 12;
+    const cols = 14;
     const cw = W / cols;
     let y = 0;
     for (const g of groups) {
       labels.push({ ...g, x: 0, y });
       y += 40;
-      g.items.forEach((m, i) => place(m, (i % cols) * cw, y + Math.floor(i / cols) * 32, cw - 5, 24));
-      y += Math.ceil(g.items.length / cols) * 32 + 14;
+      g.items.forEach((m, i) => place(m, (i % cols) * cw, y + Math.floor(i / cols) * 26, cw - 5, 19));
+      y += Math.ceil(g.items.length / cols) * 26 + 16;
     }
     return { labels, height: y };
   }
@@ -200,7 +204,7 @@ function countTo(value, unit) {
   cancelAnimationFrame(counting);
   const show = (v) => (node.textContent = `${Math.round(v)}${unit}`);
   const from = parseInt(node.textContent, 10);
-  if (reduced() || Number.isNaN(from) || from === value) return show(value);
+  if (reduced() || !unit || !node.textContent.endsWith(unit) || from === value) return show(value);
   const t0 = performance.now();
   const step = (t) => {
     const k = Math.min(1, Math.max(0, t - t0) / 700);
@@ -216,8 +220,10 @@ function ask(index, options) {
   [...$("perguntas").children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === index)));
   countTo(q.value, q.unit);
   $("achado").textContent = q.finding;
+  $("ressalva").textContent = q.caveat;
+  $("numero").classList.toggle("sozinho", Boolean(q.alone));
   $("legenda").replaceChildren(
-    ...[["certa com-trecho", "certa, com trecho da fonte"], ["certa", "certa, sem trecho"], ["inconclusiva", "sem decisão"], ["errada", "diferente da base"]]
+    ...[["certa com-trecho", "certa, com trecho da fonte"], ["certa", "certa, sem trecho"], ["inconclusiva", "sem decisão"], ["errada", "contra o gabarito"]]
       .filter((_, i) => i !== (q.alone ? 0 : 1))
       .map(([name, text]) => el("span", {}, el("i", { className: `marca ${name}` }), text))
   );
@@ -262,12 +268,14 @@ function showCard() {
     selected.node.focus({ preventScroll: true });
   });
 
+  const heading = q.enlarge && a.reason ? (a.reason.origem === "base" ? "Erro do gabarito" : "Erro da extensão") : { certa: "Certa", inconclusiva: "Sem decisão", errada: "Contra o gabarito" }[outcome];
+
   const content = [
-    el("div", { className: "ficha-topo" }, el("p", {}, `${q.enlarge && !a.reason ? "Frase" : outcome === "certa" ? "Certa" : outcome === "errada" ? "Diferente da base" : "Sem decisão"} `, el("span", { textContent: `${at + 1} de ${peers.length}` })), move(-1, "Frase anterior", "←"), move(1, "Próxima frase", "→"), close),
+    el("div", { className: "ficha-topo" }, el("p", {}, `${heading} `, el("span", { textContent: `${at + 1} de ${peers.length}` })), move(-1, "Frase anterior", "←"), move(1, "Próxima frase", "→"), close),
     el("p", { className: "afirmacao", lang: "en", textContent: a.claim }),
-    el("dl", { className: "respostas" }, el("div", {}, el("dt", { textContent: "A base diz" }), el("dd", { textContent: LABELS[a.expected] })), el("div", {}, el("dt", { textContent: q.alone ? "O modelo sem fontes" : "A extensão" }), el("dd", {}, verdictText(said.predicted)))),
+    el("dl", { className: "respostas" }, el("div", {}, el("dt", { textContent: "Gabarito" }), el("dd", { textContent: LABELS[a.expected] })), el("div", {}, el("dt", { textContent: q.alone ? "A IA sozinha" : "A extensão" }), el("dd", {}, verdictText(said.predicted)))),
   ];
-  if (!q.alone && a.reason) content.push(el("p", { className: "revisao" }, el("b", { textContent: "Na revisão: " }), a.reason.nota.replace(/^Erro d[ae] (\S+)\. /, (_, who) => `erro da ${who}. `)));
+  if (!q.alone && a.reason) content.push(el("p", { className: "revisao" }, el("b", { textContent: "Na revisão: " }), a.reason.nota.replace("Erro da base.", "erro do gabarito.").replace("Erro da", "erro da")));
   const source = !q.alone && a.passage && a.citations.find((c) => c.id === a.passage.id);
   if (source) {
     content.push(
@@ -275,7 +283,7 @@ function showCard() {
       el("p", { className: "de-onde" }, "Wikipedia: ", el("a", { href: source.url, target: "_blank", rel: "noopener noreferrer", textContent: sourceName(source.title) }))
     );
   } else {
-    content.push(el("p", { className: "sem-fonte", textContent: q.alone ? "Resposta de memória: neste teste o modelo não recebeu fontes." : "Nenhum trecho decide." }));
+    content.push(el("p", { className: "sem-fonte", textContent: q.alone ? "Resposta de memória: neste teste a IA não recebeu fontes." : "Nenhum trecho decide." }));
   }
   content.push(el("p", { className: "motivo", textContent: said.explanation }));
   $("ficha").replaceChildren(...content);

@@ -75,6 +75,9 @@ try {
     check(`${name}: cliques seguidos ficam na última frase`, (await run(`[...document.querySelectorAll(".frases li")].findIndex((li) => li.matches(".ativa"))`)) === 3 && (await run(`document.querySelectorAll(".frases .tinta").length`)) === 1);
     check(`${name}: sem trecho, a fonte diz que não decidiu`, /inconclusiva/i.test(await text(".carimbo")) && !(await run(`!!document.querySelector(".fonte .trecho-texto")`)));
 
+    // Com movimento reduzido tudo aparece pronto, então dá para conferir uma por uma.
+    const motion = (value) => tab.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value }] });
+    await motion("reduce");
     const wrong = [];
     for (const [i, report] of reports.entries()) {
       await run(`document.querySelectorAll("#paginas button")[${i}].click()`);
@@ -86,6 +89,10 @@ try {
       }
     }
     check(`${name}: as frases das ${reports.length} páginas mostram o veredito e o trecho gravados`, wrong.length === 0, wrong.slice(0, 3).join("; "));
+
+    check(`${name}: nas refutadas, os dois números em choque são circulados`, (await run(`(() => { document.querySelectorAll("#paginas button")[${first}].click(); return [...document.querySelectorAll(".choque")].filter((c) => c.querySelector(".caneta")).map((c) => c.textContent).join(); })()`)) === "45 milhões,60 million");
+    await run(`document.querySelectorAll("#paginas button")[${reports.length - 1}].click()`);
+    await motion("no-preference");
 
     /* As marcas do teste */
     await run(`document.getElementById("teste").scrollIntoView({ behavior: "instant" })`);

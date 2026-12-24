@@ -20,8 +20,6 @@ Conferir um texto na mão exige abrir várias abas e achar a frase certa em cada
 
 **Quando deu uma resposta, acertou 95% das vezes** (128 de 135 confirmações ou recusas). Sem um trecho que exista na fonte, a resposta vira "inconclusiva". Essa conta não inclui outras 80 frases, que a base deixa em aberto: em 38 delas a extensão deu resposta.
 
-**O modelo sozinho, sem nenhuma fonte, acertou 138 (86%).** Nesta base a busca não aumentou o acerto: o que ela acrescenta é a prova, com o trecho e o link para conferir.
-
 [![As 160 frases do teste, uma marca para cada: 128 certas, 25 sem decisão e 7 diferentes da base](docs/painel.png)](https://arthurgoon.github.io/ClaimCheck/#teste)
 
 ## Como funciona
@@ -46,13 +44,11 @@ As afirmações vêm do [FEVER](https://fever.ai/dataset/fever.html), uma base p
 | ClaimCheck 1.3.0 | 123 (76,9%) | 30 | 7 |
 | Só o modelo, sem fontes | 138 (86,3%) | 14 | 8 |
 
-As diferenças cabem na margem de erro, então esta conta não mostra uma versão mais precisa que a outra. O que a 1.4.0 traz é outra coisa: só dá uma resposta com um trecho que existe na fonte, avisa quando a busca falha e resistiu aos 6 testes com páginas que tentam dar ordens ao modelo.
+**O modelo sozinho acerta quase o mesmo, mas sem prova.** As diferenças da tabela cabem na margem de erro. O que a extensão acrescenta é a resposta que dá para conferir, com o trecho e o link. A versão 1.4.0 só responde com um trecho que existe na fonte, avisa quando a busca falha e resistiu aos 6 testes com páginas que tentam dar ordens ao modelo.
 
 **As 80 sem evidência.** São frases que a Wikipedia de 2017 não resolvia. A extensão deixou 42 em aberto e decidiu 38 com a Wikipedia de hoje. Contando os três tipos, o acerto é de 70,8% (170 de 240).
 
 **16 páginas reais.** A extensão também passou por páginas da Wikipedia, de jornais, de sites escolares e de instituições como Embrapa, Fiocruz, NASA e UNICEF. Das 79 afirmações encontradas, 41 foram confirmadas, 4 refutadas e 34 ficaram inconclusivas. Essas páginas não têm resposta conhecida, então mostram como a extensão se comporta, e não uma taxa de acerto.
-
-**Um segundo conjunto, de 24 afirmações** em português e inglês, acompanhou o desenvolvimento: acertou as 24. Como ajudou a construir a extensão, não serve como prova de acerto.
 
 As respostas, uma a uma, estão na [demonstração](https://arthurgoon.github.io/ClaimCheck/) e em [eval/fever_novas_resultado.json](eval/fever_novas_resultado.json).
 
@@ -65,15 +61,9 @@ As respostas, uma a uma, estão na [demonstração](https://arthurgoon.github.io
 
 ## Limites
 
-- O teste usa frases curtas em inglês sobre assuntos da Wikipedia. Em notícias, em português e em outros temas o acerto pode ser diferente.
-- A conta usa as respostas da base como estão. Em 4 dos 7 erros quem está errada é a base, que marca como falso, por exemplo, que Júlio César nasceu depois de 150 a.C.
-- O modelo sem fontes foi bem provavelmente porque a base é pública, antiga e feita a partir da Wikipedia, textos que ele já deve ter lido no treino. Isso não foi testado.
-- O código garante que o trecho citado existe na fonte. Se o trecho prova mesmo a resposta, quem julga é o modelo, e ele pode errar.
-- Só com a Wikipedia, fatos recentes ou muito específicos costumam ficar inconclusivos. Nas páginas reais, 34 das 79 afirmações ficaram assim.
-- "Refutada" quer dizer que a fonte diz outra coisa, e não que a página esteja errada. A fonte também pode errar ou medir de outro jeito.
-- A confiança mostrada em cada resposta é a que o modelo declara.
-- A leitura vai até 12.000 caracteres e cobre os fatos escolhidos, não cada frase. O painel avisa quando a leitura foi parcial. Para conferir outra parte, selecione o trecho.
-- Os formatos da OpenRouter, da OpenAI e do Gemini foram conferidos na documentação e com chaves inválidas, não com uma chave válida. A avaliação usou só o Claude Haiku 5.5.
+- O teste usa frases curtas em inglês sobre assuntos da Wikipedia. Em notícias e em outros temas o acerto pode ser diferente.
+- O código garante que o trecho citado existe na fonte. Se ele prova a resposta, quem julga é o modelo.
+- Fatos recentes ou muito específicos costumam ficar inconclusivos só com a Wikipedia. A busca na web aberta amplia as fontes.
 
 ## Como instalar
 

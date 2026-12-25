@@ -3,6 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+    // rede ruim: se o estilo ou um programa não chegar, recarrega a página, no máximo três vezes
+    let recarregando = false;
+    addEventListener("error", (e) => {
+      const chave = "recargas " + location.pathname, vez = +(sessionStorage[chave] || 0) + 1;
+      if (recarregando || vez > 3 || !/^(LINK|SCRIPT)$/.test(e.target.tagName)) return;
+      recarregando = true;
+      sessionStorage[chave] = vez;
+      setTimeout(() => location.reload(), vez * 300);
+    }, true);
+    </script>
     <title>ClaimCheck: o site afirma, a fonte confirma?</title>
     <meta name="description" content="Extensão de Chrome que procura na Wikipedia os fatos de uma página e mostra o trecho que confirma ou nega. Teste aqui, sem instalar, com respostas reais gravadas." />
     <meta property="og:type" content="website" />
